@@ -1,0 +1,157 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+
+message CLIENT_WORLD_FRIEND_LIST {
+}
+message WORLD_CLIENT_FRIEND_LIST_START {
+  uint32 total_cnt = 1;
+}
+message WORLD_CLIENT_FRIEND_LIST {
+  repeated .Mistgate._friend_info friend_list = 1;
+}
+message WORLD_CLIENT_FRIEND_LIST_END {
+}
+message WORLD_HOMEWORLD_FRIEND_LIST_REQ {
+  uint32 start_world_id = 1;
+}
+message HOMEWORLD_WORLD_FRIEND_LIST_ACK {
+  repeated .Mistgate._friend_info friend_list = 1;
+}
+message CLIENT_WORLD_FRIEND_REQUEST_LIST {
+  int32 type = 1;
+}
+message WORLD_CLIENT_FRIEND_REQUEST_LIST_START {
+  int32 type = 1;
+  uint32 total_cnt = 2;
+}
+message WORLD_CLIENT_FRIEND_REQUEST_LIST {
+  int32 type = 1;
+  repeated .Mistgate._friend_request_info friend_request_list = 2;
+}
+message WORLD_CLIENT_FRIEND_REQUEST_LIST_END {
+  int32 type = 1;
+}
+message WORLD_HOMEWORLD_FRIEND_REQUEST_LIST_REQ {
+  int32 type = 1;
+  uint32 start_world_id = 2;
+}
+message HOMEWORLD_WORLD_FRIEND_REQUEST_LIST_ACK {
+  int32 type = 1;
+  repeated .Mistgate._friend_request_info friend_request_list = 2;
+}
+message CLIENT_WORLD_RECOMMEND_FRIEND_LIST {
+}
+message WORLD_CLIENT_RECOMMEND_FRIEND_LIST {
+  repeated .Mistgate._recommend_friend_info recommend_friend_list = 1;
+}
+message GAME_WORLD_RECOMMEND_FRIEND_LIST {
+}
+message WORLD_GAME_RECOMMEND_FRIEND_LIST {
+  repeated uint64 recommend_friend_list = 1;
+  uint64 user_uid = 2;
+}
+message CLIENT_WORLD_FRIEND_INVITE {
+  uint64 target_user_uid = 1;
+}
+message WORLD_CLIENT_FRIEND_INVITE {
+  int32 result = 1;
+  uint64 target_user_uid = 2;
+}
+message WORLD_CLIENT_NOTIFY_FRIEND_INVITE {
+  .Mistgate._friend_request_info friend_request_info = 1;
+}
+message CLIENT_WORLD_FRIEND_INVITE_CANCEL {
+  uint64 target_user_uid = 1;
+  bool all = 2;
+}
+message WORLD_CLIENT_FRIEND_INVITE_CANCEL {
+  int32 result = 1;
+  uint64 target_user_uid = 2;
+}
+message WORLD_CLIENT_NOTIFY_FRIEND_INVITE_CANCEL {
+  uint64 send_user_uid = 1;
+}
+message CLIENT_WORLD_FRIEND_INVITE_AGREE {
+  uint64 target_user_uid = 1;
+  bool all = 2;
+  bool agree = 3;
+}
+message WORLD_CLIENT_FRIEND_INVITE_AGREE {
+  int32 result = 1;
+  bool agree = 2;
+  .Mistgate._friend_info friend_info = 3;
+}
+message WORLD_CLIENT_NOTIFY_FRIEND_INVITE_AGREE {
+  bool agree = 1;
+  .Mistgate._friend_info friend_info = 2;
+}
+message CLIENT_WORLD_FRIEND_DEL {
+  uint64 friend_uid = 1;
+}
+message WORLD_CLIENT_FRIEND_DEL {
+  int32 result = 1;
+  uint64 friend_uid = 2;
+}
+message WORLD_CLIENT_NOTIFY_FRIEND_DEL {
+  uint64 friend_uid = 1;
+}
+message GAME_WORLD_NOTIFY_FRIEND {
+  uint64 friend_uid = 1;
+  uint64 req_friend_uid = 2;
+  int32 notify_type = 3;
+  .Mistgate._friend_info friend_info = 4;
+  bool is_cancel = 5;
+}
+message WORLD_GAME_NOTIFY_FRIEND {
+  uint64 friend_uid = 1;
+  uint64 req_friend_uid = 2;
+  int32 notify_type = 3;
+  .Mistgate._friend_info friend_info = 4;
+  bool is_cancel = 5;
+}
+message WORLD_CLIENT_FRIEND_ENTER_NOTIFY {
+  uint64 enter_friend_uid = 1;
+}
+message CLIENT_WORLD_FRIEND_SEARCH {
+  string name = 1;
+  int32 search_type = 2;
+}
+message WORLD_CLIENT_FRIEND_SEARCH {
+  int32 result = 1;
+  .Mistgate._friend_info_base friend_info_base = 2;
+  bool online = 3;
+  int32 search_type = 4;
+}
+message CLIENT_WORLD_FRIEND_FAVORITES {
+  uint64 friend_uid = 1;
+  bool favorites = 2;
+}
+message WORLD_CLIENT_FRIEND_FAVORITES {
+  int32 result = 1;
+  uint64 friend_uid = 2;
+  bool favorites = 3;
+}
+message GAME_WORLD_FRIEND_ENTER_NOTIFY {
+  uint64 user_uid = 1;
+  repeated uint64 friend_list = 2;
+}
+message WORLD_GAME_FRIEND_ADD_NOTIFY {
+  uint64 user_uid = 1;
+  uint64 friend_uid = 2;
+}
+message WORLD_GAME_FRIEND_DEL_NOTIFY {
+  uint64 user_uid = 1;
+  uint64 friend_uid = 2;
+}
+message GAME_WORLD_FRIEND_WARP_END {
+  bool is_login = 1;
+  uint32 start_world_id = 2;
+}
+message WORLD_GAME_FRIEND_LIST_NOTIFY {
+  uint64 user_uid = 1;
+  bool is_login = 2;
+  repeated uint64 friend_list = 3;
+}

@@ -1,0 +1,136 @@
+@page "/players/{CharacterId:long}"
+@attribute [Authorize(Policy = AdminRoles.ViewerPolicy)]
+@inherits AdminPage
+@using Mistgate.Admin.Players
+@inject AdminLookupService Names
+
+@if (_loaded && _detail is null)
+{
+    <PageHeader Title="Character not found" Icon="bi-person-x" />
+    <EmptyState Icon="bi-person-x" Title="@($"No character #{CharacterId}")"><a href="players">Back to the search</a></EmptyState>
+}
+else if (_detail is null)
+{
+    <Loading />
+}
+else
+{
+    var player = _detail.Summary;
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a href="players">Players</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@player.Name</li>
+        </ol>
+    </nav>
+
+    <PageHeader Title="@player.Name" Icon="bi-person"
+                Subtitle="@Describe(player)">
+        <Actions>
+            <PlayerActions Player="player" Account="_account" OnChanged="LoadAsync" />
+        </Actions>
+    </PageHeader>
+
+    <div class="mb-3"><PlayerStatusBadges Player="player" /></div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <StatCard Label="Level" Value="@player.Level.ToString()" Icon="bi-bar-chart-steps" IconClass="text-bg-primary">
+                <Detail>EXP @Display.Number(_detail.Exp)</Detail>
+            </StatCard>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <StatCard Label="Combat power" Value="@Display.Number(_detail.CombatPoint)" Icon="bi-lightning"
+                      IconClass="text-bg-danger" />
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <StatCard Label="Play time" Value="@Display.Duration(_detail.PlaytimeSeconds)" Icon="bi-hourglass"
+                      IconClass="text-bg-info">
+                <Detail>Created @Clock.Format(_detail.CreatedAt)</Detail>
+            </StatCard>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <StatCard Label="Last login" Value="@Display.Relative(player.LastLoginAt)" Icon="bi-clock" IconClass="text-bg-secondary">
+                <Detail>@Clock.Format(player.LastLoginAt)</Detail>
+            </StatCard>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-body fw-semibold"><i class="bi bi-geo-alt me-2"></i>Location</div>
+                <div class="card-body">
+                    <div class="fs-5">@Names.StageName(_detail.Location.StageId)</div>
+                    <div class="text-body-secondary small mb-2">Stage @_detail.Location.StageId</div>
+                    <code class="tabular">
+                        X @_detail.Location.X.ToString("0") · Y @_detail.Location.Y.ToString("0") · Z @_detail.Location.Z.ToString("0")
+                    </code>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <AccountCard Account="_account" CurrentCharacterId="player.CharacterId" />
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-xl-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-body fw-semibold"><i class="bi bi-coin me-2"></i>Currencies</div>
+                @if (_detail.Currencies.Count == 0)
+                {
+                    <EmptyState Icon="bi-coin" Title="No currency" />
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var currency in _detail.Currencies)
+                        {
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>
+                                    @Names.CurrencyName(currency.CostSubType)
+                                    <small class="text-body-secondary">#@currency.CostSubType</small>
+                                </span>
+                                <span class="tabular fw-semibold">@Display.Number(currency.Amount)</span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+        <div class="col-xl-8">
+            <InventoryTable Items="_detail.Items" />
+        </div>
+    </div>
+}
+
+@code {
+    private AdminPlayerDetail? _detail;
+    private AdminAccountDetail? _account;
+    private bool _loaded;
+
+    [Parameter]
+    public long CharacterId { get; set; }
+
+    protected override async Task LoadAsync()
+    {
+        _detail = await Services.RunAsync<AdminPlayerService, AdminPlayerDetail?>(service => service.GetAsync(CharacterId));
+        _account = _detail is null
+            ? null
+            : await Services.RunAsync<AdminPlayerService, AdminAccountDetail?>(
+                service => service.AccountAsync(_detail.Summary.AccountId));
+        _loaded = true;
+    }
+
+    private string Describe(AdminPlayerSummary player) =>
+        $"Character #{player.CharacterId} · account #{player.AccountId} · world {player.WorldId} · {Names.ClassName(player.ClassId)}";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_loaded && _detail?.Summary.CharacterId != CharacterId)
+        {
+            await LoadAsync();
+        }
+    }
+}

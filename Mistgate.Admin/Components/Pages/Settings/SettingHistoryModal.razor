@@ -1,0 +1,59 @@
+@* The changes of one setting from the audit log: when, who, the value before and after. *@
+@using Mistgate.Admin.Settings
+@using Mistgate.Domain.Admin
+
+<Modal Visible="Setting is not null" VisibleChanged="Close" Title="@($"History · {Setting?.Label}")" Icon="bi-clock-history"
+       Size="lg">
+    @if (Entries is null)
+    {
+        <Loading />
+    }
+    else if (Entries.Count == 0)
+    {
+        <EmptyState Icon="bi-clock-history" Title="Never changed from the panel">
+            The setting has its configuration file value.
+        </EmptyState>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead>
+                    <tr><th>When</th><th>Who</th><th>Change</th><th>Before</th><th>After</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var entry in Entries)
+                    {
+                        <tr>
+                            <td class="text-nowrap small">@Clock.Format(entry.At)</td>
+                            <td>@entry.Actor</td>
+                            <td><span class="badge text-bg-secondary">@entry.Action</span></td>
+                            <td class="audit-value font-monospace small">@Display.AuditValue(entry.OldValue)</td>
+                            <td class="audit-value font-monospace small">
+                                @Display.AuditValue(entry.NewValue)
+                                @if (entry.Details is not null)
+                                {
+                                    <div class="text-body-secondary fst-italic">@entry.Details</div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</Modal>
+
+@code {
+    /// <summary>The setting whose history is shown (null = closed).</summary>
+    [Parameter]
+    public AdminSettingView? Setting { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<AdminAuditEntry>? Entries { get; set; }
+
+    [Parameter]
+    public EventCallback OnClose { get; set; }
+
+    private Task Close(bool visible) => visible ? Task.CompletedTask : OnClose.InvokeAsync();
+}

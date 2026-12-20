@@ -1,0 +1,162 @@
+@page "/"
+@attribute [Authorize(Policy = AdminRoles.ViewerPolicy)]
+@inherits AdminPage
+@implements IAsyncDisposable
+@using Mistgate.Admin.Status
+
+<PageHeader Title="Dashboard" Icon="bi-speedometer2" Subtitle="This node at a glance; refreshed every few seconds.">
+    <Actions>
+        <span class="text-body-secondary small align-self-center">
+            @if (_refresh.Running)
+            {
+                <i class="bi bi-arrow-repeat me-1"></i>
+            }
+            Updated @Clock.FormatSeconds(_updatedAt)
+        </span>
+    </Actions>
+</PageHeader>
+
+@if (_status is null)
+{
+    <Loading />
+}
+else
+{
+    @if (_status.Draining)
+    {
+        <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
+            <i class="bi bi-hourglass-split"></i>
+            <div>The server is stopping: players are being saved and disconnected. <a href="maintenance">Maintenance</a></div>
+        </div>
+    }
+    @if (_status.SettingsPendingRestart > 0)
+    {
+        <div class="alert alert-info d-flex align-items-center gap-2" role="status">
+            <i class="bi bi-arrow-clockwise"></i>
+            <div>
+                @_status.SettingsPendingRestart changed setting(s) take effect at the next start.
+                <a href="settings">Game settings</a>
+            </div>
+        </div>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <StatCard Label="Status" Value="@(_status.Draining ? "Stopping" : "Running")"
+                      Icon="@(_status.Draining ? "bi-hourglass-split" : "bi-check-circle")"
+                      IconClass="@(_status.Draining ? "text-bg-warning" : "text-bg-success")">
+                <Detail>Up @Display.Duration(_status.UptimeSeconds) · since @Clock.Format(_status.StartedAt)</Detail>
+            </StatCard>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <StatCard Label="Players online" Value="@Display.Number(_status.PlayersOnline)" Icon="bi-people"
+                      IconClass="text-bg-primary">
+                <Detail>@_status.Worlds.Count world(s) on this node</Detail>
+            </StatCard>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <StatCard Label="Zones" Value="@Display.Number(_status.Zones)" Icon="bi-map" IconClass="text-bg-info">
+                <Detail>@Display.Number(_status.ZonesWithPlayers) with players</Detail>
+            </StatCard>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <StatCard Label="Memory" Value="@Display.Bytes(_status.WorkingSetBytes)" Icon="bi-memory"
+                      IconClass="text-bg-secondary">
+                <Detail>Managed heap @Display.Bytes(_status.ManagedHeapBytes)</Detail>
+            </StatCard>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-xl-8">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-body fw-semibold"><i class="bi bi-globe2 me-2"></i>Worlds</div>
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>World</th>
+                                <th>Region</th>
+                                <th>State</th>
+                                <th class="text-end">Online here</th>
+                                <th class="text-end">Online elsewhere</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var world in _status.Worlds)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="fw-semibold">@world.Name</span>
+                                        <small class="text-body-secondary">#@world.Id</small>
+                                    </td>
+                                    <td>@world.Region</td>
+                                    <td>
+                                        <span class="badge @(world.Open ? "text-bg-success" : "text-bg-secondary")">
+                                            @(world.Open ? "Open" : "Closed")
+                                        </span>
+                                    </td>
+                                    <td class="text-end tabular">@Display.Number(world.PlayersOnline)</td>
+                                    <td class="text-end tabular">@Display.Number(world.PlayersElsewhere)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-body fw-semibold"><i class="bi bi-info-circle me-2"></i>Server</div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between gap-3">
+                        <span class="text-body-secondary">Version</span>
+                        <span class="text-end text-break font-monospace small">@_status.Version</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-body-secondary">Node</span><span class="font-monospace small">@_status.NodeId</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-body-secondary">Cluster mode</span><span>@_status.ClusterMode</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-body-secondary">Started</span><span>@Clock.Format(_status.StartedAt)</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span class="text-body-secondary">Settings waiting for a restart</span>
+                        <span>@_status.SettingsPendingRestart</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private static readonly TimeSpan Interval = TimeSpan.FromSeconds(5);
+
+    private readonly AutoRefresh _refresh = new();
+    private AdminStatusView? _status;
+    private DateTime? _updatedAt;
+
+    protected override async Task LoadAsync()
+    {
+        _status = await Services.GetAsync<AdminStatusService, AdminStatusView>(service => service.Current());
+        _updatedAt = DateTime.UtcNow;
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender && RendererInfo.IsInteractive)
+        {
+            _refresh.Start(Interval, () => InvokeAsync(async () =>
+            {
+                await LoadAsync();
+                StateHasChanged();
+            }));
+            StateHasChanged();
+        }
+    }
+
+    public ValueTask DisposeAsync() => _refresh.DisposeAsync();
+}

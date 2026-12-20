@@ -1,0 +1,85 @@
+@* Schedules a notice: first showing (in the admin's time zone), repeat interval (0 = once), optional end, how long it is shown. *@
+@inherits AdminPage
+@using Mistgate.Admin.Announcements
+
+<div class="card shadow-sm h-100">
+    <div class="card-header bg-body fw-semibold"><i class="bi bi-calendar-plus me-2"></i>Schedule a notice</div>
+    <div class="card-body">
+        <label class="form-label" for="schedule-message">Message</label>
+        <textarea id="schedule-message" class="form-control mb-3" rows="2" maxlength="@AdminAnnouncementService.MaxMessageLength"
+                  @bind="_message" @bind:event="oninput"></textarea>
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <label class="form-label" for="schedule-start">First showing (@Clock.Label)</label>
+                <input id="schedule-start" type="datetime-local" class="form-control" @bind="_startsAt" />
+            </div>
+            <div class="col-sm-6">
+                <label class="form-label" for="schedule-end">Last showing by (@Clock.Label, optional)</label>
+                <input id="schedule-end" type="datetime-local" class="form-control" @bind="_endsAt" />
+            </div>
+            <div class="col-sm-6">
+                <label class="form-label" for="schedule-repeat">Repeat every</label>
+                <div class="input-group">
+                    <input id="schedule-repeat" type="number" class="form-control" min="0" @bind="_repeatMinutes" />
+                    <span class="input-group-text">minutes</span>
+                </div>
+                <div class="form-text">0 = show once.</div>
+            </div>
+            <div class="col-sm-6">
+                <label class="form-label" for="schedule-duration">Shown for</label>
+                <div class="input-group">
+                    <input id="schedule-duration" type="number" class="form-control" min="1"
+                           max="@AdminAnnouncementService.MaxDurationSeconds" @bind="_durationSeconds" />
+                    <span class="input-group-text">seconds</span>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="btn btn-primary mt-3" disabled="@(Busy || _message.Trim().Length == 0)"
+                @onclick="ScheduleAsync">
+            <i class="bi bi-calendar-check"></i> Schedule
+        </button>
+    </div>
+</div>
+
+@code {
+    private string _message = "";
+    private DateTime _startsAt;
+    private DateTime? _endsAt;
+    private int _repeatMinutes;
+    private int _durationSeconds = 60;
+
+    [Parameter]
+    public EventCallback OnScheduled { get; set; }
+
+    private async Task ScheduleAsync()
+    {
+        var request = new AdminScheduleRequest(_message, Clock.ToUtc(_startsAt), _repeatMinutes,
+            _endsAt is { } end ? Clock.ToUtc(end) : null, _durationSeconds);
+
+        var outcome = await ActAsync<AdminAnnouncementService, AdminScheduledNoticeView>(
+            AdminRoles.GamemasterPolicy,
+            service => service.ScheduleAsync(request, Actor),
+            notice => $"Notice scheduled for {Clock.Format(notice.NextAt)}.");
+
+        if (outcome.Succeeded)
+        {
+            _message = "";
+            await OnScheduled.InvokeAsync();
+        }
+    }
+
+    protected override Task LoadAsync()
+    {
+        _startsAt = NextQuarterHour();
+
+        return Task.CompletedTask;
+    }
+
+    private DateTime NextQuarterHour()
+    {
+        var now = Clock.ToLocal(DateTime.UtcNow);
+        var next = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute / 15 * 15, 0, DateTimeKind.Unspecified);
+
+        return next.AddMinutes(15);
+    }
+}

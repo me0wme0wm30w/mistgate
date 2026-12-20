@@ -1,0 +1,44 @@
+@* The operator buttons of one war site: open now, and (when they apply) end the phase, back to schedule, call off. *@
+@using Mistgate.Admin.WorldEvents
+@using Mistgate.Game.GuildWars
+
+<div class="btn-group btn-group-sm" role="group" aria-label="Site actions">
+    <button type="button" class="btn btn-outline-primary" @onclick="() => OnForce.InvokeAsync(Site)">
+        <i class="bi bi-play-circle"></i> Open now
+    </button>
+    <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        More
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+            <button type="button" class="dropdown-item" disabled="@(!Site.Forced)" @onclick="() => Run(GuildWarAction.End)">
+                <i class="bi bi-skip-end me-2"></i>End the current phase
+            </button>
+        </li>
+        <li>
+            <button type="button" class="dropdown-item" disabled="@(!Site.Forced)" @onclick="() => Run(GuildWarAction.Clear)">
+                <i class="bi bi-calendar3 me-2"></i>Back to the table schedule
+            </button>
+        </li>
+        <li><hr class="dropdown-divider" /></li>
+        <li>
+            <button type="button" class="dropdown-item text-danger" disabled="@(Site.Phase == GuildWarPhase.Idle || Site.Cancelled)"
+                    @onclick="() => Run(GuildWarAction.Cancel)">
+                <i class="bi bi-x-octagon me-2"></i>Call the cycle off
+            </button>
+        </li>
+    </ul>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public AdminWarSiteView Site { get; set; } = null!;
+
+    [Parameter]
+    public EventCallback<AdminWarSiteView> OnForce { get; set; }
+
+    [Parameter]
+    public EventCallback<(AdminWarSiteView Site, GuildWarAction Action)> OnAction { get; set; }
+
+    private Task Run(GuildWarAction action) => OnAction.InvokeAsync((Site, action));
+}

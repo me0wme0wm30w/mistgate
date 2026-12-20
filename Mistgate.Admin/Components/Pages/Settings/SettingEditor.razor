@@ -1,0 +1,66 @@
+@* The input of one setting, by kind: number (with its range), switch, choice, text, list or map. *@
+@using Mistgate.Admin.Settings
+@using Mistgate.Game.Settings
+
+@switch (Setting.Kind)
+{
+    case SettingKind.Integer or SettingKind.Number:
+        <div class="input-group">
+            <input type="number" class="form-control" id="@InputId" disabled="@Disabled" min="@Setting.Min"
+                   max="@Setting.Max" step="@(Setting.Kind == SettingKind.Integer ? "1" : "any")"
+                   @bind="Draft.Text" @bind:event="oninput" @bind:after="Changed" />
+            @if (Setting.Unit.Length > 0)
+            {
+                <span class="input-group-text">@Setting.Unit</span>
+            }
+        </div>
+        break;
+
+    case SettingKind.Boolean:
+        <div class="form-check form-switch fs-5 mb-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="@InputId" disabled="@Disabled"
+                   @bind="Draft.Flag" @bind:after="Changed" />
+            <label class="form-check-label fs-6" for="@InputId">@(Draft.Flag ? "On" : "Off")</label>
+        </div>
+        break;
+
+    case SettingKind.Choice:
+        <select class="form-select" id="@InputId" disabled="@Disabled" @bind="Draft.Text" @bind:after="Changed">
+            @foreach (var choice in Setting.AllowedValues)
+            {
+                <option value="@choice">@choice</option>
+            }
+        </select>
+        break;
+
+    case SettingKind.TextList:
+        <ListEditor Draft="Draft" Disabled="Disabled" InputId="@InputId" OnChanged="Changed" />
+        break;
+
+    case SettingKind.IntegerMap:
+        <MapEditor Draft="Draft" Disabled="Disabled" OnChanged="Changed" />
+        break;
+
+    default:
+        <textarea class="form-control" id="@InputId" rows="@(Draft.Text.Length > 40 ? 3 : 1)" disabled="@Disabled"
+                  @bind="Draft.Text" @bind:event="oninput" @bind:after="Changed"></textarea>
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public AdminSettingView Setting { get; set; } = null!;
+
+    [Parameter, EditorRequired]
+    public SettingDraft Draft { get; set; } = null!;
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    [Parameter]
+    public EventCallback OnChanged { get; set; }
+
+    private string InputId => "setting-" + Setting.Key.Replace('.', '-');
+
+    private Task Changed() => OnChanged.InvokeAsync();
+}

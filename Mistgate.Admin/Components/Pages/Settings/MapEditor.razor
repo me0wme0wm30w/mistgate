@@ -1,0 +1,53 @@
+@* Editor of a map setting: rows of a name and a whole number, with add / remove. *@
+
+@foreach (var entry in Draft.Entries)
+{
+    <div class="input-group input-group-sm mb-1" @key="entry">
+        <input type="text" class="form-control font-monospace" placeholder="Name" aria-label="Name" disabled="@Disabled"
+               @bind="entry.Key" @bind:event="oninput" @bind:after="Changed" />
+        <input type="number" class="form-control" placeholder="Value" aria-label="Value" step="1" disabled="@Disabled"
+               style="max-width: 8rem" @bind="entry.Value" @bind:event="oninput" @bind:after="Changed" />
+        @if (!Disabled)
+        {
+            <button type="button" class="btn btn-outline-danger" title="Remove" aria-label="Remove"
+                    @onclick="() => RemoveAsync(entry)">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        }
+    </div>
+}
+@if (Draft.Entries.Count == 0)
+{
+    <div class="text-body-secondary small mb-1">No entries</div>
+}
+@if (!Disabled)
+{
+    <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="AddAsync">
+        <i class="bi bi-plus-lg"></i> Add entry
+    </button>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public SettingDraft Draft { get; set; } = null!;
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    [Parameter]
+    public EventCallback OnChanged { get; set; }
+
+    private Task Changed() => OnChanged.InvokeAsync();
+
+    private Task AddAsync()
+    {
+        Draft.Entries.Add(new SettingMapEntry());
+        return Changed();
+    }
+
+    private Task RemoveAsync(SettingMapEntry entry)
+    {
+        Draft.Entries.Remove(entry);
+        return Changed();
+    }
+}

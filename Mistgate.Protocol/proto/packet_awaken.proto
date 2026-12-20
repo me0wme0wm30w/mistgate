@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+
+message _packet_c_update_awaken {
+  uint64 uid = 1;
+}
+message _packet_s_update_awaken {
+  int32 open_awaken_grade = 1;
+}

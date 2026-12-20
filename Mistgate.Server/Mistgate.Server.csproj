@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Host: composition root (Program, GameServiceRegistration), one [Packet] handler class per client request (Handlers/),
+       the HTTP bootstrap/auth endpoints (Http/), appsettings and the game table content (GameData/). -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Mistgate.Server</RootNamespace>
+    <!-- the admin panel's pages (Mistgate.Admin) need the framework's page script (_framework/blazor.web.js) -->
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mistgate.Protocol\Mistgate.Protocol.csproj" />
+    <ProjectReference Include="..\Mistgate.Config\Mistgate.Config.csproj" />
+    <ProjectReference Include="..\Mistgate.Domain\Mistgate.Domain.csproj" />
+    <ProjectReference Include="..\Mistgate.GameData\Mistgate.GameData.csproj" />
+    <ProjectReference Include="..\Mistgate.Persistence\Mistgate.Persistence.csproj" />
+    <ProjectReference Include="..\Mistgate.Persistence.Postgres\Mistgate.Persistence.Postgres.csproj" />
+    <ProjectReference Include="..\Mistgate.Net\Mistgate.Net.csproj" />
+    <ProjectReference Include="..\Mistgate.Game\Mistgate.Game.csproj" />
+    <ProjectReference Include="..\Mistgate.Cluster\Mistgate.Cluster.csproj" />
+    <ProjectReference Include="..\Mistgate.Cluster.Redis\Mistgate.Cluster.Redis.csproj" />
+    <ProjectReference Include="..\Mistgate.Updater\Mistgate.Updater.csproj" />
+    <ProjectReference Include="..\Mistgate.Admin\Mistgate.Admin.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="appsettings.local.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="GameData\**\*.*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

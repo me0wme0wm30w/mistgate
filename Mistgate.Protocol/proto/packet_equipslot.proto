@@ -1,0 +1,161 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+
+message _packet_c_equipItem {
+  uint64 UID = 1;
+  int32 position = 2;
+  uint64 ItemUID = 3;
+  int32 SlotType = 4;
+}
+message _packet_s_equipItem {
+  int32 result = 1;
+  int32 position = 2;
+  uint64 equipItemUID = 3;
+  uint64 unequipItemUID = 4;
+  int32 SlotType = 5;
+}
+message CLIENT_GAME_UNEQUIP_ITEM {
+  int32 equip_slot = 1;
+  int32 slot_type = 2;
+}
+message GAME_CLIENT_UNEQUIP_ITEM {
+  int32 result = 1;
+  int32 equip_slot = 2;
+  uint64 unequip_item_uid = 3;
+  int32 slot_type = 4;
+}
+message CLIENT_GAME_EQUIP_MAGIC_STONE {
+  int32 equip_slot = 1;
+  uint64 equip_item_uid = 2;
+}
+message GAME_CLIENT_EQUIP_MAGIC_STONE {
+  int32 result = 1;
+  int32 equip_slot = 2;
+  uint64 equip_item_uid = 3;
+  uint64 unequip_item_uid = 4;
+}
+message CLIENT_GAME_UNEQUIP_MAGIC_STONE {
+  int32 equip_slot = 1;
+}
+message GAME_CLIENT_UNEQUIP_MAGIC_STONE {
+  int32 result = 1;
+  int32 equip_slot = 2;
+  uint64 unequip_item_uid = 3;
+}
+message MAGIC_STONE_SLOT_INFO {
+  int32 equip_slot = 1;
+  uint64 equip_item_uid = 2;
+}
+message MAGIC_STONE_DECK_INFO {
+  int32 deck_index = 1;
+  repeated .Mistgate.MAGIC_STONE_SLOT_INFO slot_info = 2;
+}
+message CLIENT_GAME_MAGIC_STONE_DECK_LIST {
+}
+message GAME_CLIENT_MAGIC_STONE_DECK_LIST {
+  int32 active_deck_index = 1;
+  repeated .Mistgate.MAGIC_STONE_DECK_INFO deck_info = 2;
+}
+message CLIENT_GAME_MAGIC_STONE_DECK_SET {
+  int32 deck_index = 1;
+  int32 equip_slot = 2;
+  uint64 equip_item_uid = 3;
+}
+message GAME_CLIENT_MAGIC_STONE_DECK_SET {
+  int32 result = 1;
+  int32 deck_index = 2;
+  int32 equip_slot = 3;
+  uint64 equip_item_uid = 4;
+  uint64 unequip_item_uid = 5;
+}
+message CLIENT_GAME_MAGIC_STONE_DECK_DEL {
+  int32 deck_index = 1;
+  int32 unequip_slot = 2;
+  uint64 unequip_item_uid = 3;
+}
+message GAME_CLIENT_MAGIC_STONE_DECK_DEL {
+  int32 result = 1;
+  int32 deck_index = 2;
+  int32 unequip_slot = 3;
+  uint64 unequip_item_uid = 4;
+}
+message CLIENT_GAME_MAGIC_STONE_DECK_ENABLE {
+  int32 deck_index = 1;
+}
+message GAME_CLIENT_MAGIC_STONE_DECK_ENABLE {
+  int32 result = 1;
+  int32 deck_index = 2;
+}
+message _mystical_piece_slot_info {
+  int32 equip_slot = 1;
+  uint64 equip_item_uid = 2;
+}
+message _mystical_piece_deck_info {
+  int32 deck_index = 1;
+  repeated .Mistgate._mystical_piece_slot_info slot_info = 2;
+}
+message CLIENT_GAME_MYSTICAL_PIECE_DECK_LIST {
+}
+message GAME_CLIENT_MYSTICAL_PIECE_DECK_LIST {
+  int32 active_deck_index = 1;
+  repeated .Mistgate._mystical_piece_deck_info deck_info = 2;
+}
+message CLIENT_GAME_MYSTICAL_PIECE_DECK_SET {
+  int32 deck_index = 1;
+  int32 equip_slot = 2;
+  uint64 equip_item_uid = 3;
+}
+message GAME_CLIENT_MYSTICAL_PIECE_DECK_SET {
+  int32 result = 1;
+  int32 deck_index = 2;
+  int32 equip_slot = 3;
+  uint64 equip_item_uid = 4;
+  uint64 unequip_item_uid = 5;
+}
+message CLIENT_GAME_MYSTICAL_PIECE_DECK_DEL {
+  int32 deck_index = 1;
+  int32 unequip_slot = 2;
+  uint64 unequip_item_uid = 3;
+}
+message GAME_CLIENT_MYSTICAL_PIECE_DECK_DEL {
+  int32 result = 1;
+  int32 deck_index = 2;
+  int32 unequip_slot = 3;
+  uint64 unequip_item_uid = 4;
+}
+message CLIENT_GAME_MYSTICAL_PIECE_DECK_ENABLE {
+  int32 deck_index = 1;
+}
+message GAME_CLIENT_MYSTICAL_PIECE_DECK_ENABLE {
+  int32 result = 1;
+  int32 deck_index = 2;
+}
+message CLIENT_GAME_OPEN_MYSTICAL_PIECE_SLOT {
+  int32 slot_index = 1;
+}
+message GAME_CLIENT_OPEN_MYSTICAL_PIECE_SLOT {
+  int32 result = 1;
+  int32 slot_index = 2;
+  repeated .Mistgate._stack_item_info del_item_info = 3;
+}
+message CLIENT_GAME_SYMBOL_DECK_LIST {
+}
+message GAME_CLIENT_SYMBOL_DECK_LIST {
+  repeated .Mistgate._symbol_deck_info deck_infos = 1;
+}
+message CLIENT_GAME_SYMBOL_DECK_SAVE {
+  repeated .Mistgate._symbol_deck_info deck_infos = 1;
+}
+message GAME_CLIENT_SYMBOL_DECK_SAVE {
+  int32 result = 1;
+}
+message CLIENT_GAME_SYMBOL_DECK_ENABLE {
+  int32 deck_index = 1;
+}
+message GAME_CLIENT_SYMBOL_DECK_ENABLE {
+  int32 result = 1;
+  int32 deck_index = 2;
+}

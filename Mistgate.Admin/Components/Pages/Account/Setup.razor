@@ -1,0 +1,53 @@
+@page "/setup"
+@layout AuthLayout
+@attribute [ExcludeFromInteractiveRouting]
+@attribute [EnableRateLimiting(AdminAuthentication.LoginPolicy)]
+@using Microsoft.AspNetCore.RateLimiting
+
+<PageTitle>First-run setup · Server admin</PageTitle>
+
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <h1 class="h5 mb-1">Create the owner account</h1>
+        <p class="text-body-secondary small mb-3">
+            No admin account exists yet. Use the one-time setup token from the server log
+            (<code>first-run setup token</code>) or the configured <code>Mistgate:Admin:SetupToken</code>.
+        </p>
+
+        @if (_error is not null)
+        {
+            <div class="alert alert-danger py-2" role="alert"><i class="bi bi-exclamation-octagon me-2"></i>@_error</div>
+        }
+
+        <EditForm Model="Form" FormName="setup" OnValidSubmit="SetupAsync" method="post">
+            <DataAnnotationsValidator />
+            <div class="mb-3">
+                <label class="form-label" for="token">Setup token</label>
+                <InputText id="token" class="form-control font-monospace" @bind-Value="Form.Token" autocomplete="off" />
+                <ValidationMessage For="() => Form.Token" class="invalid-feedback d-block" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="username">Owner username</label>
+                <InputText id="username" class="form-control" @bind-Value="Form.Username" autocomplete="username" />
+                <div class="form-text">3-64 letters, digits, '.', '_' or '-'.</div>
+                <ValidationMessage For="() => Form.Username" class="invalid-feedback d-block" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="password">Password</label>
+                <InputText id="password" type="password" class="form-control" @bind-Value="Form.Password"
+                           autocomplete="new-password" />
+                <div class="form-text">At least @AdminCredentialRules.MinPasswordLength characters.</div>
+                <ValidationMessage For="() => Form.Password" class="invalid-feedback d-block" />
+            </div>
+            <div class="mb-4">
+                <label class="form-label" for="confirm">Repeat the password</label>
+                <InputText id="confirm" type="password" class="form-control" @bind-Value="Form.ConfirmPassword"
+                           autocomplete="new-password" />
+                <ValidationMessage For="() => Form.ConfirmPassword" class="invalid-feedback d-block" />
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-person-plus me-1"></i>Create owner and sign in
+            </button>
+        </EditForm>
+    </div>
+</div>

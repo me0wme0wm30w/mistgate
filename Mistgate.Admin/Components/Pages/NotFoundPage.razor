@@ -1,0 +1,9 @@
+@page "/not-found"
+@attribute [Authorize(Policy = AdminRoles.ViewerPolicy)]
+@layout MainLayout
+
+<PageTitle>Not found · Server admin</PageTitle>
+
+<EmptyState Icon="bi-signpost-split" Title="This page does not exist">
+    <a href="">Back to the dashboard</a>
+</EmptyState>

@@ -1,0 +1,462 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+import "packet_guild_war_common.proto";
+
+message _guild_tournament_info {
+  int32 guild_tournament_status = 1;
+  uint64 battle_start_time = 2;
+}
+message _guild_tournament_server_info {
+  int32 guild_tournament_status = 1;
+  uint64 battle_start_time = 2;
+}
+message _guild_tournament_guild_info {
+  uint64 guild_uid = 1;
+  string guild_name = 2;
+  string master_name = 3;
+  uint32 guild_mark = 4;
+  uint32 guild_mark_edge = 5;
+  uint32 world_id = 6;
+}
+message _guild_tournament_zone_enter_guild_info {
+  .Mistgate._guild_tournament_guild_info guild_info = 1;
+  int32 guild_camp_kind = 2;
+  int32 guild_point = 3;
+}
+message _guild_tournament_user_ranking_info {
+  uint64 guild_uid = 1;
+  uint64 user_uid = 2;
+  string user_name = 3;
+  uint64 first_score_get_time = 4;
+  uint32 player_kill_score = 5;
+  uint32 occupation_score = 6;
+  uint32 monster_kill_score = 7;
+}
+message _guild_tournament_battle_result_info {
+  uint64 win_guild_uid = 1;
+  uint64 mvp_user_uid = 2;
+  repeated .Mistgate._guild_tournament_user_ranking_info user_ranking_info_list = 3;
+}
+message _guild_tournament_zone_score_info {
+  int32 zone_index = 1;
+  .Mistgate._guild_tournament_guild_info guild_info_a = 2;
+  uint32 score_a = 3;
+  .Mistgate._guild_tournament_guild_info guild_info_b = 4;
+  uint32 score_b = 5;
+}
+message _guild_tournament_battle_guild_info {
+  .Mistgate._guild_tournament_guild_info guild_info = 1;
+  int64 guild_combat_point = 2;
+  uint32 score = 3;
+}
+message _guild_tournament_battle_user_info {
+  string user_name = 1;
+}
+message _guild_tournament_skill_info {
+  int32 guild_tournament_skill_tid = 1;
+  int32 skill_index = 2;
+}
+message _guild_tournament_board_user_view_info {
+  uint64 user_uid = 1;
+  uint64 guild_uid = 2;
+  bool is_guild_master = 3;
+  uint64 party_uid = 4;
+  bool is_party_leader = 5;
+  uint32 user_status = 6;
+  .Mistgate._vector3 cur_pos = 7;
+}
+message _guild_tournament_board_skill_info {
+  int32 guild_tournament_skill_tid = 1;
+  int32 skill_index = 2;
+  uint64 use_time = 3;
+}
+message _guild_tournament_skill_use_info {
+  int32 guild_tournament_skill_tid = 1;
+  uint64 use_time = 2;
+  int32 skill_point = 3;
+}
+message _guild_tournament_enemy_skill_use_info {
+  int32 guild_tournament_skill_tid = 1;
+  uint64 use_time = 2;
+}
+message _guild_tournament_world_sync_guild_info {
+  uint64 guild_uid = 1;
+  int32 r1_match_index = 2;
+  uint32 score = 3;
+  int32 r1_result_type = 4;
+  int32 r2_result_type = 5;
+  int32 r3_result_type = 6;
+  int32 r4_result_type = 7;
+  int32 r5_result_type = 8;
+}
+message _guild_tournament_world_sync_user_info {
+  uint64 user_uid = 1;
+  string user_name = 2;
+}
+message _guild_tournament_gm_round_schedule_info {
+  int32 round = 1;
+  int32 start_day = 2;
+  int32 start_hour = 3;
+  int32 start_minute = 4;
+  uint64 update_time = 5;
+}
+message _guild_tournament_selected_guild_info {
+  uint64 guild_uid = 1;
+}
+message _guild_tournament_history_guild_info {
+  int32 num = 1;
+  .Mistgate._guild_tournament_guild_info guild_info = 2;
+}
+message _guild_tournament_match_guild_info {
+  .Mistgate._guild_tournament_guild_info guild_info = 1;
+  int32 r1_match_index = 2;
+  int32 win_round = 3;
+  bool is_called_game = 4;
+}
+message _guild_tournament_territory_player_count_type_info {
+  uint64 object_uid = 1;
+  int32 object_tid = 2;
+  uint64 ownner_guild_uid = 3;
+  uint64 point_ownner_guild_uid = 4;
+  uint32 cur_point = 5;
+}
+message _guild_tournament_boss_monster_life_info {
+  int32 monster_tid = 1;
+  uint64 gen_time = 2;
+  uint64 delete_time = 3;
+}
+message _guild_tournament_buff_monster_life_info {
+  int32 gen_group = 1;
+  int32 monster_tid = 2;
+  uint64 gen_time = 3;
+  uint64 delete_time = 4;
+}
+message _guild_tournament_territory_info {
+  int32 territory_tid = 1;
+  bool is_barrier = 2;
+  int32 guild_tournament_skill_tid = 3;
+}
+message _guild_tournament_territory_casting_info {
+  int32 territory_tid = 1;
+  bool is_casting = 2;
+}
+message _guild_tournament_zone_create_guild_skill_info {
+  int32 guild_tournament_skill_tid = 1;
+  int32 skill_index = 2;
+  uint64 use_time = 3;
+}
+message _guild_tournament_zone_create_guild_info {
+  uint64 guild_uid = 1;
+  int32 r1_match_index = 2;
+  int32 skill_point = 3;
+  uint32 score = 4;
+  repeated .Mistgate._guild_tournament_zone_create_guild_skill_info guild_skill_info_list = 5;
+}
+message _guild_tournament_zone_create_user_info {
+  uint64 user_uid = 1;
+  string user_name = 2;
+  uint64 guild_uid = 3;
+  uint64 first_score_get_time = 4;
+  int32 player_kill_score = 5;
+  int32 occupation_score = 6;
+  int32 monster_kill_score = 7;
+}
+message _guild_tournament_zone_create_territory_info {
+  int32 territory_tid = 1;
+  uint64 occupy_guild_uid = 2;
+  uint32 hp = 3;
+}
+message _guild_tournament_zone_create_monster_info {
+  int32 monster_tid = 1;
+  uint64 gen_time = 2;
+  uint64 delete_time = 3;
+}
+message _guild_tournament_zone_create_info {
+  int32 round = 1;
+  int32 zone_index = 2;
+  .Mistgate._guild_tournament_server_info guild_tournament_server_info = 3;
+  repeated .Mistgate._guild_tournament_zone_create_guild_info guild_info_list = 4;
+  repeated .Mistgate._guild_tournament_zone_create_user_info user_info_list = 5;
+  repeated .Mistgate._guild_tournament_zone_create_territory_info territory_info_list = 6;
+  repeated .Mistgate._guild_tournament_zone_create_monster_info monster_info_list = 7;
+  int32 num = 8;
+}
+message CLIENT_WORLD_REQ_GUILD_TOURNAMENT_APPLICATION_INFO {
+}
+message WORLD_CLIENT_ACK_GUILD_TOURNAMENT_APPLICATION_INFO {
+  uint32 result = 1;
+  int32 guild_tournament_status = 2;
+  uint64 next_status_time = 3;
+  bool is_applied = 4;
+  int32 num = 5;
+}
+message CLIENT_WORLD_REQ_GUILD_TOURNAMENT_APPLICATION {
+}
+message WORLD_CLIENT_ACK_GUILD_TOURNAMENT_APPLICATION {
+  uint32 result = 1;
+  int32 guild_tournament_status = 2;
+  uint64 next_status_time = 3;
+  bool is_applied = 4;
+  int32 num = 5;
+}
+message WORLD_WORLD_SYNC_GUILD_TOURNAMENT_APPLICATION {
+  int32 num = 1;
+  repeated uint64 guild_uid_list = 2;
+}
+message CLIENT_WORLD_REQ_GUILD_TOURNAMENT_HISTORY_GUILD_INFO {
+}
+message WORLD_CLIENT_ACK_GUILD_TOURNAMENT_HISTORY_GUILD_INFO {
+  uint32 result = 1;
+  repeated .Mistgate._guild_tournament_history_guild_info guild_tournament_history_guild_info_list = 2;
+}
+message CLIENT_WORLD_REQ_GUILD_TOURNAMENT_MATCH_INFO {
+}
+message WORLD_CLIENT_ACK_GUILD_TOURNAMENT_MATCH_INFO {
+  uint32 result = 1;
+  .Mistgate._guild_tournament_info guild_tournament_info = 2;
+  repeated .Mistgate._guild_tournament_match_guild_info guild_tournament_match_guild_info_list = 3;
+}
+message CLIENT_WORLD_REQ_GUILD_TOURNAMENT_GUILD_SCORE_INFO {
+  int32 req_type = 1;
+}
+message WORLD_CLIENT_ACK_GUILD_TOURNAMENT_GUILD_SCORE_INFO {
+  uint32 result = 1;
+  repeated .Mistgate._guild_tournament_zone_score_info guild_tournament_zone_score_info_list = 2;
+}
+message CLIENT_WORLD_REQ_GUILD_TOURNAMENT_BATTLE_INFO {
+}
+message WORLD_CLIENT_ACK_GUILD_TOURNAMENT_BATTLE_INFO {
+  uint32 result = 1;
+  repeated .Mistgate._guild_tournament_battle_guild_info guild_tournament_battle_guild_info_list = 2;
+  repeated .Mistgate._guild_tournament_battle_user_info guild_tournament_battle_user_info_list = 3;
+}
+message CLIENT_WORLD_REQ_GUILD_TOURNAMENT_SKILL_INFO {
+}
+message WORLD_CLIENT_ACK_GUILD_TOURNAMENT_SKILL_INFO {
+  uint32 result = 1;
+  repeated .Mistgate._guild_tournament_skill_info guild_tournament_skill_info_list = 2;
+}
+message CLIENT_WORLD_REQ_GUILD_TOURNAMENT_SKILL_UPDATE {
+  repeated .Mistgate._guild_tournament_skill_info guild_tournament_skill_info_list = 1;
+}
+message WORLD_CLIENT_ACK_GUILD_TOURNAMENT_SKILL_UPDATE {
+  uint32 result = 1;
+}
+message WORLD_WORLD_SYNC_GUILD_TOURNAMENT_SKILL_UPDATE {
+  uint64 guild_uid = 1;
+  uint64 update_time = 2;
+  repeated .Mistgate._guild_tournament_skill_info guild_tournament_skill_info_list = 3;
+}
+message WORLD_GAME_NTF_GUILD_TOURNAMENT_SKILL_UPDATE {
+  uint64 guild_tournament_zone_uid = 1;
+  uint64 guild_uid = 2;
+  repeated .Mistgate._guild_tournament_skill_info guild_tournament_skill_info_list = 3;
+}
+message GAME_WORLD_NTF_GUILD_TOURNAMENT_TERRITORY_OCCUPY {
+  uint64 guild_tournament_zone_uid = 1;
+  int32 zone_index = 2;
+  int32 territory_tid = 3;
+  uint64 occupy_guild_uid = 4;
+  uint64 user_uid = 5;
+  string user_name = 6;
+}
+message GAME_WORLD_NTF_GUILD_TOURNAMENT_MONSTER_HP {
+  uint64 guild_tournament_zone_uid = 1;
+  int32 zone_index = 2;
+  int32 territory_tid = 3;
+  int32 monster_tid = 4;
+  uint32 hp = 5;
+}
+message GAME_CLIENT_NTF_GUILD_TOURNAMENT_ZONE_ENTER_INFO {
+  .Mistgate._guild_tournament_info guild_tournament_info = 1;
+  repeated .Mistgate._guild_tournament_zone_enter_guild_info zone_enter_guild_info_list = 2;
+  repeated .Mistgate._guild_war_board_command_info command_info_list = 3;
+  repeated .Mistgate._guild_tournament_territory_player_count_type_info territory_player_count_type_info_list = 4;
+  .Mistgate._guild_tournament_boss_monster_life_info boss_monster_life_info = 5;
+  repeated .Mistgate._guild_tournament_buff_monster_life_info guild_tournament_buff_monster_life_info_list = 6;
+  repeated .Mistgate._guild_tournament_territory_info guild_tournament_territory_info_list = 7;
+  repeated .Mistgate._guild_tournament_territory_casting_info guild_tournament_territory_casting_info_list = 8;
+}
+message WORLD_GAME_NTF_GUILD_TOURNAMENT_STATUS_CHANGE {
+  uint64 guild_tournament_zone_uid = 1;
+  .Mistgate._guild_tournament_zone_create_info guild_tournament_zone_create_info = 2;
+  .Mistgate._guild_tournament_battle_result_info guild_tournament_battle_result_info = 3;
+}
+message WORLD_CLIENT_NTF_GUILD_TOURNAMENT_INFO {
+  .Mistgate._guild_tournament_info guild_tournament_info = 1;
+}
+message WORLD_CLIENT_NTF_GUILD_TOURNAMENT_FINAL_RESULT_TO_ALL_USER {
+  int32 num = 1;
+  .Mistgate._guild_tournament_guild_info win_guild_info = 2;
+}
+message GAME_CLIENT_NTF_RESULT_GUILD_TOURNAMENT_TO_BATTLE_USER {
+  uint64 win_guild_uid = 1;
+  uint64 mvp_user_uid = 2;
+  string mvp_user_name = 3;
+  repeated .Mistgate._guild_tournament_user_ranking_info user_ranking_info_list = 4;
+  int32 num = 5;
+}
+message WORLD_GAME_SYNC_GUILD_TOURNAMENT_INFO_IN_ZONE_GROUP {
+  .Mistgate._guild_tournament_server_info guild_tournament_server_info = 1;
+}
+message WORLD_WORLD_SYNC_GUILD_TOURNAMENT_INFO {
+  bool is_init_sync_guild_tournament_info = 1;
+  .Mistgate._guild_tournament_server_info guild_tournament_server_info = 2;
+  repeated .Mistgate._guild_tournament_world_sync_guild_info guild_tournament_world_sync_guild_info_list = 3;
+  repeated .Mistgate._guild_tournament_gm_round_schedule_info guild_tournament_gm_round_schedule_info_list = 4;
+  bool is_conquer_server_disconnected_with_relay = 5;
+}
+message WORLD_WORLD_SYNC_GUILD_TOURNAMENT_USER_INFO {
+  uint64 guild_uid_1 = 1;
+  repeated .Mistgate._guild_tournament_world_sync_user_info guild_tournament_world_sync_user_info_list_1 = 2;
+  uint64 guild_uid_2 = 3;
+  repeated .Mistgate._guild_tournament_world_sync_user_info guild_tournament_world_sync_user_info_list_2 = 4;
+}
+message SERVER_CLIENT_NTF_GUILD_TOURNAMENT_NOTICE {
+  uint32 notice_type = 1;
+  string guild_name = 2;
+  int32 monster_tid = 3;
+  int32 object_tid = 4;
+  int32 round = 5;
+  int32 num = 6;
+}
+message GAME_WORLD_NTF_GUILD_TOURNAMENT_GUILD_SCORE {
+  uint64 guild_uid = 1;
+  uint32 guild_score = 2;
+  uint32 add_score = 3;
+  uint64 user_uid = 4;
+  uint64 first_score_get_time = 5;
+  uint32 player_kill_score = 6;
+  uint32 occupation_score = 7;
+  uint32 monster_kill_score = 8;
+}
+message CLIENT_GAME_REQ_GUILD_TOURNAMENT_RANK_INFO {
+}
+message GAME_CLIENT_ACK_GUILD_TOURNAMENT_RANK_INFO {
+  uint32 result = 1;
+  repeated .Mistgate._guild_tournament_user_ranking_info user_ranking_info_list = 2;
+}
+message CLIENT_GAME_REQ_GUILD_TOURNAMENT_BOARD_INFO {
+  int32 info_req_kind = 1;
+}
+message GAME_CLIENT_ACK_GUILD_TOURNAMENT_BOARD_INFO {
+  uint32 result = 1;
+}
+message GAME_CLIENT_NTF_GUILD_TOURNAMENT_BOARD_MOVE_INFO {
+  int32 info_req_kind = 1;
+  repeated .Mistgate._guild_war_board_user_move_info user_move_info_list = 2;
+}
+message GAME_CLIENT_NTF_GUILD_TOURNAMENT_BOARD_INFO {
+  int32 info_req_kind = 1;
+  bool is_modify = 2;
+  repeated .Mistgate._guild_tournament_board_user_view_info user_view_info_list = 3;
+  repeated .Mistgate._guild_war_board_command_info command_info_list = 4;
+  repeated .Mistgate._guild_tournament_board_skill_info skill_info_list = 5;
+  int32 skill_point = 6;
+}
+message CLIENT_GAME_REQ_GUILD_TOURNAMENT_SKILL_USE {
+  int32 guild_tournament_skill_tid = 1;
+}
+message GAME_CLIENT_ACK_GUILD_TOURNAMENT_SKILL_USE {
+  uint32 result = 1;
+  .Mistgate._guild_tournament_skill_use_info skill_use_info = 2;
+}
+message GAME_CLIENT_NTF_GUILD_TOURNAMENT_SKILL_USE {
+  .Mistgate._guild_tournament_skill_use_info skill_use_info = 1;
+}
+message GAME_CLIENT_NTF_GUILD_TOURNAMENT_SKILL_USE_TO_OTHER_GUILD {
+  .Mistgate._guild_tournament_enemy_skill_use_info enemy_skill_use_info = 1;
+}
+message CLIENT_WORLD_REQ_GUILD_TOURNAMENT_SELECTED_GUILD_INFO {
+}
+message WORLD_CLIENT_ACK_GUILD_TOURNAMENT_SELECTED_GUILD_INFO {
+  repeated .Mistgate._guild_tournament_selected_guild_info guild_tournament_selected_guild_info_list = 1;
+  .Mistgate._guild_tournament_info guild_tournament_info = 2;
+}
+message WORLD_CLIENT_NTF_GUILD_TOURNAMENT_SELECTED_GUILD_INFO {
+  repeated .Mistgate._guild_tournament_selected_guild_info guild_tournament_selected_guild_info_list = 1;
+}
+message GAME_CLIENT_NTF_TERRITORY_PLAYER_COUNT_TYPE_INFO {
+  .Mistgate._guild_tournament_territory_player_count_type_info territory_player_count_type_info = 1;
+}
+message GAME_WORLD_NTF_GUILD_TOURNAMENT_SKILL_POINT_ADD {
+  uint64 guild_tournament_zone_uid = 1;
+  uint64 guild_uid = 2;
+  int32 tatal_skill_point = 3;
+  int32 add_skill_point = 4;
+}
+message GAME_CLIENT_NTF_GUILD_TOURNAMENT_SKILL_POINT_ADD {
+  int32 skill_point = 1;
+}
+message GAME_CLIENT_NTF_GUILD_TOURNAMENT_GUILD_POINT_ADD {
+  uint64 guild_uid = 1;
+  int32 guild_point = 2;
+}
+message GAME_CLIENT_NTF_GUILD_TOURNAMENT_BOSS_MONSTER_LIFE_INFO {
+  .Mistgate._guild_tournament_boss_monster_life_info boss_monster_life_info = 1;
+}
+message GAME_CLIENT_NTF_GUILD_TOURNAMENT_BUFF_MONSTER_LIFE_INFO {
+  .Mistgate._guild_tournament_buff_monster_life_info guild_tournament_buff_monster_life_info = 1;
+}
+message GAME_CLIENT_NTF_GUILD_TOURNAMENT_TERRITORY_INFO {
+  .Mistgate._guild_tournament_territory_info guild_tournament_territory_info = 1;
+}
+message GAME_CLIENT_NTF_GUILD_TOURNAMENT_TERRITORY_CASTING_INFO {
+  .Mistgate._guild_tournament_territory_casting_info guild_tournament_territory_casting_info = 1;
+}
+message WORLD_GAME_NTF_GUILD_TOURNAMENT_CALLED_GAME {
+  uint64 guild_tournament_zone_uid = 1;
+  .Mistgate._guild_tournament_battle_result_info guild_tournament_battle_result_info = 2;
+}
+message GAME_WORLD_NTF_GUILD_TOURNAMENT_SKILL_USE {
+  uint64 guild_tournament_zone_uid = 1;
+  uint64 guild_uid = 2;
+  .Mistgate._guild_tournament_skill_use_info skill_use_info = 3;
+}
+message CLIENT_GAME_REQ_GUILD_TOURNAMENT_SKILL_SUMMON_JOIN {
+}
+message GAME_CLIENT_ACK_GUILD_TOURNAMENT_SKILL_SUMMON_JOIN {
+  uint32 result = 1;
+}
+message WORLD_WORLD_SYNC_GUILD_TOURNAMENT_APPLICATION_INIT {
+  int32 num = 1;
+}
+message WORLD_WORLD_SYNC_GUILD_TOURNAMENT_WINNER_GUILD {
+  int32 num = 1;
+  uint64 guild_uid = 2;
+  string guild_name = 3;
+  uint32 guild_mark = 4;
+  uint32 guild_mark_edge = 5;
+  uint32 world_id = 6;
+}
+message WORLD_WORLD_SYNC_GUILD_TOURNAMENT_NOTICE {
+  uint32 notice_type = 1;
+  uint64 guild_uid = 2;
+  string guild_name = 3;
+  int32 round = 4;
+  int32 num = 5;
+}
+message GAME_WORLD_NTF_GUILD_TOURNAMENT_MONSTER_LIFE_INFO {
+  uint64 guild_tournament_zone_uid = 1;
+  int32 zone_index = 2;
+  int32 monster_tid = 3;
+  uint64 gen_time = 4;
+  uint64 delete_time = 5;
+}
+message WORLD_CLIENT_NTF_GUILD_TOURNAMENT_CALLED_GAME {
+  uint64 win_guild_uid = 1;
+  uint64 lose_guild_uid = 2;
+}
+message CLIENT_WORLD_NTF_GUILD_TOURNAMENT_UI_CLOSE {
+}
+message WORLD_WORLD_NTF_GUILD_TOURNAMENT_CALLED_GAME {
+  uint64 win_guild_uid = 1;
+  uint64 lose_guild_uid = 2;
+}
+message WORLD_WORLD_SYNC_GUILD_TOURNAMENT_GUILD_SCORE {
+  uint64 guild_uid = 1;
+  uint32 score = 2;
+}

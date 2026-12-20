@@ -1,0 +1,39 @@
+# build output
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# runtime state and secrets (never commit)
+auth.secret
+*.secret
+*.db
+*.db-shm
+*.db-wal
+backups/
+*.log
+appsettings.*.local.json
+.env
+
+# client-derived data: extracted from the game client the operator already has (tables ≈115 MB, navmesh ≈131 MB);
+# provided at runtime instead of versioned (see Mistgate.Server/GameData/README.md)
+Mistgate.Server/GameData/tables/
+Mistgate.Server/GameData/navmesh/
+# updater state and work folders (Mistgate:Updater): runtime state of the installed game data
+Mistgate.Server/GameData/update-state.json
+Mistgate.Server/GameData/.update/
+
+# docker compose secrets (database password, auth.secret)
+secrets/
+
+# private research notes (client addresses etc.), never published
+.notes/
+*.stackdump
+appsettings.local.json
+__pycache__/
+*.pyc
+.buildlock/
+
+# local stop token of the admin stop path (generated at boot next to auth.secret)
+*.stop-token

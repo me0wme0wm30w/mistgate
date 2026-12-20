@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+import "info_item.proto";
+
+message _divine_dragon_info {
+  int32 hole_id = 1;
+  int32 hole_grade = 2;
+  int32 hole_count = 3;
+  repeated .Mistgate.ItemOptionInfo random_option_list = 4;
+}
+message CLIENT_GAME_DIVINE_DRAGON_INFO {
+}
+message GAME_CLIENT_DIVINE_DRAGON_INFO {
+  repeated .Mistgate._divine_dragon_info info_list = 1;
+  .Mistgate._divine_dragon_info undecided_info = 2;
+  bool is_option_change = 3;
+}
+message CLIENT_GAME_DIVINE_DRAGON_OPEN {
+  int32 divine_tid = 1;
+  uint32 item_use_id = 2;
+}
+message GAME_CLIENT_DIVINE_DRAGON_OPEN {
+  int32 result = 1;
+  bool is_reopen = 2;
+  .Mistgate._divine_dragon_info divine_dragon_info = 3;
+  .Mistgate._cost_info cost_info = 4;
+  repeated .Mistgate._stack_item_info del_item_list = 5;
+}
+message CLIENT_GAME_DIVINE_DRAGON_OPTION_CHANGE {
+  int32 hole_id = 1;
+}
+message GAME_CLIENT_DIVINE_DRAGON_OPTION_CHANGE {
+  int32 result = 1;
+  .Mistgate._divine_dragon_info divine_dragon_info = 2;
+  repeated .Mistgate._cost_info cost_list = 3;
+  repeated .Mistgate._stack_item_info del_item_list = 4;
+}
+message CLIENT_GAME_DIVINE_DRAGON_OPTION_ACCEPT {
+  bool accept = 1;
+}
+message GAME_CLIENT_DIVINE_DRAGON_OPTION_ACCEPT {
+  int32 result = 1;
+  bool accept = 2;
+  .Mistgate._divine_dragon_info divine_dragon_info = 3;
+}

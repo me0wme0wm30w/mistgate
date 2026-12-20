@@ -1,0 +1,437 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+import "packet_guild_war_sabuk.proto";
+import "packet_guild_tournament.proto";
+
+message _channel_info {
+  int32 channel_index = 1;
+  int32 party_member_count = 2;
+  int32 status = 3;
+  int32 boss_tid = 4;
+}
+message _raid_reward_info {
+  int32 item_index = 1;
+  int32 count = 2;
+}
+message _user_raid_reward_info {
+  uint64 user_uid = 1;
+  repeated .Mistgate._raid_reward_info default_reward_info = 2;
+  repeated .Mistgate._raid_reward_info random_reward_info = 3;
+  string nickname = 4;
+  uint32 class_id = 5;
+  uint32 level = 6;
+  repeated .Mistgate._raid_reward_info event_reward_info = 7;
+}
+message _battle_field_user_reward_info {
+  uint64 party_uid = 1;
+  uint64 user_uid = 2;
+  string nickname = 3;
+  uint32 class_id = 4;
+  uint32 level = 5;
+  uint32 killcount = 6;
+}
+message _packet_s_wg_request_remove_zone {
+  uint64 zone_unique = 1;
+}
+message _packet_s_gw_remove_zone_result {
+  uint64 zone_unique = 1;
+  bool remove_result = 2;
+}
+message _packet_client_game_channel_move {
+  uint64 user_uid = 1;
+  int32 channel_index = 2;
+}
+message GAME_WORLD_CHANNEL_MOVE_CHECK {
+  uint64 user_uid = 1;
+  .Mistgate._casting_info casting_info = 2;
+}
+message WORLD_GAME_CHANNEL_MOVE_CHECK {
+  uint64 user_uid = 1;
+  .Mistgate._casting_info casting_info = 3;
+}
+message _packet_game_world_channel_move {
+  uint64 user_uid = 1;
+  int32 channel_index = 2;
+  .Mistgate._vector3 loc = 3;
+}
+message _packet_world_client_channel_list {
+  uint64 user_uid = 1;
+  int32 cur_channel_index = 2;
+  repeated .Mistgate._channel_info channel_info = 3;
+}
+message _packet_client_world_channel_list {
+  uint64 user_uid = 1;
+}
+message _packet_s_enter_story_zone {
+  uint64 enter_user_uid = 1;
+  int32 stageid = 2;
+  .Mistgate._vector3 loc = 3;
+}
+message _packet_s_enter_phasing_zone {
+  uint64 enter_user_uid = 1;
+  int32 enter_phasing_id = 2;
+  int32 stageid = 3;
+  .Mistgate._vector3 loc = 4;
+}
+message _packet_s_leave_phasing_zone {
+  uint64 leave_user_uid = 1;
+  int32 stageid = 2;
+  .Mistgate._vector3 loc = 3;
+}
+message _packet_s_world_boss_raid_count_down {
+  int32 left_time_sec = 1;
+}
+message CLIENT_WORLD_INSTANCE_DUNGEON_ENTER {
+  uint64 uid = 1;
+  uint32 world_boss_raid_id = 2;
+  bool is_party = 3;
+}
+message WORLD_CLIENT_INSTANCE_DUNGEON_ENTER_ERROR {
+  uint64 receive_user_id = 1;
+  int32 error_id = 2;
+}
+message _packet_c_instance_zone_out {
+  uint64 uid = 1;
+  int32 out_stage_type = 2;
+}
+message _packet_game_client_channel_move_fail {
+  uint64 user_uid = 1;
+  int32 error_id = 2;
+}
+message _packet_s_notify_stage_clear_to_world_server {
+  uint64 zone_uid = 1;
+}
+message _packet_s_reward_receve_info {
+  repeated .Mistgate._raid_reward_receive_info receive_info = 1;
+}
+message WORLD_GAME_QRY_CREATE_ZONE_v2 {
+  int32 zonegroup_index = 1;
+  uint64 zoneUnique = 2;
+  int32 stageId = 3;
+  int32 phasing_id = 4;
+  int32 channel_index = 5;
+  .Mistgate._siege_info siege_info = 6;
+  uint64 hunting_squad_uid = 7;
+  repeated uint64 hunting_squad_member_list = 8;
+  .Mistgate._strong_point_server_info strong_point_server_info = 10;
+  .Mistgate._guild_war_npc_info guild_war_npc_info = 11;
+  .Mistgate._sanctum_server_info sanctum_server_info = 12;
+  .Mistgate._dark_altar_server_info dark_altar_server_info = 13;
+  .Mistgate._plunder_server_info plunder_server_info = 14;
+  .Mistgate._sabuk_zone_create_info sabuk_zone_create_info = 15;
+  .Mistgate._altar_server_info altar_server_info = 16;
+  .Mistgate._dead_valley_create_zone_info dead_valley_create_zone_info = 17;
+  .Mistgate._guild_tournament_zone_create_info guild_tournament_zone_create_info = 18;
+}
+message GAME_WORLD_REP_CREATE_ZONE {
+  uint32 zonegroup_index = 1;
+  int64 zoneUnique = 2;
+  int32 result = 3;
+}
+message _packet_s_attackNpc {
+  uint64 npc_uid = 1;
+  int32 attack_id = 2;
+  .Mistgate._vector3 cur_pos = 3;
+  uint64 target_uid = 4;
+  int32 target_type = 5;
+  .Mistgate._vector3 dest_pos = 6;
+  bool is_skill_move = 7;
+  bool is_link_attack = 8;
+  float degree = 9;
+}
+message WORLD_CLIENT_WAITING_ZONE {
+  uint32 stage_id = 1;
+  uint32 location_id = 2;
+  int32 warp_method = 3;
+  uint32 warp_arg = 4;
+  uint32 need_item_id = 5;
+}
+message CLIENT_WORLD_REGISTER_WAITING_ZONE {
+  uint64 uid = 1;
+  uint32 location_id = 2;
+  int32 warp_method = 3;
+  uint32 warp_arg = 4;
+}
+message CLIENT_WORLD_CANCEL_REGISTER_WAITING_ZONE {
+  uint64 uid = 1;
+  uint64 zone_uid = 2;
+}
+message WORLD_CLIENT_REGISTER_WAITING_ZONE_FAIL {
+  int32 error_id = 1;
+}
+message WORLD_CLIENT_WAITING_ZONE_INFO {
+  uint32 stage_id = 1;
+  uint32 location_id = 2;
+  uint64 zone_uid = 3;
+  int32 estimated_time = 4;
+  int32 waiting_number = 5;
+}
+message WORLD_CLIENT_WAITING_ZONE_ENTER_READY {
+  uint32 stage_id = 1;
+  uint32 location_id = 2;
+  uint64 zone_uid = 3;
+  int32 end_time = 4;
+}
+message CLIENT_WORLD_CANCEL_WAITING_ZONE_ENTER {
+  uint64 uid = 1;
+  uint64 zone_uid = 2;
+}
+message WORLD_CLIENT_CANCEL_ALL_WAITING_ZONE {
+  int32 error_id = 1;
+}
+message _packet_c_warpZone {
+  uint64 uid = 1;
+  uint64 uid_um = 2;
+  uint64 zone_unique = 3;
+}
+message GAME_CLIENT_WARP_START {
+  .Mistgate._characterInfo CharInfo = 1;
+  int32 CombatPoint = 2;
+  repeated .Mistgate._stat_info stat = 3;
+  uint64 zone_uid = 4;
+  bool pvp_enable = 5;
+  bool assassin_mode = 6;
+}
+message _packet_s_monster_string {
+  int32 first_string_id = 1;
+  int32 second_string_id = 2;
+}
+message _packet_s_debug_force_sync_monster {
+  uint64 monster_uid = 1;
+  .Mistgate._vector3 loc = 2;
+}
+message _packet_s_debug_force_sync_user {
+  .Mistgate._vector3 loc = 1;
+  int32 prevBlockId = 2;
+  int32 currBlockId = 3;
+}
+message _packet_s_cheange_feature {
+  uint64 uid = 1;
+  int32 weapon_id = 2;
+  int32 costume_id = 3;
+  int32 weapon_level = 4;
+  int32 hair_color_index_id = 5;
+  int32 clothes_color_index = 6;
+  repeated .Mistgate._equip_costume_info equip_costume_list = 7;
+  int32 special_magic_orb_item_useid = 8;
+  int32 ancient_treasure_item_useid = 9;
+}
+message _packet_s_start_timer {
+  int64 remainingTime = 1;
+  int32 timer_index = 2;
+}
+message _packet_s_notify_stage_clear {
+  uint32 raid_id = 1;
+  uint32 sequence_id = 2;
+  uint32 reward_exp = 3;
+  uint32 reward_cost_type = 4;
+  uint32 reward_cost_value = 5;
+  uint32 reward_guild_party_cost_type = 6;
+  uint32 reward_guild_party_cost_value = 7;
+  repeated .Mistgate._user_raid_reward_info user_reward_info = 8;
+  uint32 end_time = 9;
+  uint32 gain_point = 10;
+  repeated .Mistgate._raid_reward_info event_reward_info = 11;
+}
+message GAME_CLIENT_NOTIFY_STAGE_CLEAR_UPDATE_ITEM {
+  repeated .Mistgate._character_inven_item update_items = 1;
+}
+message _packet_s_notify_stage_fail {
+  uint32 fail_result = 1;
+  uint32 sequence_id = 2;
+  uint32 raid_id = 3;
+  uint32 die_count = 4;
+  int32 boss_id = 5;
+  repeated .Mistgate._cost_info costInfos = 6;
+  repeated .Mistgate._character_inven_item dropitems = 7;
+  int32 boss_type = 8;
+  uint32 gain_point = 9;
+  int32 wave_num = 10;
+}
+message _packet_c_map_waypoint_open {
+  int32 waypoint_id = 1;
+}
+message _packet_s_map_waypoint_open {
+  int32 result = 1;
+  int32 waypoint_id = 2;
+}
+message _packet_game_client_channel_info {
+  int32 cur_channel_index = 1;
+}
+message WORLD_GATEWAY_NOTIFY_REMOVE_ZONE {
+  uint64 zone_unique = 1;
+}
+message CLIENT_GAME_ENTER_OCCUPATION_BATTLE_FIELD {
+  uint32 occupation_id = 1;
+}
+message GAME_WORLD_ENTER_OCCUPATION_BATTLE_FIELD {
+  uint32 occupation_id = 1;
+  uint64 user_uid = 2;
+  uint32 warp_method = 3;
+}
+message UserDropReceiveInfo {
+  uint64 receive_user_uid = 1;
+  repeated .Mistgate._simple_item_info item_receive_info = 2;
+}
+message GAME_CLIENT_MEMBER_ITEM_DROP_RECEIVE_LIST {
+  repeated .Mistgate.UserDropReceiveInfo drop_receive_info_list = 1;
+}
+message CLIENT_GAME_REQUEST_MEMBER_DROP_RECEIVE_LIST {
+}
+message GAME_WORLD_STAGE_FAIL {
+  uint64 zone_unique = 1;
+}
+message CLIENT_GAME_ENTER_PLUNDER_BATTLE_FIELD {
+  uint32 plunder_tid = 1;
+}
+message GAME_WORLD_ENTER_PLUNDER_BATTLE_FIELD {
+  uint32 plunder_tid = 1;
+  uint64 user_uid = 2;
+  uint32 warp_method = 3;
+}
+message stage_mon_gen_info {
+  int32 stage_mon_gen_id = 1;
+  int64 despawn_time = 2;
+}
+message GAME_CLIENT_STAGE_MON_GEN_LIST {
+  repeated .Mistgate.stage_mon_gen_info info_list = 2;
+  repeated int32 stage_mon_gen_id_list = 1;
+}
+message GAME_CLIENT_STAGE_MON_GEN_ADD {
+  repeated .Mistgate.stage_mon_gen_info info_list = 2;
+  repeated int32 stage_mon_gen_id_list = 1;
+}
+message GAME_CLIENT_STAGE_MON_GEN_DEL {
+  repeated int32 stage_mon_gen_id_list = 1;
+}
+message _packet_s_monster_system_message {
+  int32 first_string_id = 1;
+}
+message _packet_s_monster_string_2 {
+  int32 first_string_id = 1;
+  string second_string = 2;
+}
+message CLIENT_GAME_ENTER_SABUK_BATTLE_FIELD {
+  uint32 sabuk_round_tid = 1;
+}
+message GAME_WORLD_ENTER_SABUK_BATTLE_FIELD {
+  uint32 sabuk_round_tid = 1;
+  uint64 user_uid = 2;
+  uint32 warp_method = 3;
+}
+message CLIENT_GAME_ENTER_GUILD_TOURNAMENT_BATTLE_FIELD {
+}
+message GAME_WORLD_ENTER_GUILD_TOURNAMENT_BATTLE_FIELD {
+  uint64 user_uid = 1;
+  uint32 warp_method = 2;
+}
+message CLIENT_GAME_ENTER_GUILD_TOURNAMENT_WORLDWAR_BATTLE_FIELD {
+}
+message GAME_WORLD_ENTER_GUILD_TOURNAMENT_WORLDWAR_BATTLE_FIELD {
+  uint64 user_uid = 1;
+  uint32 warp_method = 2;
+}
+message GAME_CLIENT_ZONE_MONSTER_ATTACKER_LIST {
+  uint64 zone_uid = 1;
+  uint32 zone_tid = 2;
+  uint64 monster_uid = 3;
+  uint64 monster_guild_uid = 4;
+  repeated uint64 attacker_uid = 5;
+}
+message GAME_CLIENT_ZONE_MONSTER_ATTACKER_ADD {
+  uint64 monster_uid = 1;
+  uint64 monster_guild_uid = 2;
+  uint64 attacker_uid = 3;
+}
+message GAME_CLIENT_ZONE_MONSTER_ATTACKER_DEL {
+  uint64 monster_uid = 1;
+  uint64 monster_guild_uid = 2;
+  repeated uint64 attacker_uid = 3;
+}
+message GAME_WORLD_NOT_EXIST_ZONE_REMOVE {
+  uint64 zone_uid = 1;
+}
+message GAME_CLIENT_NTF_INFINITE_DUNGEON_CLEAR {
+  uint32 infinite_dungeon_info_tid = 1;
+  uint32 sequence_id = 2;
+  uint32 reward_exp = 3;
+  uint32 reward_cost_type = 4;
+  uint32 reward_cost_value = 5;
+  uint32 reward_guild_party_cost_type = 6;
+  uint32 reward_guild_party_cost_value = 7;
+  repeated .Mistgate._user_raid_reward_info user_reward_info = 8;
+  uint32 end_time = 9;
+}
+message GAME_CLIENT_NTF_INFINITE_DUNGEON_FAIL {
+  uint32 infinite_dungeon_info_tid = 1;
+  uint32 fail_result = 2;
+  uint32 sequence_id = 3;
+  uint32 die_count = 4;
+  int32 boss_type = 5;
+  int32 boss_id = 6;
+  repeated .Mistgate._cost_info costInfos = 7;
+  repeated .Mistgate._character_inven_item dropitems = 8;
+}
+message GAME_CLIENT_NTF_BATTLE_FIELD_ROUND_RESULT {
+  uint32 round_id = 1;
+  uint32 round_win_team = 2;
+  uint32 a_team_win_count = 3;
+  uint32 b_team_win_count = 4;
+  uint32 sequence_id = 5;
+  repeated .Mistgate._battle_field_user_reward_info a_party_member_info = 6;
+  repeated .Mistgate._battle_field_user_reward_info b_party_member_info = 7;
+  bool is_end_round = 8;
+}
+message GAME_CLIENT_NTF_BATTLE_USER_ALIVE_COUNT {
+  uint32 round_id = 1;
+  uint32 a_team_alive_count = 2;
+  uint32 b_team_alive_count = 3;
+  uint32 a_team_count = 4;
+  uint32 b_team_count = 5;
+}
+message _compete_user_reward_info {
+  .Mistgate._user_raid_reward_info user_reward_info = 1;
+  uint32 pvp_count = 2;
+  repeated .Mistgate._raid_reward_info box_reward_info = 3;
+}
+message _compete_user_box_cost_info {
+  uint32 cost_type = 1;
+  uint32 cost_value = 2;
+}
+message _compete_result_common_info {
+  uint32 reward_exp = 1;
+  uint32 reward_cost_type_1 = 2;
+  uint32 reward_cost_value_1 = 3;
+  uint32 reward_cost_type_2 = 4;
+  uint32 reward_cost_value_2 = 5;
+  repeated .Mistgate._compete_user_reward_info user_reward_info_list = 6;
+  uint32 end_time = 7;
+  bool is_win = 8;
+  uint32 kill_count = 9;
+  string mvp_nickname = 10;
+  uint32 mvp_class_id = 11;
+  repeated .Mistgate._compete_user_box_cost_info box_cost_info = 12;
+}
+message GAME_CLIENT_NTF_COMPETE_DUNGEON_CLEAR {
+  bool is_win = 1;
+}
+message GAME_CLIENT_NTF_COMPETE_DUNGEON_FAIL {
+  .Mistgate._compete_result_common_info common_info = 1;
+}
+message GAME_CLIENT_NTF_COMPETE_FEVER_FINISH {
+  .Mistgate._compete_result_common_info common_info = 1;
+}
+message CLIENT_GAME_REQ_COMPETE_RESULT_INFO {
+}
+message GAME_CLIENT_ACK_COMPETE_RESULT_INFO {
+  uint32 result = 1;
+  .Mistgate._compete_result_common_info common_info = 2;
+}
+message CLIENT_GAME_COMPETE_DUNGEON_OUT_WAIT {
+}
+message GAME_CLIENT_COMPETE_DUNGEON_OUT_WAIT {
+  int32 result = 1;
+}

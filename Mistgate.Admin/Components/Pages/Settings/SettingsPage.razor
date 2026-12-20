@@ -1,0 +1,83 @@
+@page "/settings"
+@attribute [Authorize(Policy = AdminRoles.ViewerPolicy)]
+@inherits AdminPage
+@using Mistgate.Admin.Settings
+
+<PageHeader Title="Game settings" Icon="bi-sliders"
+            Subtitle="@Intro">
+    <Actions>
+        <div class="input-group" style="min-width: 18rem">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control" placeholder="Search settings" aria-label="Search settings"
+                   @bind="_search" @bind:event="oninput" />
+        </div>
+    </Actions>
+</PageHeader>
+
+@if (_settings is null)
+{
+    <Loading />
+}
+else
+{
+    @if (Pending.Count > 0)
+    {
+        <div class="alert alert-warning d-flex gap-2" role="status">
+            <i class="bi bi-arrow-clockwise mt-1"></i>
+            <div>
+                <strong>@Pending.Count setting(s) wait for a restart:</strong>
+                @string.Join(", ", Pending.Select(setting => setting.Label)).
+                They are stored and take effect at the next start of the server.
+            </div>
+        </div>
+    }
+    @if (!_canEdit)
+    {
+        <div class="alert alert-secondary d-flex gap-2 py-2" role="note">
+            <i class="bi bi-eye"></i><div>Read-only: only owners change settings.</div>
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-3">
+            <div class="list-group shadow-sm sticky-lg-top" style="top: 4.5rem">
+                @foreach (var group in Groups)
+                {
+                    <button type="button" class="@GroupClass(group)"
+                            aria-current="@IsActive(group)" @onclick="() => Select(group)">
+                        <span class="flex-grow-1">@group</span>
+                        @if (ModifiedIn(group) is > 0 and var modified)
+                        {
+                            <span class="badge rounded-pill text-bg-warning" title="Modified">@modified</span>
+                        }
+                        <span class="badge rounded-pill badge-muted">@CountIn(group)</span>
+                    </button>
+                }
+            </div>
+        </div>
+        <div class="col-lg-9">
+            <div class="card shadow-sm">
+                <div class="card-header bg-body d-flex align-items-center justify-content-between">
+                    <span class="fw-semibold">@(Searching ? $"Search results for \"{_search.Trim()}\"" : _group)</span>
+                    <small class="text-body-secondary">@Shown.Count setting(s)</small>
+                </div>
+                @if (Shown.Count == 0)
+                {
+                    <EmptyState Icon="bi-search" Title="No setting matches">Try another word or clear the search.</EmptyState>
+                }
+                else
+                {
+                    <div class="list-group list-group-flush setting-list">
+                        @foreach (var setting in Shown)
+                        {
+                            <SettingCard @key="setting.Key" Setting="setting" CanEdit="_canEdit" ShowGroup="Searching"
+                                         Save="SaveAsync" Reset="ResetAsync" OnHistory="ShowHistoryAsync" />
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+<SettingHistoryModal Setting="_historyOf" Entries="_history" OnClose="CloseHistory" />

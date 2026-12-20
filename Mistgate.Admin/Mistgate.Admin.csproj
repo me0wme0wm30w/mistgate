@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!-- Operator panel: the admin application services (Auth, Settings, Players, Announcements, WorldEvents, Status,
+       Maintenance, Audit), the JSON API under /admin/api (Api/) and the web UI components (Components/). Both the API and
+       the components call the same services. -->
+
+  <PropertyGroup>
+    <RootNamespace>Mistgate.Admin</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mistgate.Protocol\Mistgate.Protocol.csproj" />
+    <ProjectReference Include="..\Mistgate.Config\Mistgate.Config.csproj" />
+    <ProjectReference Include="..\Mistgate.Domain\Mistgate.Domain.csproj" />
+    <ProjectReference Include="..\Mistgate.GameData\Mistgate.GameData.csproj" />
+    <ProjectReference Include="..\Mistgate.Persistence\Mistgate.Persistence.csproj" />
+    <ProjectReference Include="..\Mistgate.Net\Mistgate.Net.csproj" />
+    <ProjectReference Include="..\Mistgate.Cluster\Mistgate.Cluster.csproj" />
+    <ProjectReference Include="..\Mistgate.Game\Mistgate.Game.csproj" />
+  </ItemGroup>
+
+</Project>

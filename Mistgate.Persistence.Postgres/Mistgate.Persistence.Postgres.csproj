@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- PostgreSQL provider for GameDbContext: options (PostgresDatabase), its own EF Core migrations (Migrations/, generated with
+       the design-time factory in this project) and the one-shot SQLite -> PostgreSQL copy. The SQLite migrations stay in Mistgate.Persistence.
+       Add a migration: dotnet tool run dotnet-ef migrations add <Name> -p Mistgate.Persistence.Postgres -s Mistgate.Persistence.Postgres -->
+
+  <PropertyGroup>
+    <!-- lets dotnet-ef use this class library as its own startup project (design time only, no database needed) -->
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mistgate.Config\Mistgate.Config.csproj" />
+    <ProjectReference Include="..\Mistgate.Domain\Mistgate.Domain.csproj" />
+    <ProjectReference Include="..\Mistgate.Persistence\Mistgate.Persistence.csproj" />
+  </ItemGroup>
+
+</Project>

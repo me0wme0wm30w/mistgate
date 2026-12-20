@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package Network.ErrorType;
+option csharp_namespace = "Mistgate.Protocol";
+
+enum ErrorType {
+  None = 0;
+  PacketData = 1;
+  DB = 2;
+}

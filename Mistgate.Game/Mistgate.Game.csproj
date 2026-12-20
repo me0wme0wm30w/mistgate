@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Game rules by area folder: scoped *Service classes, singleton *Registry state and the area's gameplay types. -->
+
+  <ItemGroup>
+    <PackageReference Include="DotRecast.Detour" Version="2026.3.1" />
+    <PackageReference Include="Polly.Core" Version="8.9.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mistgate.Protocol\Mistgate.Protocol.csproj" />
+    <ProjectReference Include="..\Mistgate.Config\Mistgate.Config.csproj" />
+    <ProjectReference Include="..\Mistgate.Domain\Mistgate.Domain.csproj" />
+    <ProjectReference Include="..\Mistgate.GameData\Mistgate.GameData.csproj" />
+    <ProjectReference Include="..\Mistgate.Persistence\Mistgate.Persistence.csproj" />
+    <ProjectReference Include="..\Mistgate.Net\Mistgate.Net.csproj" />
+    <ProjectReference Include="..\Mistgate.Cluster\Mistgate.Cluster.csproj" />
+  </ItemGroup>
+
+</Project>

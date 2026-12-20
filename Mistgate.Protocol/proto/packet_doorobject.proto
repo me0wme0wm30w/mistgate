@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+
+message _door_object_sync_info {
+  int32 doorobject_id = 1;
+  bool is_open = 2;
+}
+message _packet_game_client_sync_door_object_state_in_zone {
+  repeated .Mistgate._door_object_sync_info doorobject_sync_info = 1;
+}
+message _packet_game_client_change_door_object_state {
+  .Mistgate._door_object_sync_info change_doorobject_info = 1;
+}

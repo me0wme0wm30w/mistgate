@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Cluster transport contracts: the message bus (IClusterBus), the shared key/value store (IClusterStore), the JSON codec of the
+       messages and the in-process implementation used by a single node (and by the multi-node tests). No dependencies. -->
+
+</Project>

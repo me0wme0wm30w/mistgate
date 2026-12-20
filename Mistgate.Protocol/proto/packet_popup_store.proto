@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+
+message GAME_CLIENT_CHARACTER_POPUP_STORE_OPEN {
+  uint32 error_id = 1;
+  repeated .Mistgate._character_popup_store_data_info popup_store_list = 2;
+}
+message GAME_CLIENT_CHARACTER_POPUP_STORE_CLOSE {
+  int32 popup_store_id = 1;
+}

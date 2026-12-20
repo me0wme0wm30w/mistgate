@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+
+message GAME_CLIENT_HOLY_PUZZLE_LIST {
+  repeated .Mistgate._holy_puzzle_info list = 1;
+}
+message CLIENT_GAME_HOLY_PUZZLE_RESTORE {
+  int32 restore_puzzle_piece_id = 1;
+}
+message GAME_CLIENT_HOLY_PUZZLE_RESTORE {
+  int32 result = 1;
+  bool is_success = 2;
+  int32 restore_puzzle_piece_id = 3;
+  int32 active_passive_id = 4;
+  repeated .Mistgate._cost_info cost_info = 5;
+  repeated .Mistgate._stack_item_info update_items = 6;
+  int32 active_sub_passive_id = 7;
+}

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- EF Core (SQLite) mapping of the domain: GameDbContext, entity configurations and migrations. -->
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mistgate.Config\Mistgate.Config.csproj" />
+    <ProjectReference Include="..\Mistgate.Domain\Mistgate.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

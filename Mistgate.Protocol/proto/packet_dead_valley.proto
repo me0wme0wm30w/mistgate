@@ -1,0 +1,225 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+
+message _dead_valley_team_rank {
+  int32 party_header_type = 1;
+  int32 team_rank = 2;
+  int32 team_score = 3;
+}
+message _dead_valley_team_info {
+  int32 party_header_type = 1;
+  repeated int64 character_uid_list = 2;
+}
+message _dead_valley_season_info {
+  int32 season_id = 1;
+  int64 start_time = 2;
+  int64 end_time = 3;
+}
+message CLIENT_GAME_DEADVALLEY_BATTLE_LOG {
+}
+message GAME_CLIENT_DEADVALLEY_BATTLE_LOG {
+  repeated .Mistgate._dead_valley_battle_log dead_valley_battle_log_list = 1;
+}
+message CLIENT_GAME_DEADVALLEY_INFO {
+}
+message GAME_CLIENT_DEADVALLEY_INFO {
+  repeated .Mistgate._dungeon_ticket_info dungeon_ticket_info_list = 1;
+  repeated .Mistgate._dead_valley_season_info season_info = 2;
+  int32 my_score = 3;
+  int32 my_rank = 4;
+  int32 need_promotion_score = 5;
+}
+message GAME_CLIENT_DEADVALLEY_NOTIFY_TEAM_RANK {
+  repeated .Mistgate._dead_valley_team_rank team_ranks = 1;
+}
+message GAME_CLIENT_DEADVALLEY_UPDATE_SCORE {
+  uint64 character_uid = 1;
+  int32 score = 2;
+}
+message GAME_CLIENT_DEADVALLEY_NOTIFY_BATTLE {
+  string msg = 1;
+}
+message GAME_CLIENT_DEADVALLEY_STATE {
+  int32 state = 1;
+}
+message GAME_CLIENT_DEADVALLEY_BATTLE_START {
+  repeated .Mistgate._dead_valley_team_info dead_valley_team_info_list = 1;
+}
+message GAME_WORLD_DEADVALLEY_ZONE_SHUTDOWN {
+  int32 result = 1;
+  uint64 zone_unique = 2;
+}
+message _deadvalley_player_result {
+  bool is_mvp = 1;
+  string nick_name = 2;
+  int32 class_id = 3;
+  int32 world_id = 4;
+  int32 player_rank_in_team = 10;
+  int32 player_total_score = 11;
+  int32 player_battle_score = 12;
+  int32 sub_score = 13;
+}
+message _deadvalley_team_result {
+  int32 party_header_type = 1;
+  int32 team_rank = 2;
+  int32 team_score = 3;
+  repeated .Mistgate._deadvalley_player_result player_result_list = 4;
+}
+message GAME_CLIENT_DEADVALLEY_BATTLE_RESULT {
+  repeated .Mistgate._character_inven_item reward_update_items = 1;
+  repeated .Mistgate._deadvalley_team_result team_result_list = 3;
+  int32 match_result_state = 4;
+  int32 win_party_header_type = 5;
+  string mvp_nickname = 7;
+  repeated .Mistgate._simple_item_info get_reward_items = 8;
+  repeated .Mistgate._simple_item_info get_mvp_reward_items = 9;
+}
+message _buff_lv_info {
+  int32 buff_id = 1;
+  int32 lv = 2;
+}
+message GAME_CLIENT_DEADVALLEY_PLAYER_BUFF_INFO {
+  repeated .Mistgate._buff_lv_info drop_buff_infos = 1;
+}
+message WORLD_GAME_DEADVALLEY_ORDER_SHUTDOWN_ZONE {
+  int32 result = 1;
+  uint64 zone_unique = 2;
+}
+message CLIENT_GAME_DEADVALLEY_ZONE_OUT {
+}
+message GAME_WORLD_DEADVALLEY_ZONE_OUT {
+  uint64 character_uid = 1;
+}
+message CLIENT_GAME_MINIMAP_OBJECT_LIST {
+}
+message GAME_CLIENT_MINIMAP_OBJECT_LIST {
+  repeated int32 object_id_list = 1;
+}
+message GAME_CLIENT_MINIMAP_OBJECT_ADD {
+  repeated int32 object_id_list = 1;
+}
+message GAME_CLIENT_MINIMAP_OBJECT_DEL {
+  repeated int32 object_id_list = 1;
+}
+message GAME_CLIENT_DEADVALLEY_ZONE_USER_COUNT {
+  int32 cur_user_count = 1;
+  int32 max_user_count = 2;
+}
+message DEAD_VELLEY_BASE_DATA {
+  uint64 account_uid = 1;
+  uint64 character_uid = 2;
+  int32 cur_world_id = 3;
+  int32 cheat_world_id = 4;
+  uint64 guild_uid = 5;
+  int32 origin_world_type = 6;
+}
+message CLIENT_GAME_DEADVALLEY_ENTER_REQ {
+}
+message GAME_WORLD_DEADVALLEY_ENTER_REQ {
+  .Mistgate.DEAD_VELLEY_BASE_DATA base_data = 1;
+}
+message WORLD_MANAGER_DEADVALLEY_ENTER_REQ {
+  .Mistgate.DEAD_VELLEY_BASE_DATA base_data = 1;
+  string auth_key = 2;
+}
+message MANAGER_WORLD_DEADVALLEY_ENTER_REQ {
+  .Mistgate.DEAD_VELLEY_BASE_DATA base_data = 1;
+  string auth_key = 2;
+}
+message WORLD_MANAGER_DEADVALLEY_ENTER_ACK {
+  int32 result = 1;
+  .Mistgate.DEAD_VELLEY_BASE_DATA base_data = 2;
+}
+message MANAGER_WORLD_DEADVALLEY_ENTER_ACK {
+  int32 result = 1;
+  .Mistgate.DEAD_VELLEY_BASE_DATA base_data = 2;
+}
+message WORLD_GAME_DEADVALLEY_ENTER_ACK {
+  int32 result = 1;
+  .Mistgate.DEAD_VELLEY_BASE_DATA base_data = 2;
+}
+message GAME_CLIENT_DEADVALLEY_ENTER_ACK {
+  int32 result = 1;
+}
+message WORLD_MANAGER_DEADVALLEY_CHEAT_START_COUNT {
+  int32 target_world_id = 1;
+  int32 user_count = 2;
+  int32 team_count = 3;
+}
+message MANAGER_WORLD_DEADVALLEY_CHEAT_START_COUNT {
+  int32 user_count = 1;
+  int32 team_count = 2;
+}
+message WORLD_GAME_DEADVALLEY_TBL_PENALTY_COUNT {
+  int32 penalty_count = 1;
+}
+message WORLD_GAME_DEADVALLEY_USER_PENALTY_COUNT {
+  uint64 char_uid = 1;
+  int32 penalty_count = 2;
+  int64 season_start_time = 3;
+  int64 season_end_time = 4;
+}
+message DEADVALLEY_SIMPLEINFO {
+  uint64 character_uid = 1;
+  int32 cur_world_id = 2;
+}
+message WORLD_MANAGER_DEADVALLEY_START_NOTIFY {
+  int32 target_world_id = 1;
+  repeated .Mistgate.DEADVALLEY_SIMPLEINFO user_info = 2;
+}
+message MANAGER_WORLD_DEADVALLEY_START_NOTIFY {
+  string ip = 1;
+  int32 port = 2;
+  int32 conquer_server_world_id = 3;
+  .Mistgate.DEADVALLEY_SIMPLEINFO user_info = 4;
+}
+message WORLD_GAME_DEADVALLEY_START_NOTIFY {
+  string ip = 1;
+  int32 port = 2;
+  int32 conquer_server_world_id = 3;
+  .Mistgate.DEADVALLEY_SIMPLEINFO user_info = 4;
+}
+message GAME_CLIENT_DEADVALLEY_START_NOTIFY {
+  string ip = 1;
+  int32 port = 2;
+  int32 conquer_server_world_id = 3;
+}
+message GAME_WORLD_DEADVALLEY_BATTLE_MATCHING {
+  uint64 zone_unique = 1;
+}
+message WORLD_GAME_DEADVALLEY_BATTLE_MATCHING_COMPLETE {
+  int32 result = 1;
+  uint64 zone_unique = 2;
+}
+message WORLD_GAME_DEADVALLEY_BATTLE_READY {
+  int32 result = 1;
+  uint64 zone_unique = 2;
+}
+message GAME_COMMUNITY_DEADVALLEY_BATTLE_END {
+  uint64 character_uid = 1;
+  int32 world_id = 2;
+  int32 gain_score = 3;
+}
+message WORLD_COMMUNITY_DEADVALLEY_SEASON_END {
+  int32 season_id = 1;
+  int64 start_time = 2;
+  int64 end_time = 3;
+}
+message _deadvalley_rank_info {
+  uint64 character_uid = 1;
+  int32 world_id = 2;
+  int32 rank = 3;
+  int32 score = 4;
+}
+message COMMUNITY_WORLD_DEADVALLEY_SEASON_RANK_LIST {
+  repeated .Mistgate._deadvalley_rank_info rank_info = 1;
+  bool list_end = 2;
+}
+message WORLD_COMMUNITY_DEADVALLEY_RANK_RECALCULATE {
+}
+message GAME_CLIENT_NTF_DEADVALLEY_TEMPORARY_NICKNAME {
+  string nickname = 1;
+}

@@ -1,0 +1,116 @@
+@page "/admins"
+@attribute [Authorize(Policy = AdminRoles.OwnerPolicy)]
+@inherits AdminPage
+@using Mistgate.Domain.Admin
+
+<PageHeader Title="Admins" Icon="bi-person-badge"
+            Subtitle="@Intro">
+    <Actions>
+        <button type="button" class="btn btn-primary" @onclick="OpenCreate"><i class="bi bi-person-plus"></i> New admin</button>
+    </Actions>
+</PageHeader>
+
+<div class="card shadow-sm">
+    @if (_admins is null)
+    {
+        <div class="card-body"><Loading /></div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr><th>Username</th><th>Role</th><th>State</th><th>Created</th><th>Last sign-in</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var admin in _admins)
+                    {
+                        var self = admin.Id == ActorId;
+                        <tr>
+                            <td>
+                                <span class="fw-semibold">@admin.Username</span>
+                                @if (self)
+                                {
+                                    <span class="badge badge-muted ms-1">you</span>
+                                }
+                            </td>
+                            <td>
+                                <select class="form-select form-select-sm" style="max-width: 10rem" aria-label="Role"
+                                        disabled="@(self || Busy)" value="@admin.Role" @onchange="args => ChangeRoleAsync(admin, args)">
+                                    @foreach (var role in Enum.GetValues<AdminRole>())
+                                    {
+                                        <option value="@role">@role</option>
+                                    }
+                                </select>
+                            </td>
+                            <td>
+                                <span class="badge @(admin.Disabled ? "text-bg-secondary" : "text-bg-success")">
+                                    @(admin.Disabled ? "Disabled" : "Enabled")
+                                </span>
+                            </td>
+                            <td class="small text-nowrap">@Clock.Format(admin.CreatedAt)</td>
+                            <td class="small text-nowrap">@Clock.Format(admin.LastLoginAt)</td>
+                            <td class="table-actions">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => _resetting = admin">
+                                    <i class="bi bi-key"></i> Reset password
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-warning" disabled="@self"
+                                        @onclick="() => Ask(admin, AdminChange.ToggleDisabled)">
+                                    @(admin.Disabled ? "Enable" : "Disable")
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" disabled="@self" aria-label="Delete"
+                                        @onclick="() => Ask(admin, AdminChange.Delete)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<Modal Visible="_creating" VisibleChanged="visible => _creating = visible" Title="New admin" Icon="bi-person-plus">
+    <ChildContent>
+        <div class="mb-3">
+            <label class="form-label" for="new-username">Username</label>
+            <input id="new-username" class="form-control" autocomplete="off" @bind="_newUsername" />
+            <div class="form-text">3-64 letters, digits, '.', '_' or '-'.</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="new-password">Password</label>
+            <input id="new-password" type="password" class="form-control" autocomplete="new-password" @bind="_newPassword" />
+            <div class="form-text">At least @AdminCredentialRules.MinPasswordLength characters; share it with the admin safely.</div>
+        </div>
+        <label class="form-label" for="new-role">Role</label>
+        <select id="new-role" class="form-select" @bind="_newRole">
+            @foreach (var role in Enum.GetValues<AdminRole>())
+            {
+                <option value="@role">@role</option>
+            }
+        </select>
+    </ChildContent>
+    <Footer>
+        <button type="button" class="btn btn-outline-secondary" @onclick="() => _creating = false">Cancel</button>
+        <button type="button" class="btn btn-primary" disabled="@Busy" @onclick="CreateAsync">Create</button>
+    </Footer>
+</Modal>
+
+<Modal Visible="_resetting is not null" VisibleChanged="CloseReset" Icon="bi-key"
+       Title="@($"Reset the password of {_resetting?.Username}")">
+    <ChildContent>
+        <p class="small text-body-secondary">The admin's open sessions end; they sign in again with the new password.</p>
+        <label class="form-label" for="reset-password">New password</label>
+        <input id="reset-password" type="password" class="form-control" autocomplete="new-password" @bind="_resetPassword" />
+    </ChildContent>
+    <Footer>
+        <button type="button" class="btn btn-outline-secondary" @onclick="() => CloseReset(false)">Cancel</button>
+        <button type="button" class="btn btn-primary" disabled="@Busy" @onclick="ResetPasswordAsync">Set password</button>
+    </Footer>
+</Modal>
+
+<ConfirmDialog Visible="_asked is not null" VisibleChanged="CloseAsk" Busy="Busy" OnConfirm="ConfirmAsync"
+               Title="@AskTitle" ConfirmText="@AskButton" ConfirmClass="@(_change == AdminChange.Delete ? "btn-danger" : "btn-warning")">
+    @AskBody
+</ConfirmDialog>

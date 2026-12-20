@@ -1,0 +1,153 @@
+@page "/announcements"
+@attribute [Authorize(Policy = AdminRoles.ViewerPolicy)]
+@inherits AdminPage
+@using Mistgate.Admin.Announcements
+
+<PageHeader Title="Announcements" Icon="bi-megaphone"
+            Subtitle="Server notices: the banner every online player sees. Send one now or schedule it (times in UTC)." />
+
+<AuthorizeView Policy="@AdminRoles.GamemasterPolicy">
+    <div class="row g-3 mb-4">
+        <div class="col-xl-5">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-body fw-semibold"><i class="bi bi-send me-2"></i>Send now</div>
+                <div class="card-body">
+                    <label class="form-label" for="now-message">Message</label>
+                    <textarea id="now-message" class="form-control" rows="3" maxlength="@AdminAnnouncementService.MaxMessageLength"
+                              @bind="_nowMessage" @bind:event="oninput"></textarea>
+                    <div class="form-text text-end">@_nowMessage.Length / @AdminAnnouncementService.MaxMessageLength</div>
+                    <label class="form-label" for="now-duration">Shown for</label>
+                    <div class="input-group mb-3" style="max-width: 14rem">
+                        <input id="now-duration" type="number" class="form-control" min="1"
+                               max="@AdminAnnouncementService.MaxDurationSeconds" @bind="_nowDuration" />
+                        <span class="input-group-text">seconds</span>
+                    </div>
+                    <button type="button" class="btn btn-primary" disabled="@(_nowMessage.Trim().Length == 0)"
+                            @onclick="() => _confirmSend = true">
+                        <i class="bi bi-megaphone"></i> Send to everyone online
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-7">
+            <ScheduleForm OnScheduled="LoadAsync" />
+        </div>
+    </div>
+</AuthorizeView>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-body d-flex justify-content-between align-items-center">
+        <span class="fw-semibold"><i class="bi bi-calendar-event me-2"></i>Scheduled notices</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="LoadAsync">
+            <i class="bi bi-arrow-repeat"></i> Refresh
+        </button>
+    </div>
+    @if (_scheduled is null)
+    {
+        <div class="card-body"><Loading /></div>
+    }
+    else if (_scheduled.Count == 0)
+    {
+        <EmptyState Icon="bi-calendar-x" Title="No scheduled notice">Scheduled notices appear here until their last showing.</EmptyState>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr><th>Message</th><th>Next showing</th><th>Repeats</th><th>Ends</th><th>Shown for</th><th>By</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var notice in _scheduled.Skip(_page * PageSize).Take(PageSize))
+                    {
+                        <tr>
+                            <td style="max-width: 28rem" class="text-break">@notice.Message</td>
+                            <td class="text-nowrap">
+                                @Clock.Format(notice.NextAt)
+                                <div class="small text-body-secondary">@Display.Relative(notice.NextAt)</div>
+                            </td>
+                            <td>@(notice.RepeatMinutes > 0 ? $"every {Display.Duration(notice.RepeatMinutes * 60L)}" : "once")</td>
+                            <td class="text-nowrap small">@Clock.Format(notice.EndsAt)</td>
+                            <td>@notice.DurationSeconds s</td>
+                            <td>
+                                @notice.CreatedBy
+                                <div class="small text-body-secondary">last sent @Clock.Format(notice.LastSentAt)</div>
+                            </td>
+                            <td class="table-actions">
+                                <AuthorizeView Policy="@AdminRoles.GamemasterPolicy" Context="auth">
+                                    <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => _cancelling = notice">
+                                        <i class="bi bi-x-circle"></i> Cancel
+                                    </button>
+                                </AuthorizeView>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer bg-body">
+            <Pager Page="_page" PageChanged="page => _page = page" PageSize="PageSize" Total="_scheduled.Count" />
+        </div>
+    }
+</div>
+
+<ConfirmDialog Visible="_confirmSend" VisibleChanged="visible => _confirmSend = visible" Title="Send the notice now?"
+               ConfirmText="Send" ConfirmClass="btn-primary" Icon="bi-megaphone" Busy="Busy" OnConfirm="SendNowAsync">
+    Every online player sees for @_nowDuration seconds:
+    <blockquote class="border-start border-3 ps-3 mt-2 mb-0">@_nowMessage</blockquote>
+</ConfirmDialog>
+
+<ConfirmDialog Visible="_cancelling is not null" VisibleChanged="CloseCancel"
+               Title="Cancel the scheduled notice?" ConfirmText="Cancel notice" Busy="Busy" OnConfirm="CancelAsync">
+    <blockquote class="border-start border-3 ps-3 mb-0">@_cancelling?.Message</blockquote>
+</ConfirmDialog>
+
+@code {
+    private const int PageSize = 20;
+
+    private List<AdminScheduledNoticeView>? _scheduled;
+    private AdminScheduledNoticeView? _cancelling;
+    private string _nowMessage = "";
+    private int _nowDuration = 60;
+    private bool _confirmSend;
+    private int _page;
+
+    protected override async Task LoadAsync() =>
+        _scheduled = await Services.RunAsync<AdminAnnouncementService, List<AdminScheduledNoticeView>>(
+            service => service.ListScheduledAsync());
+
+    private async Task SendNowAsync()
+    {
+        var request = new AdminNoticeRequest(_nowMessage, _nowDuration);
+        var outcome = await ActAsync<AdminAnnouncementService, AdminNoticeResult>(
+            AdminRoles.GamemasterPolicy,
+            service => service.SendNowAsync(request, Actor),
+            result => $"Notice shown to {result.Recipients} player(s) on this node.");
+
+        _confirmSend = false;
+        if (outcome.Succeeded)
+        {
+            _nowMessage = "";
+        }
+    }
+
+    private void CloseCancel(bool visible)
+    {
+        if (!visible)
+        {
+            _cancelling = null;
+        }
+    }
+
+    private async Task CancelAsync()
+    {
+        var id = _cancelling!.Id;
+        await ActAsync<AdminAnnouncementService, AdminScheduledNoticeView>(
+            AdminRoles.GamemasterPolicy,
+            service => service.CancelAsync(id, Actor),
+            _ => "Scheduled notice cancelled.");
+
+        _cancelling = null;
+        await LoadAsync();
+    }
+}

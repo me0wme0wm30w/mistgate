@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>Mistgate.Server.Tests</RootNamespace>
+    <!-- the server's GameData (~250 MB) is read in place from the source tree (TestServer), never copied next to the tests -->
+    <_GetChildProjectCopyToOutputDirectoryItems>false</_GetChildProjectCopyToOutputDirectoryItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="bunit" Version="2.15.2" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.11.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mistgate.Protocol\Mistgate.Protocol.csproj" />
+    <ProjectReference Include="..\Mistgate.Config\Mistgate.Config.csproj" />
+    <ProjectReference Include="..\Mistgate.Domain\Mistgate.Domain.csproj" />
+    <ProjectReference Include="..\Mistgate.GameData\Mistgate.GameData.csproj" />
+    <ProjectReference Include="..\Mistgate.Persistence\Mistgate.Persistence.csproj" />
+    <ProjectReference Include="..\Mistgate.Persistence.Postgres\Mistgate.Persistence.Postgres.csproj" />
+    <ProjectReference Include="..\Mistgate.Net\Mistgate.Net.csproj" />
+    <ProjectReference Include="..\Mistgate.Game\Mistgate.Game.csproj" />
+    <ProjectReference Include="..\Mistgate.Cluster\Mistgate.Cluster.csproj" />
+    <ProjectReference Include="..\Mistgate.Cluster.Redis\Mistgate.Cluster.Redis.csproj" />
+    <ProjectReference Include="..\Mistgate.Server\Mistgate.Server.csproj" />
+    <ProjectReference Include="..\Mistgate.Admin\Mistgate.Admin.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- where TestServer reads the real game tables from (in place, wherever the tests are built to) -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GameDataDir</_Parameter1>
+      <_Parameter2>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\Mistgate.Server\GameData'))</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- PacketRegistry reads the packet map from the output folder -->
+    <None Include="..\Mistgate.Net\packetmap.json" Link="packetmap.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

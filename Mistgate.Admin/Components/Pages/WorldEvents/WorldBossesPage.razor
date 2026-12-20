@@ -1,0 +1,92 @@
+@page "/world-bosses"
+@attribute [Authorize(Policy = AdminRoles.ViewerPolicy)]
+@inherits AdminPage
+@implements IAsyncDisposable
+@using Mistgate.Admin.WorldEvents
+@inject AdminLookupService Names
+
+<PageHeader Title="World bosses" Icon="bi-fire"
+            Subtitle="Boss schedules of this node with their next appearance (UTC) and the bosses up now; refreshed every few seconds.">
+    <Actions>
+        <div class="input-group" style="min-width: 16rem">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control" placeholder="Boss or stage" aria-label="Filter bosses"
+                   @bind="_filter" @bind:event="oninput" @bind:after="() => _page = 0" />
+        </div>
+        <div class="form-check form-switch align-self-center mb-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="up-only" @bind="_upOnly" @bind:after="() => _page = 0" />
+            <label class="form-check-label" for="up-only">Up now only</label>
+        </div>
+    </Actions>
+</PageHeader>
+
+<div class="card shadow-sm">
+    @if (_schedules is null)
+    {
+        <div class="card-body"><Loading /></div>
+    }
+    else if (Shown.Count == 0)
+    {
+        <EmptyState Icon="bi-fire" Title="@(_schedules.Count == 0 ? "No boss schedule on this node" : "No boss matches")" />
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr><th>Boss</th><th>Stage</th><th>Schedule</th><th>Stays</th><th>Next appearance</th><th>Now</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var boss in Shown.Skip(_page * PageSize).Take(PageSize))
+                    {
+                        <tr>
+                            <td>
+                                <span class="fw-semibold">@Names.MonsterName(boss.BossId)</span>
+                                <div class="small text-body-secondary">schedule #@boss.TimelineId · monster #@boss.BossId</div>
+                            </td>
+                            <td>@Names.StageName(boss.StageId) <div class="small text-body-secondary">#@boss.StageId</div></td>
+                            <td>
+                                @boss.StartTime <span class="small text-body-secondary">content clock</span>
+                                <div class="small text-body-secondary">@Days(boss.Days) · @(boss.SpawnChance / 100.0)% chance</div>
+                            </td>
+                            <td>@(boss.LifetimeSeconds > 0 ? Display.Duration(boss.LifetimeSeconds) : "until killed")</td>
+                            <td class="text-nowrap">
+                                @Clock.Format(boss.NextStartUtc)
+                                <div class="small text-body-secondary">@Display.Relative(boss.NextStartUtc)</div>
+                            </td>
+                            <td style="min-width: 11rem"><BossLiveState Live="boss.Live" /></td>
+                            <td class="table-actions">
+                                <AuthorizeView Policy="@AdminRoles.GamemasterPolicy">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => Ask(boss, spawn: true)">
+                                        <i class="bi bi-plus-circle"></i> Spawn
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" disabled="@(boss.Live.Count == 0)"
+                                            @onclick="() => Ask(boss, spawn: false)">
+                                        <i class="bi bi-dash-circle"></i> Despawn
+                                    </button>
+                                </AuthorizeView>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer bg-body">
+            <Pager Page="_page" PageChanged="page => _page = page" PageSize="PageSize" Total="Shown.Count" />
+        </div>
+    }
+</div>
+
+<ConfirmDialog Visible="_asked is not null" VisibleChanged="Close" Busy="Busy" OnConfirm="ConfirmAsync"
+               Title="@(_spawn ? "Spawn the boss now?" : "Despawn the boss?")" Icon="bi-fire"
+               ConfirmText="@(_spawn ? "Spawn now" : "Despawn")" ConfirmClass="@(_spawn ? "btn-primary" : "btn-danger")">
+    @if (_asked is not null)
+    {
+        <p class="mb-0">
+            <strong>@Names.MonsterName(_asked.BossId)</strong> in @Names.StageName(_asked.StageId):
+            @(_spawn
+                ? "an appearance starts now in every zone where the boss is not up."
+                : "every placed copy of this boss leaves now, without drops.")
+        </p>
+    }
+</ConfirmDialog>

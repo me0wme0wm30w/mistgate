@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+
+message CLIENT_GAME_SKILL_PASSIVE_GROUP_LIST {
+  uint64 uid = 1;
+}
+message GAME_CLIENT_SKILL_PASSIVE_GROUP_LIST {
+  repeated .Mistgate._skill_passive_group group_infos = 1;
+}
+message _packet_c_skill_passive_list {
+  uint64 uid = 1;
+}
+message _packet_s_skill_passive_list {
+  repeated .Mistgate._passive_skill_info passive_infos = 1;
+}

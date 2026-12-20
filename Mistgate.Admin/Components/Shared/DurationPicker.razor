@@ -1,0 +1,65 @@
+@* A duration in minutes: common lengths, a custom number of minutes (0 while what is typed is not a positive whole
+   number), and where allowed "until lifted" (null). *@
+
+<label class="form-label" for="@_id">Duration</label>
+<select id="@_id" class="form-select" value="@Choice" @onchange="OnChoiceAsync">
+    @foreach (var (label, minutes) in Presets)
+    {
+        <option value="@minutes">@label</option>
+    }
+    @if (AllowPermanent)
+    {
+        <option value="@Permanent">Until lifted</option>
+    }
+    <option value="@Custom">Custom…</option>
+</select>
+@if (_custom)
+{
+    <div class="input-group mt-2">
+        <input type="number" class="form-control" min="1" step="1" aria-label="Minutes" value="@Minutes"
+               @onchange="OnCustomAsync" />
+        <span class="input-group-text">minutes</span>
+    </div>
+}
+
+@code {
+    private const string Permanent = "permanent";
+    private const string Custom = "custom";
+
+    private static readonly (string Label, int Minutes)[] Presets =
+    [
+        ("10 minutes", 10), ("1 hour", 60), ("1 day", 1440), ("7 days", 10080), ("30 days", 43200),
+    ];
+
+    private readonly string _id = "duration-" + Guid.NewGuid().ToString("N")[..8];
+    private bool _custom;
+
+    [Parameter]
+    public int? Minutes { get; set; }
+
+    [Parameter]
+    public EventCallback<int?> MinutesChanged { get; set; }
+
+    [Parameter]
+    public bool AllowPermanent { get; set; }
+
+    private string Choice => _custom ? Custom
+        : Minutes is null ? Permanent
+        : Presets.Any(preset => preset.Minutes == Minutes) ? Minutes.Value.ToString() : Custom;
+
+    private Task OnChoiceAsync(ChangeEventArgs args)
+    {
+        var value = args.Value?.ToString();
+        _custom = value == Custom;
+
+        if (_custom)
+        {
+            return Task.CompletedTask;
+        }
+
+        return MinutesChanged.InvokeAsync(value == Permanent ? null : int.Parse(value!));
+    }
+
+    private Task OnCustomAsync(ChangeEventArgs args) =>
+        MinutesChanged.InvokeAsync(int.TryParse(args.Value?.ToString(), out var minutes) && minutes > 0 ? minutes : 0);
+}

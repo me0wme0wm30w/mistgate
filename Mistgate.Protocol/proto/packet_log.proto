@@ -1,0 +1,137 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+
+message LOG_ADJLEV {
+  int32 AdjLev = 1;
+}
+message LOG_CURRENTLEV {
+  int32 CurrentLev = 1;
+}
+message LOG_ADJEXP {
+  int32 AdjExp = 1;
+}
+message LOG_CURRENTEXP {
+  int32 CurrentExp = 1;
+}
+message LOG_NORMALCOUNT {
+  int32 NormalCount = 1;
+}
+message LOG_GREATSUCCESSCOUNT {
+  int32 GreatSuccessCount = 1;
+}
+message LOG_MATERIAL_RESULT {
+  int32 ItemIdx = 1;
+  uint64 ItemUID = 2;
+  int32 NormalCount = 3;
+  int32 SuccessCount = 4;
+  int32 GreatSuccessCount = 5;
+}
+message LOG_MATERIAL_RESULTS {
+  repeated .Mistgate.LOG_MATERIAL_RESULT log_material_results = 1;
+}
+message LOG_CHANGEITEMIDX {
+  int32 ChangeItemIdx = 1;
+}
+message LOG_CHANGEITEMCOUNT {
+  int32 ChangeItemCount = 1;
+}
+message LOG_TEAMID {
+  int32 TeamId = 1;
+}
+message LOG_ROUNDID {
+  uint64 RoundId = 1;
+}
+message LOG_TEAMRANK {
+  int32 TeamRank = 1;
+}
+message LOG_TEAMSCORE {
+  int32 TeamScore = 1;
+}
+message LOG_MVP {
+  int32 Mvp = 1;
+}
+message LOG_SCORE {
+  int32 Score = 1;
+}
+message LOG_SEASONSCORE {
+  int32 SeasonScore = 1;
+}
+message LOG_PVPSCORE {
+  int32 PvPScore = 1;
+}
+message LOG_ASSISTSCORE {
+  int32 AssistScore = 1;
+}
+message LOG_ACHEVEMENTGROUPGRADE {
+  int32 AchevementGroupGrade = 1;
+}
+message LOG_STAMPTYPE {
+  int32 StampType = 1;
+}
+message LOG_PRAYID {
+  int32 PrayId = 1;
+}
+message LOG_AWAKENITEMIDX {
+  int32 AwakenItemidx = 1;
+}
+message LOG_AWAKENITEMUID {
+  uint64 AwakenItemUID = 1;
+}
+message LOG_SMELTINGCOUNT {
+  int32 SmeltingCount = 1;
+}
+message LOG_REFINESTEP {
+  int32 RefineStep = 1;
+}
+message LOG_RANDOMPASSIVE {
+  int32 PassiveIdx = 1;
+  int32 PassiveLv = 2;
+}
+message LOG_RANDOMPASSIVES {
+  repeated .Mistgate.LOG_RANDOMPASSIVE RandomPassive = 1;
+}
+message LOG_RANDOMPASSIVES_BEFORE {
+  repeated .Mistgate.LOG_RANDOMPASSIVE RandomPassive_Before = 1;
+}
+message LOG_RANDOMPASSIVES_AFTER {
+  repeated .Mistgate.LOG_RANDOMPASSIVE RandomPassive_After = 1;
+}
+message LOG_IAPIDX {
+  string IAPIdx = 1;
+}
+message LOG_HOLECOUNTVALUE {
+  int32 HoleCountValue = 1;
+}
+message LOG_INHERITANCEITEMIDX {
+  int32 InheritanceItemIdx = 1;
+}
+message LOG_INHERITANCEITEMUID {
+  uint64 InheritanceItemUID = 1;
+}
+message LOG_HOLEOPTIONS {
+  int32 HoleNum = 1;
+  int32 OptionRank = 2;
+  int32 HoleOptionIdx = 3;
+}
+message LOG_HOLEOPTIONITEMS {
+  int32 ItemIdx = 1;
+  uint64 ItemUID = 2;
+  repeated .Mistgate.LOG_HOLEOPTIONS HoleOptions = 4;
+}
+message LOG_PUZZLEID {
+  int32 PuzzleID = 1;
+}
+message LOG_PIECEID {
+  int32 PieceID = 1;
+}
+message LOG_PUZZLEGRADE {
+  int32 PuzzleGrade = 1;
+}
+message LOG_TAGERChARACTERUID {
+  int64 TagerCharacterUID = 1;
+}
+message LOG_COUNT {
+  int32 Count = 1;
+}

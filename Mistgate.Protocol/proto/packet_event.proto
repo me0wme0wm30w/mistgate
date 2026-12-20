@@ -1,0 +1,288 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+import "packet_shop.proto";
+
+message _user_event_roulette_info {
+  int32 event_id = 1;
+  int64 event_end_time = 2;
+  int32 last_board_index = 3;
+  int32 last_board_count = 4;
+  int32 can_roulette_count = 5;
+  int32 use_purchase_roulette_count = 6;
+  bool is_teleport_turn = 7;
+}
+message CLIENT_GAME_USER_EVENT_INFO {
+}
+message GAME_CLIENT_USER_EVENT_INFO {
+  int32 daily_first_access = 1;
+  repeated .Mistgate._user_event_info event_info_list = 2;
+  repeated .Mistgate._user_event_roulette_info event_roulette_info = 3;
+}
+message GAME_CLIENT_START_EVENT {
+  int32 event_id = 1;
+}
+message GAME_CLIENT_END_EVENT {
+  int32 event_id = 1;
+}
+message CLIENT_GAME_EVENT_PROGRESS {
+  int32 event_id = 1;
+  int32 event_step_number = 2;
+}
+message GAME_CLIENT_EVENT_PROGRESS {
+  int32 result = 1;
+  .Mistgate._user_event_info event_info = 2;
+  repeated .Mistgate._cost_info cost_info = 3;
+  repeated .Mistgate._character_inven_item item_info = 4;
+  repeated .Mistgate._cost_info reward_cost_info = 5;
+  repeated .Mistgate._simple_item_info reward_item_info = 6;
+}
+message CLIENT_GAME_UNATTENDED_STEP_ATTENDED_PROGRESS {
+  int32 event_id = 1;
+  int32 event_step_number = 2;
+}
+message GAME_CLIENT_UNATTENDED_STEP_ATTENDED_PROGRESS {
+  int32 result = 1;
+  .Mistgate._user_event_info event_info = 2;
+  repeated .Mistgate._cost_info cost_info = 3;
+  repeated .Mistgate._character_inven_item item_info = 4;
+  repeated .Mistgate._cost_info reward_cost_info = 5;
+  repeated .Mistgate._simple_item_info reward_item_info = 6;
+}
+message GAME_CLIENT_GOAL_ACHIEVEMENT_EVENT_NEXT_STEP_STATE {
+  int32 event_id = 1;
+  int32 reward_available = 2;
+}
+message WORLD_GAME_ENTER_NPC_SHOW_SCHEDULE {
+  int32 schedule_id = 1;
+}
+message WORLD_GAME_EXIT_NPC_SHOW_SCHEDULE {
+  int32 schedule_id = 1;
+}
+message benediction_data {
+  bool used = 1;
+  int32 incense_type = 2;
+  int32 benediction_tid = 3;
+}
+message CLIENT_GAME_BENEDICTION_EVENT_DATA {
+  int32 user_event_tid = 1;
+}
+message GAME_CLIENT_BENEDICTION_EVENT_DATA {
+  int32 result = 1;
+  repeated .Mistgate.benediction_data benediction_list = 2;
+}
+message CLIENT_GAME_BENEDICTION_EVENT_SELECT {
+  int32 user_event_tid = 1;
+  int32 benediction_tid = 2;
+}
+message GAME_CLIENT_BENEDICTION_EVENT_SELECT {
+  int32 result = 1;
+  .Mistgate.benediction_data event_data = 2;
+  .Mistgate._stack_item_info delete_item = 3;
+  repeated .Mistgate._character_inven_item update_items = 4;
+  repeated .Mistgate._simple_item_info get_items = 5;
+}
+message WORLD_GAME_CHANGE_EVENT_TIME {
+  int32 event_id = 1;
+  string start_time = 2;
+  string end_time = 3;
+  int32 change_type = 4;
+}
+message CLIENT_GAME_SIEGE_EVE_EVENT_DATA {
+  int32 user_event_id = 1;
+}
+message GAME_CLIENT_SIEGE_EVE_EVENT_DATA {
+  int32 result = 1;
+  int32 user_event_id = 2;
+  int32 event_item_count = 3;
+  int32 total_defense_cheering_count = 4;
+  int32 total_siege_cheering_count = 5;
+  int32 cheering_count = 6;
+  int32 cheering_event_state = 7;
+}
+message CLIENT_GAME_SIEGE_EVE_EVENT_SELECT_CHEERING_TEAM {
+  int32 user_event_id = 1;
+  int32 select_cheering_team = 2;
+  int32 cheering_count = 3;
+}
+message GAME_CLIENT_SIEGE_EVE_EVENT_SELECT_CHEERING_TEAM {
+  int32 result = 1;
+  int32 user_event_id = 2;
+  repeated .Mistgate._stack_item_info delete_item = 3;
+  int32 cheering_count = 4;
+  repeated .Mistgate._simple_item_info reward_item_info = 5;
+  int32 total_defense_cheering_count = 6;
+  int32 total_siege_cheering_count = 7;
+  repeated .Mistgate._character_inven_item change_item_info = 8;
+}
+message CLIENT_GAME_PAINTING_EVENT_PROCESS {
+  int32 user_event_id = 1;
+}
+message GAME_CLIENT_PAINTING_EVENT_PROCESS {
+  int32 result = 1;
+  .Mistgate._user_event_info event_info = 2;
+  repeated .Mistgate._stack_item_info delete_item = 3;
+  repeated .Mistgate._simple_item_info reward_item_info = 4;
+  repeated .Mistgate._character_inven_item change_item_info = 5;
+}
+message CLIENT_GAME_ESCORT_AGENCY_EVENT_INFO {
+}
+message GAME_CLIENT_ESCORT_AGENCY_EVENT_INFO {
+  repeated .Mistgate._limit_item_info event_limit_item = 1;
+}
+message CLIENT_GAME_CUMULATIVE_ATTENDANCE_EVENT_PROGRESS {
+  int32 event_id = 1;
+  int32 event_step_number = 2;
+}
+message GAME_CLIENT_CUMULATIVE_ATTENDANCE_EVENT_PROGRESS {
+  int32 result = 1;
+  .Mistgate._user_event_info event_info = 2;
+  repeated .Mistgate._cost_info cost_info = 3;
+  repeated .Mistgate._character_inven_item item_info = 4;
+  repeated .Mistgate._cost_info reward_cost_info = 5;
+  repeated .Mistgate._simple_item_info reward_item_info = 6;
+}
+message CLIENT_GAME_EVENT_LIMIT_ITEM_INFO {
+  int32 event_id = 1;
+}
+message GAME_CLIENT_EVENT_LIMIT_ITEM_INFO {
+  int32 event_id = 1;
+  repeated .Mistgate._limit_item_data event_limit_item = 2;
+  int32 extended_data_id = 3;
+  repeated .Mistgate._shop_npc_item_data shop_item_list = 4;
+  repeated .Mistgate._event_content_end_time contents_end_time = 5;
+}
+message CLIENT_GAME_MISSION_DATA_INFO {
+  int32 event_id = 1;
+}
+message GAME_CLIENT_MISSION_DATA_INFO {
+  repeated .Mistgate._mission_data_info mission_data_list = 1;
+}
+message CLIENT_GAME_MISSION_PASS_INFO {
+  int32 event_id = 1;
+}
+message GAME_CLIENT_MISSION_PASS_INFO {
+  int32 event_id = 1;
+  repeated .Mistgate._mission_pass_info mission_pass_list = 2;
+}
+message CLIENT_GAME_MISSION_PASS_REQUEST_REWARD {
+  int32 event_id = 1;
+  int32 group_id = 2;
+  int32 mission_pass_step = 3;
+}
+message GAME_CLIENT_MISSION_PASS_REQUEST_REWARD {
+  int32 result = 1;
+  int32 event_id = 2;
+  int32 group_id = 3;
+  int32 result_step = 4;
+  repeated .Mistgate._cost_info cost_info = 5;
+  repeated .Mistgate._character_inven_item item_info = 6;
+  repeated .Mistgate._cost_info reward_cost_info = 7;
+  repeated .Mistgate._simple_item_info reward_item_info = 8;
+  int32 reward_available = 9;
+}
+message CLIENT_GAME_BINGO_EVENT_INFO {
+  int32 event_id = 1;
+}
+message GAME_CLIENT_BINGO_EVENT_INFO {
+  repeated int32 bingo_card = 1;
+  repeated int32 calling_numbers = 2;
+  repeated .Mistgate._limit_item_data event_limit_item = 3;
+}
+message CLIENT_GAME_CREATE_BINGO_CARD {
+  int32 event_id = 1;
+}
+message GAME_CLIENT_CREATE_BINGO_CARD {
+  int32 result = 1;
+  repeated int32 bingo_card = 2;
+}
+message CLIENT_GAME_BINGO_DRAWING_NUMBER_REQUEST {
+  int32 event_id = 1;
+}
+message GAME_CLIENT_BINGO_DRAWING_NUMBER_REQUEST {
+  int32 result = 1;
+  .Mistgate._user_event_info event_info = 2;
+  repeated int32 calling_numbers = 3;
+  repeated .Mistgate._character_inven_item item_info = 4;
+  repeated .Mistgate._cost_info cost_info = 5;
+  repeated .Mistgate._cost_info reward_cost_info = 6;
+  repeated .Mistgate._simple_item_info reward_item_info = 7;
+  .Mistgate._stack_item_info delete_item = 8;
+}
+message CLIENT_GAME_BINGO_GOLDEN_KEY_PURCHASES {
+  int32 event_id = 1;
+  int32 select_index = 2;
+}
+message GAME_CLIENT_BINGO_GOLDEN_KEY_PURCHASES {
+  int32 result = 1;
+  .Mistgate._user_event_info event_info = 2;
+  repeated int32 calling_numbers = 3;
+  repeated .Mistgate._cost_info cost_info = 4;
+  repeated .Mistgate._character_inven_item item_info = 5;
+  repeated .Mistgate._cost_info reward_cost_info = 6;
+  repeated .Mistgate._simple_item_info reward_item_info = 7;
+}
+message CLIENT_GAME_LINE_BINGO_CUMULATIVE_REWARD {
+  int32 event_id = 1;
+}
+message GAME_CLIENT_LINE_BINGO_CUMULATIVE_REWARD {
+  int32 result = 1;
+  .Mistgate._user_event_info event_info = 2;
+  repeated .Mistgate._cost_info cost_info = 3;
+  repeated .Mistgate._character_inven_item item_info = 4;
+  repeated .Mistgate._cost_info reward_cost_info = 5;
+  repeated .Mistgate._simple_item_info reward_item_info = 6;
+}
+message CLIENT_GAME_ROULETTE_EVENT_TURN {
+  int32 event_id = 1;
+  bool is_purchase_roulette = 2;
+}
+message CLIENT_GAME_ROULETTE_EVENT_TELEPORT {
+  int32 event_id = 1;
+  int32 teleport_board_index = 2;
+}
+message GAME_CLIENT_ROULETTE_EVENT_TURN {
+  int32 result = 1;
+  .Mistgate._user_event_roulette_info roulette_info = 2;
+  repeated .Mistgate._cost_info cost_info = 3;
+  repeated .Mistgate._character_inven_item item_info = 4;
+  repeated .Mistgate._reward_cost_info reward_cost_info = 5;
+  repeated .Mistgate._simple_item_info reward_item_info = 6;
+  repeated .Mistgate._reward_cost_info goal_reward_cost_info = 7;
+  repeated .Mistgate._simple_item_info goal_reward_item_info = 8;
+}
+message CLIENT_GAME_EVENT_SURVEY_LIST {
+}
+message GAME_WORLD_EVENT_SURVEY_LIST {
+  bool is_login = 1;
+  repeated int32 event_id_list = 2;
+}
+message WORLD_GAME_EVENT_SURVEY_LIST {
+  int32 result = 1;
+  bool is_login = 2;
+  repeated .Mistgate._event_survey_info event_info_list = 3;
+}
+message GAME_WORLD_EVENT_SURVEY_LIST_LOAD_END {
+}
+message GAME_CLIENT_EVENT_SURVEY_LIST {
+  int32 result = 1;
+  repeated .Mistgate._event_survey_info event_info_list = 2;
+}
+message CLIENT_GAME_EVENT_SURVEY_REWARD {
+  .Mistgate._event_survey_info event_info = 1;
+  repeated int32 answer_id_list = 2;
+  string device = 3;
+}
+message GAME_WORLD_EVENT_SURVEY_REWARD {
+  .Mistgate._event_survey_info event_info = 1;
+  int64 event_start_time = 2;
+  bool is_cheat = 3;
+}
+message GAME_CLIENT_EVENT_SURVEY_REWARD {
+  int32 result = 1;
+  .Mistgate._event_survey_info event_info = 2;
+  repeated .Mistgate._cost_info cost_info = 3;
+  repeated .Mistgate._character_inven_item item_info = 4;
+}

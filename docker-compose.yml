@@ -1,0 +1,64 @@
+# Mistgate server + PostgreSQL (production). Setup, secrets, game data, backups: DEPLOY.md.
+#   docker compose up -d --build
+# Settings come from .env (copy .env.example); passwords / auth.secret from ./secrets (never in the image or in .env).
+name: mistgate
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${MISTGATE_DB_NAME:-mistgate}
+      POSTGRES_USER: ${MISTGATE_DB_USER:-mistgate}
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  server:
+    build:
+      context: .
+    image: mistgate-server:${MISTGATE_VERSION:-latest}
+    restart: unless-stopped
+    # a stop drains the server (grace period + saves, DEPLOY.md "Restarting or moving the server"); keep it above
+    # Mistgate:RuntimeState:DrainGraceSeconds + 60 s or Docker kills it before the final save
+    stop_grace_period: 120s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # host port = container port: the server advertises PublicHost:HttpPort/FrontPort/GatewayPort to clients
+    ports:
+      - "8080:8080"
+      - "7000:7000"
+      - "7100:7100"
+    environment:
+      Mistgate__DatabaseProvider: Postgres
+      Mistgate__ConnectionString: Host=postgres;Port=5432;Database=${MISTGATE_DB_NAME:-mistgate};Username=${MISTGATE_DB_USER:-mistgate}
+      Mistgate__DatabasePasswordFile: /run/secrets/db_password
+      Mistgate__AuthSecretPath: /run/secrets/auth_secret
+      Mistgate__PublicHost: ${MISTGATE_PUBLIC_HOST:?set MISTGATE_PUBLIC_HOST in .env (the address players connect to)}
+      Mistgate__PatchRootUrl: ${MISTGATE_PATCH_ROOT_URL:-}
+      Mistgate__Developer__GamemasterCommands: "false"
+    secrets:
+      - db_password
+      - auth_secret
+    volumes:
+      # client-derived data, not in git (Mistgate.Server/GameData/README.md)
+      - ${MISTGATE_GAMEDATA_DIR:-./Mistgate.Server/GameData}/tables:/app/GameData/tables:ro
+      - ${MISTGATE_GAMEDATA_DIR:-./Mistgate.Server/GameData}/navmesh:/app/GameData/navmesh:ro
+
+secrets:
+  db_password:
+    file: ./secrets/db_password
+  auth_secret:
+    file: ./secrets/auth.secret
+
+volumes:
+  pgdata:

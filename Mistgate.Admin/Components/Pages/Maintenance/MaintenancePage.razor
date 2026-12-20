@@ -1,0 +1,128 @@
+@page "/maintenance"
+@attribute [Authorize(Policy = AdminRoles.ViewerPolicy)]
+@inherits AdminPage
+@implements IAsyncDisposable
+@using Mistgate.Admin.Maintenance
+
+<PageHeader Title="Maintenance" Icon="bi-power"
+            Subtitle="@Intro" />
+
+@if (_state is null)
+{
+    <Loading />
+}
+else
+{
+    @if (_state.Stopping || _state.Draining)
+    {
+        <div class="alert alert-warning d-flex align-items-center gap-2" role="status">
+            <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+            <div>
+                The server is stopping. Players are told and saved; the process exits when they are done
+                (at most @_state.GraceSeconds seconds of grace). This page loses its connection then.
+            </div>
+        </div>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <StatCard Label="State" Value="@StateText" Icon="@(Running ? "bi-check-circle" : "bi-hourglass-split")"
+                      IconClass="@(Running ? "text-bg-success" : "text-bg-warning")" />
+        </div>
+        <div class="col-md-4">
+            <StatCard Label="Players online" Value="@Display.Number(_state.PlayersOnline)" Icon="bi-people" IconClass="text-bg-primary" />
+        </div>
+        <div class="col-md-4">
+            <StatCard Label="Grace period" Value="@Display.Duration(_state.GraceSeconds)" Icon="bi-stopwatch" IconClass="text-bg-info">
+                <Detail>Time players get to leave once the stop begins</Detail>
+            </StatCard>
+        </div>
+    </div>
+
+    <div class="card border-danger shadow-sm">
+        <div class="card-header bg-danger-subtle text-danger-emphasis fw-semibold">
+            <i class="bi bi-exclamation-octagon me-2"></i>Graceful stop
+        </div>
+        <div class="card-body">
+            <p class="mb-2">
+                Stops this server process without losing progress. It cannot be called back once started; start the server
+                again from the machine (or let the service manager restart it).
+            </p>
+            <p class="text-body-secondary small mb-3">
+                The notice players see is the <a href="settings">Maintenance notice</a> setting.
+            </p>
+            <AuthorizeView Policy="@AdminRoles.OwnerPolicy">
+                <Authorized>
+                    <button type="button" class="btn btn-danger" disabled="@(!Running)" @onclick="() => _confirm = true">
+                        <i class="bi bi-power"></i> Stop the server…
+                    </button>
+                </Authorized>
+                <NotAuthorized>
+                    <div class="text-body-secondary"><i class="bi bi-lock me-1"></i>Only owners can stop the server.</div>
+                </NotAuthorized>
+            </AuthorizeView>
+        </div>
+    </div>
+}
+
+<ConfirmDialog Visible="_confirm" VisibleChanged="visible => _confirm = visible" Title="Stop the server?"
+               ConfirmText="Stop the server" Icon="bi-power" RequiredPhrase="@ConfirmPhrase" Busy="Busy" OnConfirm="StopAsync">
+    <p>
+        <strong>@Display.Number(_state?.PlayersOnline ?? 0) player(s)</strong> are online. They see the maintenance notice, get
+        the grace period to leave, and are saved and disconnected. The server process then exits.
+    </p>
+</ConfirmDialog>
+
+@code {
+    /// <summary>What the page is for, under its title.</summary>
+    private const string Intro = "The graceful stop of this node: no new logins, the maintenance notice, a grace period, then "
+        + "every player is saved and the process exits.";
+
+    /// <summary>What the owner types to confirm the stop.</summary>
+    public const string ConfirmPhrase = "STOP";
+
+    private static readonly TimeSpan Interval = TimeSpan.FromSeconds(3);
+
+    private readonly AutoRefresh _refresh = new();
+    private AdminMaintenanceView? _state;
+    private bool _confirm;
+
+    private bool Running => _state is { Stopping: false, Draining: false };
+
+    private string StateText => _state switch
+    {
+        { Draining: true } => "Draining",
+        { Stopping: true } => "Stopping",
+        _ => "Running",
+    };
+
+    protected override async Task LoadAsync() =>
+        _state = await Services.GetAsync<AdminMaintenanceService, AdminMaintenanceView>(service => service.State());
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender && RendererInfo.IsInteractive)
+        {
+            _refresh.Start(Interval, () => InvokeAsync(async () =>
+            {
+                await LoadAsync();
+                StateHasChanged();
+            }));
+        }
+    }
+
+    public ValueTask DisposeAsync() => _refresh.DisposeAsync();
+
+    private async Task StopAsync()
+    {
+        if (!await MayAsync(AdminRoles.OwnerPolicy))
+        {
+            Toasts.Error("Only owners can stop the server.");
+            return;
+        }
+
+        _state = await Services.RunAsync<AdminMaintenanceService, AdminMaintenanceView>(service => service.StopAsync(Actor));
+        _confirm = false;
+        Toasts.Info("Graceful stop started.");
+    }
+}

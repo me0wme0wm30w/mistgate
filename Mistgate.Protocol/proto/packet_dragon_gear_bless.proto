@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+
+message _dragon_gear_bless_info {
+  int32 slot_id = 1;
+  int32 slot_num = 2;
+  int32 slot_level = 3;
+  int32 slot_exp = 4;
+}
+message _dragon_bless_upgrade_item {
+  uint64 item_uid = 1;
+  int32 count = 2;
+}
+message CLIENT_GAME_DRAGON_BLESS_INFO {
+}
+message GAME_CLIENT_DRAGON_BLESS_INFO {
+  repeated .Mistgate._dragon_gear_bless_info dragon_gear_bless_info_list = 1;
+}
+message CLIENT_GAME_DRAGON_BLESS_GROW {
+  int32 slot_id = 1;
+  repeated .Mistgate._dragon_bless_upgrade_item bless_upgrade_item_list = 2;
+}
+message GAME_CLIENT_DRAGON_BLESS_GROW {
+  int32 result = 1;
+  repeated .Mistgate._dragon_gear_bless_info dragon_gear_bless_info_list = 2;
+  repeated .Mistgate._cost_info cost_info = 3;
+  repeated .Mistgate._stack_item_info update_stack_items = 4;
+}

@@ -1,0 +1,85 @@
+@* Gift mail to a character: a system mail from "GM" with items (searched by name) and currencies. *@
+@inherits AdminPage
+@using Mistgate.Admin.Players
+@inject AdminLookupService Names
+
+<Modal Visible="Visible" VisibleChanged="VisibleChanged" Title="@($"Gift mail to {Player.Name}")" Icon="bi-envelope-paper"
+       Size="lg">
+    <ChildContent>
+        <div class="mb-3">
+            <label class="form-label" for="mail-title">Title</label>
+            <input id="mail-title" class="form-control" maxlength="@AdminPlayerSupportService.MaxTitleLength" @bind="_title" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="mail-message">Message</label>
+            <textarea id="mail-message" class="form-control" rows="3" maxlength="@AdminPlayerSupportService.MaxMessageLength"
+                      @bind="_message"></textarea>
+        </div>
+
+        <div class="fw-semibold mb-2">
+            Attachments
+            <small class="text-body-secondary fw-normal">(@_attachments.Count / @AdminPlayerSupportService.MaxAttachments)</small>
+        </div>
+        @if (_attachments.Count == 0)
+        {
+            <div class="text-body-secondary small mb-2">No attachment: the mail carries the message only.</div>
+        }
+        else
+        {
+            <ul class="list-group mb-3">
+                @foreach (var attachment in _attachments)
+                {
+                    <li class="list-group-item d-flex align-items-center gap-2" @key="attachment">
+                        <i class="bi @(attachment.IsCurrency ? "bi-coin" : "bi-box-seam") text-body-secondary"></i>
+                        <span class="flex-grow-1">@attachment.Name <small class="text-body-secondary">#@attachment.Id</small></span>
+                        <input type="number" class="form-control form-control-sm" style="width: 9rem" min="1"
+                               aria-label="Amount" @bind="attachment.Amount" />
+                        <button type="button" class="btn btn-sm btn-link text-danger" aria-label="Remove"
+                                @onclick="() => _attachments.Remove(attachment)">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (_attachments.Count < AdminPlayerSupportService.MaxAttachments)
+        {
+            <div class="row g-2">
+                <div class="col-md-7">
+                    <label class="form-label small" for="item-search">Add an item</label>
+                    <input id="item-search" type="search" class="form-control" placeholder="Item name or id" autocomplete="off"
+                           @bind="_itemQuery" @bind:event="oninput" />
+                    @if (ItemMatches.Count > 0)
+                    {
+                        <div class="list-group shadow-sm mt-1 overflow-auto" style="max-height: 14rem">
+                            @foreach (var item in ItemMatches)
+                            {
+                                <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between"
+                                        @onclick="() => AddItem(item)">
+                                    <span>@item.Name</span><small class="text-body-secondary">#@item.ItemId</small>
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label small" for="currency-pick">Add a currency</label>
+                    <select id="currency-pick" class="form-select" value="" @onchange="AddCurrency">
+                        <option value="">Choose…</option>
+                        @foreach (var currency in Names.Currencies())
+                        {
+                            <option value="@currency.CostSubType">@currency.Name (#@currency.CostSubType)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        }
+    </ChildContent>
+    <Footer>
+        <button type="button" class="btn btn-outline-secondary" @onclick="() => VisibleChanged.InvokeAsync(false)">Cancel</button>
+        <button type="button" class="btn btn-primary" disabled="@(Busy || _title.Trim().Length == 0)" @onclick="SendAsync">
+            <i class="bi bi-send"></i> Send mail
+        </button>
+    </Footer>
+</Modal>

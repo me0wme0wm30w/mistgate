@@ -1,0 +1,18 @@
+# Boot-time client data updater (Mistgate:Updater): DEPLOY.md, section 10.
+#   docker compose -f docker-compose.yml -f docker-compose.updater.yml up -d
+# The updater replaces GameData/tables and GameData/navmesh by renaming folders, so instead of the two read-only subfolder mounts the
+# whole GameData folder is mounted writable (it must also hold login_sequence.json). !override needs Docker Compose 2.24.4 or newer.
+services:
+  server:
+    environment:
+      Mistgate__Updater__Enabled: "true"
+      Mistgate__Updater__PakAesKeyFile: /run/secrets/pak_key
+      Mistgate__Updater__NavMesh: ${MISTGATE_UPDATER_NAVMESH:-false}
+    secrets:
+      - pak_key
+    volumes: !override
+      - ${MISTGATE_GAMEDATA_DIR:-./Mistgate.Server/GameData}:/app/GameData
+
+secrets:
+  pak_key:
+    file: ./secrets/pak_key

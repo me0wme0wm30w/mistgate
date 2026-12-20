@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+
+message WORLD_GAME_SYNC_ALTAR_INFO_IN_ZONE_GROUP {
+  .Mistgate._altar_server_info altar_server_info = 1;
+}
+message WORLD_GAME_SYNC_ALTAR_INFO_LIST_IN_ZONE_GROUP {
+  repeated .Mistgate._altar_server_info altar_server_info_list = 1;
+}
+message WORLD_WORLD_SYNC_ALTAR_INFO {
+  bool is_init_sync_altar_info = 1;
+  bool is_conquer_server_disconnected_with_relay = 2;
+  repeated .Mistgate._altar_server_info altar_server_info_list = 3;
+}
+message CLIENT_WORLD_REQ_ALTAR_INFO_LIST {
+}
+message WORLD_CLIENT_ACK_ALTAR_INFO_LIST {
+  repeated .Mistgate._altar_info altar_info_list = 1;
+}
+message WORLD_CLIENT_NTF_ALTAR_INFO_LIST {
+  repeated .Mistgate._altar_info altar_info_list = 1;
+}
+message GAME_WORLD_NTF_ALTAR_OCCUPY {
+  int32 altar_stage_tid = 1;
+  uint64 altar_zone_uid = 2;
+  uint64 occupy_guild_uid = 3;
+  uint64 mvp_user_uid = 4;
+}
+message GAME_WORLD_NTF_ALTAR_MONSTER_ATTACKED {
+  int32 altar_stage_tid = 1;
+  uint64 altar_zone_uid = 2;
+}
+message GAME_WORLD_NTF_ALTAR_MONSTER_KILLED {
+  int32 altar_stage_tid = 1;
+  uint64 altar_zone_uid = 2;
+  uint64 killer_guild_uid = 3;
+  uint64 killer_user_uid = 4;
+}
+message WORLD_GAME_NTF_ALTAR_LIFE_TIMEOUT {
+  .Mistgate._altar_server_info altar_server_info = 1;
+  uint64 altar_zone_uid = 2;
+}
+message WORLD_GAME_NTF_ALTAR_SEAL_STATUS {
+  .Mistgate._altar_server_info altar_server_info = 1;
+  uint64 altar_zone_uid = 2;
+}
+message WORLD_GAME_NTF_ALTAR_STATUS {
+  .Mistgate._altar_server_info altar_server_info = 1;
+  uint64 altar_zone_uid = 2;
+}
+message WORLD_CLIENT_NTF_ALTAR_INFO_TO_ALL_USER {
+  .Mistgate._altar_info altar_info = 1;
+}
+message SERVER_CLIENT_NTF_ALTAR_NOTICE {
+  int32 altar_stage_tid = 1;
+  uint32 notice_type = 2;
+  string guild_name = 3;
+  string user_name = 4;
+}

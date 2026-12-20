@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Operator settings: ServerConfig (appsettings section Mistgate) and WorldSettings. No dependencies. -->
+
+</Project>

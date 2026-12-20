@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Redis transport of the cluster (IClusterBus + IClusterStore over StackExchange.Redis). Only the host references it, and only
+       ClusterMode.Redis uses it: a single node never opens a Redis connection. -->
+
+  <ItemGroup>
+    <PackageReference Include="StackExchange.Redis" Version="3.4.35" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mistgate.Cluster\Mistgate.Cluster.csproj" />
+  </ItemGroup>
+
+</Project>

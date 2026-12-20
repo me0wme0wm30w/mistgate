@@ -1,0 +1,36 @@
+@* The copies of a boss placed now: their world and remaining health. *@
+@using Mistgate.Admin.WorldEvents
+
+@if (Live.Count == 0)
+{
+    <span class="badge rounded-pill badge-muted">Not up</span>
+}
+else
+{
+    @foreach (var boss in Live)
+    {
+        var percent = boss.MaxHp > 0 ? Math.Clamp(boss.Hp * 100.0 / boss.MaxHp, 0, 100) : 0;
+        <div class="mb-1">
+            <div class="d-flex justify-content-between small">
+                <span><span class="badge text-bg-success">Up</span> world @boss.WorldId</span>
+                <span class="tabular">@percent.ToString("0")%</span>
+            </div>
+            <div class="progress" role="progressbar" style="height: .4rem" aria-label="Health"
+                 aria-valuenow="@percent.ToString("0")" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-danger" style="@Width(percent)"></div>
+            </div>
+            @if (boss.LeavesAt is { } leaves)
+            {
+                <div class="small text-body-secondary">leaves @Display.Relative(leaves)</div>
+            }
+        </div>
+    }
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<AdminLiveBossView> Live { get; set; } = [];
+
+    private static string Width(double percent) =>
+        "width: " + percent.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "%";
+}

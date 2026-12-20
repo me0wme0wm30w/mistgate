@@ -1,0 +1,36 @@
+# build output / IDE
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+**/TestResults/
+.git/
+.config/
+
+# not needed in the image
+Mistgate.Server.Tests/
+Mistgate.Updater.Tests/
+Dockerfile
+.dockerignore
+docker-compose*.yml
+DEPLOY.md
+*.log
+
+# runtime state and secrets: never in an image
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/auth.secret
+**/*.secret
+**/backups/
+secrets/
+.env
+.env.*
+**/appsettings.*.local.json
+
+# client-derived game data: mounted read-only at run time (Mistgate.Server/GameData/README.md)
+Mistgate.Server/GameData/tables/
+Mistgate.Server/GameData/navmesh/
+# updater state and work folders (Mistgate:Updater), written next to the game data at run time
+Mistgate.Server/GameData/update-state.json
+Mistgate.Server/GameData/.update/

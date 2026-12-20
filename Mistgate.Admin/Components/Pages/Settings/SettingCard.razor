@@ -1,0 +1,98 @@
+@* One setting: what it does, its default and range, how it applies, and (for owners) its editor with save / reset. *@
+@using Mistgate.Admin.Settings
+@using Mistgate.Game.Settings
+
+<div class="list-group-item" id="@("row-" + Setting.Key)">
+    <div class="d-flex flex-wrap gap-3 justify-content-between">
+        <div class="flex-grow-1 min-w-0" style="flex-basis: 22rem">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <span class="fw-semibold">@Setting.Label</span>
+                @if (Setting.Apply == SettingApply.Live)
+                {
+                    <span class="badge rounded-pill text-bg-success" title="Applies at once">
+                        <i class="bi bi-lightning-charge"></i> Live
+                    </span>
+                }
+                else
+                {
+                    <span class="badge rounded-pill text-bg-warning" title="Applies at the next start">
+                        <i class="bi bi-arrow-clockwise"></i> Restart
+                    </span>
+                }
+                @if (Setting.Override is not null)
+                {
+                    <span class="badge rounded-pill text-bg-primary" title="An operator value is stored">Modified</span>
+                }
+                @if (Setting.RestartPending)
+                {
+                    <span class="badge rounded-pill text-bg-danger" title="Stored, in force after the next start">
+                        Restart pending
+                    </span>
+                }
+                @if (Setting.Tier == SettingTier.Developer)
+                {
+                    <span class="badge rounded-pill text-bg-dark" title="Test and debugging switch">Developer</span>
+                }
+                @if (ShowGroup)
+                {
+                    <span class="badge rounded-pill badge-muted">@Setting.Group</span>
+                }
+            </div>
+            <div class="small text-body-secondary mb-1">@Setting.Description</div>
+            <div class="small d-flex flex-wrap column-gap-3 row-gap-1">
+                <span><span class="text-body-secondary">Default</span> <code>@WithUnit(Setting.Default)</code></span>
+                @if (!JsonElement.DeepEquals(Setting.File, Setting.Default))
+                {
+                    <span><span class="text-body-secondary">Config file</span> <code>@WithUnit(Setting.File)</code></span>
+                }
+                @if (Setting.RestartPending)
+                {
+                    <span><span class="text-body-secondary">In force now</span> <code>@WithUnit(Setting.Effective)</code></span>
+                }
+                @if (Setting.Min is not null || Setting.Max is not null)
+                {
+                    <span><span class="text-body-secondary">Range</span> @Setting.Min – @Setting.Max @Setting.Unit</span>
+                }
+            </div>
+            @if (Setting.Official != "official")
+            {
+                <div class="small text-body-secondary fst-italic mt-1">
+                    <i class="bi bi-info-circle me-1"></i>Official game: @Setting.Official
+                </div>
+            }
+            <div class="small text-body-tertiary font-monospace mt-1">@Setting.ConfigKey</div>
+        </div>
+
+        <div class="setting-editor">
+            <SettingEditor Setting="Setting" Draft="_draft" Disabled="@(!CanEdit || _busy)" OnChanged="OnDraftChanged" />
+            @if (_error is not null)
+            {
+                <div class="invalid-feedback d-block">@_error</div>
+            }
+            <div class="d-flex flex-wrap gap-2 mt-2">
+                @if (CanEdit)
+                {
+                    <button type="button" class="btn btn-sm btn-primary" disabled="@(!_dirty || _busy)" @onclick="SaveAsync">
+                        <i class="bi bi-check2"></i> Save
+                    </button>
+                    @if (_dirty)
+                    {
+                        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@_busy" @onclick="Revert">
+                            Undo
+                        </button>
+                    }
+                    @if (Setting.Override is not null)
+                    {
+                        <button type="button" class="btn btn-sm btn-outline-danger" disabled="@_busy" @onclick="ResetAsync"
+                                title="Remove the stored value: the configuration file value (normally the default) applies">
+                            <i class="bi bi-arrow-counterclockwise"></i> Reset to default
+                        </button>
+                    }
+                }
+                <button type="button" class="btn btn-sm btn-link ms-auto px-0" @onclick="() => OnHistory.InvokeAsync(Setting)">
+                    <i class="bi bi-clock-history"></i> History
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,60 @@
+@* Editor of a list setting: one row per entry with a remove button, and a box to add an entry. *@
+
+<ul class="list-group mb-2">
+    @for (var index = 0; index < Draft.Items.Count; index++)
+    {
+        var position = index;
+        <li class="list-group-item d-flex align-items-center gap-2 py-1 px-2">
+            <span class="font-monospace small flex-grow-1 text-break">@Draft.Items[position]</span>
+            @if (!Disabled)
+            {
+                <button type="button" class="btn btn-sm btn-link text-danger p-0" title="Remove"
+                        aria-label="Remove @Draft.Items[position]" @onclick="() => RemoveAsync(position)">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            }
+        </li>
+    }
+    @if (Draft.Items.Count == 0)
+    {
+        <li class="list-group-item text-body-secondary small py-1 px-2">No entries</li>
+    }
+</ul>
+@if (!Disabled)
+{
+    <div class="input-group input-group-sm">
+        <input type="text" class="form-control font-monospace" id="@InputId" placeholder="New entry"
+               @bind="Draft.NewItem" @bind:event="oninput" @onkeydown="OnKeyDownAsync" />
+        <button type="button" class="btn btn-outline-secondary" @onclick="AddAsync">
+            <i class="bi bi-plus-lg"></i> Add
+        </button>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public SettingDraft Draft { get; set; } = null!;
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    [Parameter]
+    public string InputId { get; set; } = "";
+
+    [Parameter]
+    public EventCallback OnChanged { get; set; }
+
+    private Task AddAsync()
+    {
+        Draft.AddItem();
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task RemoveAsync(int position)
+    {
+        Draft.Items.RemoveAt(position);
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task OnKeyDownAsync(KeyboardEventArgs args) => args.Key == "Enter" ? AddAsync() : Task.CompletedTask;
+}

@@ -1,0 +1,122 @@
+# Mistgate cluster example: two server nodes + Redis + PostgreSQL on one Docker host (DEPLOY.md, "Running several nodes").
+#   docker compose -f docker-compose.cluster.yml up -d --build
+# node-a hosts world 1 and the cross-server stages (Domination), node-b hosts world 2. Every node runs HTTP, Front and Gateway;
+# a world's players (and its visitors) connect to the Gateway of the node hosting it, as configured in Mistgate:Worlds:N:Host/Port.
+# On one host the two nodes need different ports (host port = container port, the server advertises them). On separate machines
+# keep the default ports and set each node's MISTGATE_PUBLIC_HOST / world Host to that machine's address.
+# Settings come from .env (copy .env.example); passwords / auth.secret from ./secrets, shared by both nodes.
+name: mistgate-cluster
+
+x-node: &node
+  build:
+    context: .
+  image: mistgate-server:${MISTGATE_VERSION:-latest}
+  restart: unless-stopped
+  # room for the drain on stop (DEPLOY.md "Restarting or moving the server")
+  stop_grace_period: 120s
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  secrets:
+    - db_password
+    - auth_secret
+  volumes:
+    - ${MISTGATE_GAMEDATA_DIR:-./Mistgate.Server/GameData}/tables:/app/GameData/tables:ro
+    - ${MISTGATE_GAMEDATA_DIR:-./Mistgate.Server/GameData}/navmesh:/app/GameData/navmesh:ro
+
+# settings every node shares: one database, one Redis, one auth.secret, the same world list
+x-node-env: &node-env
+  Mistgate__DatabaseProvider: Postgres
+  Mistgate__ConnectionString: Host=postgres;Port=5432;Database=${MISTGATE_DB_NAME:-mistgate};Username=${MISTGATE_DB_USER:-mistgate}
+  Mistgate__DatabasePasswordFile: /run/secrets/db_password
+  Mistgate__AuthSecretPath: /run/secrets/auth_secret
+  Mistgate__PublicHost: ${MISTGATE_PUBLIC_HOST:?set MISTGATE_PUBLIC_HOST in .env (the address players connect to)}
+  Mistgate__Developer__GamemasterCommands: "false"
+  Mistgate__Cluster__Mode: Redis
+  Mistgate__Cluster__RedisConnectionString: redis:6379
+  Mistgate__Cluster__ConquerHost: ${MISTGATE_PUBLIC_HOST}
+  Mistgate__Cluster__ConquerPort: "7100"
+  Mistgate__Worlds__0__Id: "1"
+  Mistgate__Worlds__0__Name: ASIA011
+  Mistgate__Worlds__0__Region: ASIA1
+  Mistgate__Worlds__0__Host: ${MISTGATE_PUBLIC_HOST}
+  Mistgate__Worlds__0__Port: "7100"
+  Mistgate__Worlds__1__Id: "2"
+  Mistgate__Worlds__1__Name: ASIA012
+  Mistgate__Worlds__1__Region: ASIA1
+  Mistgate__Worlds__1__Host: ${MISTGATE_PUBLIC_HOST}
+  Mistgate__Worlds__1__Port: "7101"
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${MISTGATE_DB_NAME:-mistgate}
+      POSTGRES_USER: ${MISTGATE_DB_USER:-mistgate}
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  # shared cluster state (presence, tickets, transits, leases) and the message bus; GETDEL needs Redis 6.2+.
+  # Not published on the host: only the nodes reach it, on the compose network.
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  node-a:
+    <<: *node
+    ports:
+      - "8080:8080"
+      - "7000:7000"
+      - "7100:7100"
+    environment:
+      <<: *node-env
+      Mistgate__HttpPort: "8080"
+      Mistgate__FrontPort: "7000"
+      Mistgate__GatewayPort: "7100"
+      Mistgate__PatchRootUrl: ${MISTGATE_PATCH_ROOT_URL:-}
+      Mistgate__Cluster__NodeId: node-a
+      Mistgate__Cluster__HostedWorlds__0: "1"
+      Mistgate__Cluster__HostsCrossServer: "true"
+
+  node-b:
+    <<: *node
+    ports:
+      - "8081:8081"
+      - "7001:7001"
+      - "7101:7101"
+    environment:
+      <<: *node-env
+      Mistgate__HttpPort: "8081"
+      Mistgate__FrontPort: "7001"
+      Mistgate__GatewayPort: "7101"
+      Mistgate__PatchRootUrl: ${MISTGATE_PATCH_ROOT_URL:-}
+      Mistgate__Cluster__NodeId: node-b
+      Mistgate__Cluster__HostedWorlds__0: "2"
+      Mistgate__Cluster__HostsCrossServer: "false"
+
+secrets:
+  db_password:
+    file: ./secrets/db_password
+  auth_secret:
+    file: ./secrets/auth.secret
+
+volumes:
+  pgdata:

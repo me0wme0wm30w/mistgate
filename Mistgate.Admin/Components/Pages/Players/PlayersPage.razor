@@ -1,0 +1,92 @@
+@page "/players"
+@attribute [Authorize(Policy = AdminRoles.ViewerPolicy)]
+@inherits AdminPage
+@using Mistgate.Admin.Players
+@inject AdminLookupService Names
+
+<PageHeader Title="Players" Icon="bi-people"
+            Subtitle="Find a character by name, character id or account id; open it for details and actions." />
+
+<form class="card shadow-sm mb-4" @onsubmit="SearchAsync" @onsubmit:preventDefault>
+    <div class="card-body">
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control" placeholder="Character name, character id or account id"
+                   aria-label="Search players" @bind="_query" />
+            <button type="submit" class="btn btn-primary" disabled="@_loading">Search</button>
+        </div>
+        <div class="form-text">An empty search lists the most recently active characters.</div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    @if (_results is null)
+    {
+        <div class="card-body"><Loading /></div>
+    }
+    else if (_results.Count == 0)
+    {
+        <EmptyState Icon="bi-person-x" Title="No character found">Check the spelling or search by id.</EmptyState>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Character</th>
+                        <th>Account</th>
+                        <th>World</th>
+                        <th>Class</th>
+                        <th class="text-end">Level</th>
+                        <th>State</th>
+                        <th>Last login</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var player in PageOf(_results))
+                    {
+                        <tr>
+                            <td>
+                                <a class="fw-semibold" href="@($"players/{player.CharacterId}")">@player.Name</a>
+                                <div class="small text-body-secondary">#@player.CharacterId</div>
+                            </td>
+                            <td class="tabular">@player.AccountId</td>
+                            <td>@player.WorldId</td>
+                            <td>@Names.ClassName(player.ClassId)</td>
+                            <td class="text-end tabular">@player.Level</td>
+                            <td><PlayerStatusBadges Player="player" /></td>
+                            <td class="small text-nowrap">@Clock.Format(player.LastLoginAt)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer bg-body">
+            <Pager Page="_page" PageChanged="page => _page = page" PageSize="PageSize" Total="_results.Count" />
+        </div>
+    }
+</div>
+
+@code {
+    private const int PageSize = 25;
+
+    private string _query = "";
+    private List<AdminPlayerSummary>? _results;
+    private int _page;
+    private bool _loading;
+
+    protected override Task LoadAsync() => SearchAsync();
+
+    private async Task SearchAsync()
+    {
+        _loading = true;
+        _results = await Services.RunAsync<AdminPlayerService, List<AdminPlayerSummary>>(
+            service => service.SearchAsync(_query, AdminPlayerService.MaxResults));
+        _page = 0;
+        _loading = false;
+    }
+
+    private IEnumerable<AdminPlayerSummary> PageOf(List<AdminPlayerSummary> results) =>
+        results.Skip(_page * PageSize).Take(PageSize);
+}

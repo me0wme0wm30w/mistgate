@@ -1,0 +1,72 @@
+@* Opens a guild war site now: its registration, or a round with the minutes to enter and to fight. *@
+@using Mistgate.Admin.WorldEvents
+
+<Modal Visible="Site is not null" VisibleChanged="Close" Title="@($"Open {Site?.Kind} #{Site?.SiteId} now")" Icon="bi-play-circle">
+    <ChildContent>
+        <div class="btn-group w-100 mb-3" role="group" aria-label="What to open">
+            <input type="radio" class="btn-check" name="force-what" id="force-round" checked="@(!_input.Application)"
+                   @onchange="() => _input.Application = false" />
+            <label class="btn btn-outline-primary" for="force-round">A battle round</label>
+            <input type="radio" class="btn-check" name="force-what" id="force-application" checked="@_input.Application"
+                   @onchange="() => _input.Application = true" />
+            <label class="btn btn-outline-primary" for="force-application">Registration / bidding</label>
+        </div>
+        @if (_input.Application)
+        {
+            <MinutesField Id="force-application-minutes" Label="Registration open for" @bind-Value="_input.ApplicationMinutes" />
+        }
+        else
+        {
+            <div class="row g-3">
+                <div class="col-sm-4">
+                    <label class="form-label" for="force-round-number">Round</label>
+                    <input id="force-round-number" type="number" class="form-control" min="1" max="@AdminGuildWarService.MaxRound"
+                           @bind="_input.Round" />
+                </div>
+                <div class="col-sm-8">
+                    <MinutesField Id="force-ready" Label="Time to enter" @bind-Value="_input.ReadyMinutes" />
+                </div>
+                <div class="col-sm-8 offset-sm-4">
+                    <MinutesField Id="force-battle" Label="Battle length" @bind-Value="_input.BattleMinutes" />
+                </div>
+            </div>
+        }
+        <div class="form-text mt-3">Afterwards the site returns to its table schedule.</div>
+    </ChildContent>
+    <Footer>
+        <button type="button" class="btn btn-outline-secondary" @onclick="() => Close(false)">Cancel</button>
+        <button type="button" class="btn btn-primary" disabled="@Busy" @onclick="() => OnForce.InvokeAsync(_input)">
+            <i class="bi bi-play-circle"></i> Open now
+        </button>
+    </Footer>
+</Modal>
+
+@code {
+    private WarForceInput _input = new();
+    private AdminWarSiteView? _shown;
+
+    /// <summary>The site to open (null = closed).</summary>
+    [Parameter]
+    public AdminWarSiteView? Site { get; set; }
+
+    [Parameter]
+    public bool Busy { get; set; }
+
+    [Parameter]
+    public EventCallback OnClose { get; set; }
+
+    [Parameter]
+    public EventCallback<WarForceInput> OnForce { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (Site is not null && !ReferenceEquals(Site, _shown))
+        {
+            _input = new WarForceInput();
+        }
+
+        _shown = Site;
+    }
+
+    private Task Close(bool visible) => visible ? Task.CompletedTask : OnClose.InvokeAsync();
+}

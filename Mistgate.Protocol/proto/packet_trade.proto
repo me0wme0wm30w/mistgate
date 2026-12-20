@@ -1,0 +1,470 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+import "info_item.proto";
+
+message _trade_register_data {
+  uint64 trade_uid = 1;
+  uint64 item_uid = 2;
+  int32 state = 3;
+  uint32 item_tid = 4;
+  uint32 smelting_level = 5;
+  int32 statck_count = 6;
+  int64 end_time = 7;
+  .Mistgate._cost_info cost_info = 8;
+  int64 calculate_value = 9;
+  int32 trance_step = 10;
+  int32 xdraco_trade_state = 11;
+  int32 collectable = 12;
+  int32 refine_step = 13;
+  int32 item_level = 14;
+  int32 item_exp = 15;
+  int32 is_stamp_option = 16;
+  int32 hole_count = 17;
+}
+message _trade_purchase_data {
+  uint64 trade_uid = 1;
+  uint64 item_uid = 2;
+  uint32 item_tid = 3;
+  int32 statck_count = 4;
+  uint32 smelting_level = 5;
+  .Mistgate._cost_info cost_info = 6;
+  int32 decrease_sell_tax = 7;
+  int32 trance_step = 8;
+  int32 xdraco_trade_state = 9;
+  int32 collectable = 10;
+  int32 refine_step = 11;
+  int32 item_level = 12;
+  int32 item_exp = 13;
+  int32 is_stamp_option = 14;
+  int32 hole_count = 15;
+}
+message _trade_calculate_info {
+  uint64 trade_uid = 1;
+  uint64 item_uid = 2;
+  uint32 item_tid = 3;
+  int32 statck_count = 4;
+  uint32 smelting_level = 5;
+  .Mistgate._cost_info cost_info = 7;
+  int64 calculate_value = 8;
+  int32 trance_step = 9;
+  int32 xdraco_trade_state = 10;
+  int32 collectable = 11;
+  int32 refine_step = 12;
+  int32 item_level = 13;
+  int32 item_exp = 14;
+  int32 is_stamp_option = 15;
+  int32 hole_count = 16;
+}
+message _trade_item_detail {
+  uint64 trade_uid = 1;
+  uint64 item_uid = 2;
+  uint32 item_tid = 3;
+  uint32 smelting_level = 4;
+  int32 stack_count = 5;
+  repeated .Mistgate.ItemOptionInfo random_option_list = 6;
+  int32 trance_step = 7;
+  int32 xdraco_trade_state = 8;
+  int32 acquisition_path = 9;
+  int32 acquisition_path_value = 10;
+  int64 acquisition_path_create_time = 11;
+  string serial_number = 12;
+  int32 collectable = 13;
+  string limited = 14;
+  int32 refine_step = 15;
+  int32 item_level = 16;
+  int32 item_exp = 17;
+  int32 is_stamp_option = 18;
+  int32 hole_count = 19;
+  repeated .Mistgate.ItemHoleOptionInfo hole_option_list = 20;
+}
+message _trade_sales_data {
+  uint32 item_tid = 1;
+  .Mistgate._cost_info minimum_cost = 2;
+  int32 list_count = 3;
+  float oneitem_minimum_cost = 4;
+}
+message _trade_sales_detail_data {
+  .Mistgate._trade_item_detail trade_item_data = 1;
+  .Mistgate._cost_info cost_info = 2;
+  int64 end_time = 3;
+}
+message CLIENT_GAME_REGISTER_TRADE_ITEM {
+  uint64 item_uid = 1;
+  int32 stack_count = 2;
+  .Mistgate._cost_info cost_info = 3;
+}
+message GAME_CLIENT_REGISTER_TRADE_ITEM {
+  int32 result = 1;
+  .Mistgate._stack_item_info del_item_info = 2;
+  repeated .Mistgate._cost_info commission_cost_info = 3;
+}
+message GAME_TRADE_REGISTER_TRADE_ITEM_NOTIFY {
+  uint64 trade_uid = 1;
+}
+message CLIENT_GAME_REGISTER_CANCEL {
+  repeated uint64 trade_uid_list = 1;
+}
+message GAME_CLIENT_REGISTER_CANCEL {
+  int32 result = 1;
+}
+message GAME_CLIENT_REGISTER_CANCEL_ITEM_DATA {
+  repeated .Mistgate._character_inven_item purchase_item = 1;
+}
+message GAME_TRADE_REGISTER_CANCEL_REQUEST {
+  repeated uint64 trade_uid_list = 1;
+}
+message TRADE_GAME_REGISTER_CANCEL_REQUEST {
+  int32 result = 1;
+  repeated .Mistgate._trade_purchase_data cancel_list = 2;
+}
+message GAME_TRADE_REGISTER_CANCEL_NOTIFY {
+  int32 result = 1;
+  repeated uint64 trade_uid_list = 2;
+}
+message TRADE_GAME_REGISTER_TRADE_ITEM_END {
+}
+message GAME_CLIENT_REGISTER_TRADE_ITEM_END {
+}
+message CLIENT_GAME_PURCHASE_TRADE_ITEM {
+  uint64 trade_uid = 1;
+}
+message GAME_CLIENT_PURCHASE_TRADE_ITEM {
+  int32 result = 1;
+  repeated .Mistgate._cost_info purchase_cost_info = 2;
+}
+message GAME_CLIENT_PUCHASE_TRADE_ITEM_DATA {
+  repeated .Mistgate._character_inven_item purchase_item = 1;
+}
+message GAME_TRADE_REQUEST_PURCHASE_TRADE_ITEM_DATA {
+  uint64 trade_uid = 1;
+  int32 user_logical_world_id = 2;
+}
+message TRADE_GAME_REQUEST_PURCHASE_TRADE_ITEM_DATA {
+  int32 result = 1;
+  .Mistgate._trade_purchase_data purchase_data = 2;
+}
+message GAME_TRADE_PURCHASE_TRADE_ITEM_RESULT {
+  int32 result = 1;
+  uint64 trade_uid = 2;
+  int64 calc_cost_value = 3;
+}
+message TRADE_WORLD_PURCHASE_NOTIFY {
+  uint64 character_uid = 1;
+  uint64 trade_uid = 2;
+  int64 tax = 3;
+}
+message WORLD_GAME_PURCHASE_NOTIFY {
+  uint64 character_uid = 1;
+  uint64 trade_uid = 2;
+}
+message GAME_CLIENT_PURCHASE_NOTIFY {
+  uint64 trade_uid = 1;
+}
+message TRADE_WORLD_REGISTER_STATE_NOTIFY {
+  uint64 character_uid = 1;
+  uint64 trade_uid = 2;
+  int32 trade_state = 3;
+}
+message WORLD_GAME_REGISTER_STATE_NOTIFY {
+  uint64 character_uid = 1;
+  uint64 trade_uid = 2;
+  int32 trade_state = 3;
+}
+message GAME_CLIENT_REGISTER_STATE_NOTIFY {
+  uint64 trade_uid = 1;
+  int32 trade_state = 2;
+}
+message CLIENT_GAME_CALCULATE_TRADE_ITEM {
+  repeated uint64 trade_uid_list = 1;
+}
+message GAME_CLIENT_CALCULATE_TRADE_ITEM {
+  int32 result = 1;
+  repeated .Mistgate._cost_info cost_list = 2;
+}
+message GAME_TRADE_REQUEST_CALCULATE_TRADE_ITEM {
+  repeated uint64 trade_uid_list = 1;
+}
+message TRADE_GAME_REQUEST_CALCULATE_TRADE_ITEM {
+  int32 result = 1;
+  repeated .Mistgate._trade_calculate_info calculate_cost_list = 2;
+}
+message GAME_TRADE_CALCULATE_RESULT_TRADE_ITEM {
+  int32 result = 1;
+  repeated uint64 trade_uid_list = 2;
+}
+message CLIENT_TRADE_SEARCH_BOOKMARK_LIST {
+  repeated int32 bookmark_item_list = 1;
+  int32 smelting_min = 2;
+  int32 smelting_max = 3;
+}
+message TRADE_CLIENT_SEARCH_BOOKMARK_LIST {
+  repeated .Mistgate._trade_sales_data sales_list = 1;
+}
+message CLIENT_TRADE_SEARCH_SALES_LIST {
+  int32 trade_category = 1;
+  int32 smelting_min = 2;
+  int32 smelting_max = 3;
+}
+message TRADE_CLIENT_SEARCH_SALES_LIST {
+  repeated .Mistgate._trade_sales_data sales_list = 1;
+}
+message TRADE_CLIENT_SEARCH_SALES_LIST_END {
+}
+message CLIENT_TRADE_SEARCH_SALES_DETAIL_LIST {
+  uint32 item_tid = 1;
+  int32 smelting_min = 2;
+  int32 smelting_max = 3;
+}
+message TRADE_CLIENT_SEARCH_SALES_DETAIL_LIST {
+  repeated .Mistgate._trade_sales_detail_data sales_detail_list = 1;
+}
+message TRADE_CLIENT_SEARCH_SALES_DETAIL_LIST_END {
+}
+message CLIENT_TRADE_REGISTER_LIST {
+}
+message TRADE_CLIENT_REGISTER_LIST {
+  repeated .Mistgate._trade_register_data register_list = 1;
+}
+message CLIENT_TRADE_REGISTER_DETAIL_INFO {
+  uint64 trade_uid = 1;
+}
+message TRADE_CLIENT_REGISTER_DETAIL_INFO {
+  .Mistgate._trade_item_detail trade_item_info = 1;
+}
+message CLIENT_TRADE_CALCULATE_LOG_LIST {
+}
+message TRADE_CLIENT_CALCULATE_LIST {
+  repeated .Mistgate._trade_register_data calculate_log_list = 1;
+}
+message CLIENT_TRADE_PURCHASE_LOG_LIST {
+}
+message TRADE_CLIENT_PURCHASE_LOG_LIST {
+  repeated .Mistgate._trade_register_data purchase_log_list = 1;
+}
+message CLIENT_TRADE_AVERAGE_PRICE {
+  uint32 item_tid = 1;
+}
+message TRADE_CLIENT_AVERAGE_PRICE {
+  uint32 item_tid = 1;
+  int32 cost_type = 2;
+  float cost_value = 3;
+  float yesterday_avg_value = 4;
+}
+message _move_to_register_data {
+  uint64 trade_uid = 1;
+  int32 state = 2;
+  int64 end_time = 3;
+  .Mistgate._cost_info cost_info = 4;
+  int64 calculate_value = 5;
+  int32 decrease_sell_tax = 6;
+}
+message _region_trade_register_data {
+  uint64 trade_uid = 1;
+  uint64 account_uid = 2;
+  uint64 character_uid = 3;
+  int32 world_id = 4;
+  uint64 item_uid = 5;
+  uint32 item_tid = 6;
+  int32 smelting_level = 7;
+  int32 trance_step = 8;
+  int32 refine_step = 9;
+  int32 stack_count = 10;
+  int32 state = 11;
+  .Mistgate._cost_info cost_info = 12;
+  int64 calculate_value = 13;
+  int64 end_time = 14;
+  int32 decrease_sell_tax = 15;
+  repeated .Mistgate.ItemOptionInfo random_option_list = 16;
+  int32 xdraco_trade_stat = 17;
+  int32 collectable = 18;
+  int32 item_level = 19;
+  int32 item_exp = 20;
+  int32 hole_count = 21;
+  repeated .Mistgate.ItemHoleOptionInfo hole_option_list = 22;
+}
+message REGIONTRADE_TRADE_REGISTER_LIST {
+  repeated .Mistgate._region_trade_register_data register_list = 1;
+}
+message REGIONTRADE_TRADE_REGISTER_LIST_END {
+}
+message REGIONTRADE_TRADE_REGISTER_ADD {
+  .Mistgate._region_trade_register_data register_data = 1;
+}
+message TRADE_REGIONTRADE_MOVE_TO_REGISTER {
+  int32 world_id = 1;
+  uint64 account_uid = 2;
+  uint64 character_uid = 3;
+  .Mistgate._move_to_register_data register_data = 4;
+  .Mistgate._character_inven_item item_data = 5;
+}
+message REGIONTRADE_TRADE_MOVE_TO_REGISTER {
+  int32 result = 1;
+  uint64 character_uid = 2;
+  uint64 trade_uid = 3;
+  int32 trade_state = 4;
+}
+message TRADE_REGIONTRADE_END_OF_MOVE_TO_REGISTER {
+  uint64 character_uid = 1;
+  uint64 trade_uid = 2;
+}
+message TRADE_REGIONTRADE_REGISTER_CANCEL_REQUEST {
+  uint64 character_uid = 1;
+  uint64 trade_uid = 2;
+  uint32 game_session_id = 3;
+}
+message REGIONTRADE_TRADE_REGISTER_CANCEL_REQUEST {
+  int32 result = 1;
+  uint64 character_uid = 2;
+  uint64 trade_uid = 3;
+  uint32 game_session_id = 4;
+  .Mistgate._character_inven_item item_data = 5;
+}
+message TRADE_REGIONTRADE_END_OF_REGISTER_CANCEL {
+  uint64 character_uid = 1;
+  uint64 trade_uid = 2;
+  uint32 game_session_id = 3;
+}
+message REGIONTRADE_TRADE_END_OF_REGISTER_CANCEL {
+  uint64 character_uid = 1;
+  uint64 trade_uid = 2;
+  uint32 game_session_id = 3;
+}
+message REGIONTRADE_TRADE_REGISTER_STATE_CHANGE {
+  uint64 trade_uid = 1;
+  int32 trade_state = 2;
+  int32 register_logical_world_id = 3;
+}
+message REGIONTRADE_TRADE_ABUSING_REGISTER_STATE_CHANGE {
+  uint64 trade_uid = 1;
+  int32 trade_state = 2;
+  int32 register_logical_world_id = 3;
+}
+message TRADE_REGIONTRADE_ABUSING_REQUEST_PURCHASE {
+  uint64 trade_uid = 1;
+  int32 user_logical_world_id = 2;
+  uint64 character_uid = 3;
+  int32 buy_trade_server_world_id = 4;
+}
+message TRADE_REGIONTRADE_REQUEST_PURCHASE {
+  uint64 trade_uid = 1;
+  int32 user_logical_world_id = 2;
+  uint64 character_uid = 3;
+  uint32 game_session_id = 4;
+}
+message REGIONTRADE_TRADE_REQUEST_PURCHASE {
+  int32 result = 1;
+  uint64 trade_uid = 2;
+  uint64 character_uid = 3;
+  uint32 game_session_id = 4;
+}
+message TRADE_REGIONTRADE_PURCHASE_END {
+  int32 result = 1;
+  uint64 trade_uid = 2;
+  uint64 buy_user_uid = 3;
+  int64 calculate_value = 4;
+}
+message REGIONTRADE_TRADE_PURCHASE_MOVE_ITEM_DATA {
+  uint64 character_uid = 1;
+  uint64 trade_uid = 2;
+  uint32 game_session_id = 3;
+  uint32 trade_session_id = 4;
+  .Mistgate._character_inven_item item_data = 5;
+}
+message TRADE_REGIONTRADE_PURCHASE_MOVE_ITEM_DATA {
+  int32 result = 1;
+  uint64 character_uid = 2;
+  uint64 trade_uid = 3;
+  uint32 game_session_id = 4;
+  uint32 trade_session_id = 5;
+}
+message REGIONTRADE_TRADE_PURCHASE_RESULT {
+  uint64 trade_uid = 1;
+  uint64 buy_user_uid = 2;
+  int64 calculate_value = 3;
+}
+message REGIONTRADE_TRADE_PURCHASE_FAIL_END {
+  uint64 trade_uid = 1;
+}
+message GAME_TRADE_TRADE_ITEM_CHECK {
+  uint64 item_uid = 1;
+  int32 stack_count = 2;
+  .Mistgate._cost_info cost_info = 3;
+}
+message TRADE_GAME_TRADE_ITEM_CHECK {
+  int32 result = 1;
+  uint64 item_uid = 2;
+  int32 stack_count = 3;
+  .Mistgate._cost_info cost_info = 4;
+}
+message _average_cost {
+  uint32 item_tid = 1;
+  int32 cost_type = 2;
+  float cost_value = 3;
+  float yesterday_avg_value = 4;
+  uint64 update_time = 5;
+}
+message REGIONTRADE_TRADE_REGISTER_AVERAGE_COST_LIST {
+  repeated .Mistgate._average_cost average_cost_list = 1;
+}
+message REGIONTRADE_TRADE_REGISTER_AVERAGE_COST_LIST_END {
+}
+message REGIONTRADE_TRADE_REGISTER_AVERAGE_COST {
+  .Mistgate._average_cost average_cost = 1;
+}
+message WORLD_TRADE_RELOAD_USER_INFO_API {
+  uint64 characer_uid = 1;
+  int32 flag_type = 2;
+}
+message TRADE_REGIONTRADE_RELOAD_USER_INFO_API {
+  uint64 characer_uid = 1;
+  int32 flag_type = 2;
+  repeated uint64 trade_uid_list = 3;
+}
+message REGIONTRADE_TRADE_DELETE_USER_INFO_API {
+  uint64 trade_uid = 1;
+  int32 trade_state = 2;
+  int32 register_logical_world_id = 3;
+}
+message _edit_trade_info {
+  uint64 trade_uid = 1;
+  uint64 register_item_uid = 2;
+  uint64 register_character_uid = 3;
+  int32 register_stat = 4;
+}
+message _edit_item_info {
+  uint64 item_tb_item_uid = 1;
+  uint64 item_tb_character_uid = 2;
+}
+message TRADE_REGIONTRADE_EDIT_INFO {
+  int32 result = 1;
+  int32 world_id = 2;
+}
+message REGIONTRADE_TRADE_EDIT_INFO_LIST {
+  repeated .Mistgate._edit_trade_info edit_trade_info_list = 1;
+  repeated .Mistgate._edit_item_info edit_item_info_list = 2;
+}
+message REGIONTRADE_TRADE_EDIT_INFO_LIST_SEND_END {
+}
+message TRADE_REGIONTRADE_EDIT_INFO_LIST_END {
+  int32 result = 1;
+  int32 world_id = 2;
+}
+message REGIONTRADE_TRADE_EDIT_INFO_LIST_END {
+}
+message TRADE_REGIONTRADE_REQUEST_AVERAGE_INFO {
+  uint64 recv_user_id = 1;
+  int32 recv_socket_id = 2;
+  int32 item_tid = 3;
+}
+message REGIONTRADE_TRADE_REQUEST_AVERAGE_INFO {
+  uint64 recv_user_id = 1;
+  int32 recv_socket_id = 2;
+  .Mistgate._average_cost average_cost = 3;
+}
+message TRADE_REGIONTRADE_CHEAT_MESSAGE {
+  uint32 cheat_type = 1;
+  uint32 item_tid = 2;
+}

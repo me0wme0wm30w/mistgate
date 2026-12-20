@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Wire layer: framing, crypto, sessions, packet routing and the [Packet] handler contract. -->
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mistgate.Protocol\Mistgate.Protocol.csproj" />
+    <ProjectReference Include="..\Mistgate.Config\Mistgate.Config.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- packet id -> message map (PacketRegistry reads it from the output folder) -->
+    <None Update="packetmap.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

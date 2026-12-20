@@ -1,0 +1,75 @@
+@* The player account behind a character: login, ban state and its other characters. *@
+@using Mistgate.Admin.Players
+
+<div class="card shadow-sm h-100">
+    <div class="card-header bg-body fw-semibold"><i class="bi bi-person-vcard me-2"></i>Account</div>
+    @if (Account is null)
+    {
+        <div class="card-body"><Loading /></div>
+    }
+    else
+    {
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between gap-3">
+                <span class="text-body-secondary">Login</span><span class="text-break">@Account.Login</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+                <span class="text-body-secondary">Account id</span><span class="tabular">@Account.AccountId</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+                <span class="text-body-secondary">Created</span><span>@Clock.Format(Account.CreatedAt)</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+                <span class="text-body-secondary">Last login</span><span>@Clock.Format(Account.LastLoginAt)</span>
+            </li>
+            <li class="list-group-item">
+                <div class="d-flex justify-content-between">
+                    <span class="text-body-secondary">Ban</span>
+                    @if (Banned)
+                    {
+                        <span class="text-danger fw-semibold">@BanText</span>
+                    }
+                    else
+                    {
+                        <span>Not banned</span>
+                    }
+                </div>
+                @if (Banned && Account.BanReason is not null)
+                {
+                    <div class="small text-body-secondary mt-1">Reason: @Account.BanReason</div>
+                }
+            </li>
+            <li class="list-group-item">
+                <div class="text-body-secondary mb-1">Characters</div>
+                @foreach (var character in Account.Characters)
+                {
+                    <div class="d-flex justify-content-between small">
+                        @if (character.CharacterId == CurrentCharacterId)
+                        {
+                            <span class="fw-semibold">@character.Name</span>
+                        }
+                        else
+                        {
+                            <a href="@($"players/{character.CharacterId}")">@character.Name</a>
+                        }
+                        <span class="text-body-secondary">level @character.Level · world @character.WorldId</span>
+                    </div>
+                }
+            </li>
+        </ul>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public AdminAccountDetail? Account { get; set; }
+
+    [Parameter]
+    public long CurrentCharacterId { get; set; }
+
+    private bool Banned => Account?.BannedUntil is { } until && until > DateTime.UtcNow;
+
+    private string BanText => Account?.BannedUntil is { } until && until.Year >= 9999
+        ? "Until lifted"
+        : $"Until {Clock.Format(Account?.BannedUntil)}";
+}

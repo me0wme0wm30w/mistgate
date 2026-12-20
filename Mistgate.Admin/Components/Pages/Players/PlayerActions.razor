@@ -1,0 +1,103 @@
+@* Gamemaster actions on a character, each behind a confirmation: kick, mute, ban, gift mail, move to safety. *@
+@inherits AdminPage
+@using Mistgate.Admin.Players
+
+<AuthorizeView Policy="@AdminRoles.GamemasterPolicy">
+    <Authorized>
+        <div class="btn-toolbar gap-2" role="toolbar" aria-label="Player actions">
+            <button type="button" class="btn btn-outline-primary" @onclick="@(() => Open("mail"))">
+                <i class="bi bi-envelope-paper"></i> Send gift mail
+            </button>
+            <button type="button" class="btn btn-outline-secondary" @onclick="@(() => Open("teleport"))">
+                <i class="bi bi-geo"></i> Move to safety
+            </button>
+            <div class="btn-group">
+                <button type="button" class="btn btn-outline-warning" @onclick="@(() => Open("kick"))">
+                    <i class="bi bi-box-arrow-right"></i> Kick
+                </button>
+                @if (Muted)
+                {
+                    <button type="button" class="btn btn-outline-warning" @onclick="@(() => Open("unmute"))">
+                        <i class="bi bi-chat"></i> Unmute
+                    </button>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-outline-warning" @onclick="@(() => Open("mute"))">
+                        <i class="bi bi-chat-square-dots"></i> Mute
+                    </button>
+                }
+                @if (Banned)
+                {
+                    <button type="button" class="btn btn-outline-danger" @onclick="@(() => Open("unban"))">
+                        <i class="bi bi-unlock"></i> Unban
+                    </button>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-outline-danger" @onclick="@(() => Open("ban"))">
+                        <i class="bi bi-slash-circle"></i> Ban account
+                    </button>
+                }
+            </div>
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        <span class="badge badge-muted align-self-center">
+            <i class="bi bi-eye me-1"></i>Read-only
+        </span>
+    </NotAuthorized>
+</AuthorizeView>
+
+<ConfirmDialog Visible="@Is("kick")" VisibleChanged="Close" Title="@($"Kick {Player.Name}?")" ConfirmText="Kick"
+               ConfirmClass="btn-warning" Busy="Busy" OnConfirm="KickAsync">
+    <p>The character is disconnected (it can log in again).</p>
+    <label class="form-label" for="kick-reason">Reason (kept in the audit log)</label>
+    <input id="kick-reason" class="form-control" maxlength="@AdminModerationService.MaxReasonLength" @bind="_reason" />
+</ConfirmDialog>
+
+<Modal Visible="@Is("mute")" VisibleChanged="Close" Title="@($"Mute {Player.Name}")" Icon="bi-chat-square-dots">
+    <ChildContent>
+        <p>Chat lines and whispers of the character are dropped until the mute ends.</p>
+        <DurationPicker @bind-Minutes="_muteMinutes" AllowPermanent="false" />
+        <label class="form-label mt-3" for="mute-reason">Reason</label>
+        <input id="mute-reason" class="form-control" maxlength="@AdminModerationService.MaxReasonLength" @bind="_reason" />
+    </ChildContent>
+    <Footer>
+        <button type="button" class="btn btn-outline-secondary" @onclick="() => Close(false)">Cancel</button>
+        <button type="button" class="btn btn-warning" disabled="@(Busy || _muteMinutes is null or 0)" @onclick="MuteAsync">Mute</button>
+    </Footer>
+</Modal>
+
+<ConfirmDialog Visible="@Is("unmute")" VisibleChanged="Close" Title="@($"Unmute {Player.Name}?")" ConfirmText="Unmute"
+               ConfirmClass="btn-primary" Icon="bi-chat" Busy="Busy" OnConfirm="UnmuteAsync">
+    The character can chat again at once.
+</ConfirmDialog>
+
+<Modal Visible="@Is("ban")" VisibleChanged="Close" Title="Ban the account" Icon="bi-slash-circle">
+    <ChildContent>
+        <p>
+            Account <strong>#@Player.AccountId</strong> (@(Account?.Login ?? "…")) can no longer log in, and its online
+            characters are disconnected. This affects <strong>every character</strong> of the account.
+        </p>
+        <DurationPicker @bind-Minutes="_banMinutes" AllowPermanent="true" />
+        <label class="form-label mt-3" for="ban-reason">Reason</label>
+        <input id="ban-reason" class="form-control" maxlength="@AdminModerationService.MaxReasonLength" @bind="_reason" />
+    </ChildContent>
+    <Footer>
+        <button type="button" class="btn btn-outline-secondary" @onclick="() => Close(false)">Cancel</button>
+        <button type="button" class="btn btn-danger" disabled="@(Busy || _banMinutes == 0)" @onclick="BanAsync">Ban account</button>
+    </Footer>
+</Modal>
+
+<ConfirmDialog Visible="@Is("unban")" VisibleChanged="Close" Title="Lift the ban?" ConfirmText="Unban"
+               ConfirmClass="btn-primary" Icon="bi-unlock" Busy="Busy" OnConfirm="UnbanAsync">
+    Account <strong>#@Player.AccountId</strong> can log in again.
+</ConfirmDialog>
+
+<ConfirmDialog Visible="@Is("teleport")" VisibleChanged="Close" Title="@($"Move {Player.Name} to safety?")"
+               ConfirmText="Move to safety" ConfirmClass="btn-primary" Icon="bi-geo" Busy="Busy" OnConfirm="TeleportAsync">
+    An online character is warped to the safe spot of its stage; an offline one is placed there for its next login.
+</ConfirmDialog>
+
+<MailComposer Visible="@Is("mail")" VisibleChanged="Close" Player="Player" OnSent="ChangedAsync" />

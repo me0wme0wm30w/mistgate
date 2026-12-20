@@ -1,0 +1,6 @@
+@page "/denied"
+@attribute [Authorize(Policy = AdminRoles.ViewerPolicy)]
+
+<PageTitle>Not available · Server admin</PageTitle>
+
+<AccessDenied />

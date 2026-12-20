@@ -1,0 +1,11 @@
+<Project>
+  <!-- shared by every project of the solution -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- a project may only use what it references directly: the layer graph in Mistgate.sln is enforced by the compiler
+         (checked against the allowed graph by tools/codegen/quality_gate.py) -->
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+  </PropertyGroup>
+</Project>

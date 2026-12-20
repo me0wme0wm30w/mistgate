@@ -1,0 +1,79 @@
+@* Confirmation before an action. With RequiredPhrase the admin must type that phrase before the action is allowed. *@
+
+<Modal Visible="Visible" VisibleChanged="VisibleChanged" Title="@Title" Icon="@Icon">
+    <ChildContent>
+        @ChildContent
+        @if (RequiredPhrase is not null)
+        {
+            <label class="form-label mt-3" for="confirm-phrase">
+                Type <code class="user-select-all">@RequiredPhrase</code> to confirm
+            </label>
+            <input id="confirm-phrase" class="form-control" autocomplete="off" @bind="_typed" @bind:event="oninput" />
+        }
+    </ChildContent>
+    <Footer>
+        <button type="button" class="btn btn-outline-secondary" @onclick="() => VisibleChanged.InvokeAsync(false)">
+            Cancel
+        </button>
+        <button type="button" class="btn @ConfirmClass" disabled="@(!Confirmable)" @onclick="ConfirmAsync">
+            @if (Busy)
+            {
+                <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+            }
+            @ConfirmText
+        </button>
+    </Footer>
+</Modal>
+
+@code {
+    private string _typed = "";
+
+    [Parameter]
+    public bool Visible { get; set; }
+
+    [Parameter]
+    public EventCallback<bool> VisibleChanged { get; set; }
+
+    [Parameter]
+    public string Title { get; set; } = "Are you sure?";
+
+    [Parameter]
+    public string? Icon { get; set; } = "bi-exclamation-triangle";
+
+    [Parameter]
+    public string ConfirmText { get; set; } = "Confirm";
+
+    [Parameter]
+    public string ConfirmClass { get; set; } = "btn-danger";
+
+    /// <summary>Text the admin must type before confirming (null = a click is enough).</summary>
+    [Parameter]
+    public string? RequiredPhrase { get; set; }
+
+    [Parameter]
+    public bool Busy { get; set; }
+
+    [Parameter]
+    public EventCallback OnConfirm { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    private bool Confirmable => !Busy && (RequiredPhrase is null || _typed.Trim() == RequiredPhrase);
+
+    protected override void OnParametersSet()
+    {
+        if (!Visible)
+        {
+            _typed = "";
+        }
+    }
+
+    private async Task ConfirmAsync()
+    {
+        if (Confirmable)
+        {
+            await OnConfirm.InvokeAsync();
+        }
+    }
+}

@@ -1,0 +1,32 @@
+@* The side menu: an inline column on wide screens, a slide-in panel on small ones. *@
+
+<aside class="offcanvas-lg offcanvas-start admin-sidebar border-end" tabindex="-1" id="admin-sidebar"
+       aria-labelledby="admin-sidebar-title">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="admin-sidebar-title">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#admin-sidebar"
+                aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body flex-column p-2">
+        <nav class="nav nav-pills flex-column gap-1 w-100">
+            <div class="nav-section">Overview</div>
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All"><i class="bi bi-speedometer2"></i>Dashboard</NavLink>
+
+            <div class="nav-section">Game</div>
+            <NavLink class="nav-link" href="settings"><i class="bi bi-sliders"></i>Game settings</NavLink>
+            <NavLink class="nav-link" href="players"><i class="bi bi-people"></i>Players</NavLink>
+            <NavLink class="nav-link" href="announcements"><i class="bi bi-megaphone"></i>Announcements</NavLink>
+
+            <div class="nav-section">World events</div>
+            <NavLink class="nav-link" href="world-bosses"><i class="bi bi-fire"></i>World bosses</NavLink>
+            <NavLink class="nav-link" href="guild-wars"><i class="bi bi-flag"></i>Guild wars</NavLink>
+
+            <div class="nav-section">Server</div>
+            <NavLink class="nav-link" href="maintenance"><i class="bi bi-power"></i>Maintenance</NavLink>
+            <AuthorizeView Policy="@AdminRoles.OwnerPolicy">
+                <NavLink class="nav-link" href="admins"><i class="bi bi-person-badge"></i>Admins</NavLink>
+            </AuthorizeView>
+            <NavLink class="nav-link" href="audit"><i class="bi bi-journal-text"></i>Audit log</NavLink>
+        </nav>
+    </div>
+</aside>

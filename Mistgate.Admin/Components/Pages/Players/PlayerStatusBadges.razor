@@ -1,0 +1,28 @@
+@* Online / muted / banned / deleted state of a character as badges. *@
+@using Mistgate.Admin.Players
+
+@if (Player.Online)
+{
+    <span class="badge rounded-pill text-bg-success"><i class="bi bi-circle-fill small"></i> Online</span>
+}
+else
+{
+    <span class="badge rounded-pill badge-muted">Offline</span>
+}
+@if (Player.BannedUntil is { } bannedUntil && bannedUntil > DateTime.UtcNow)
+{
+    <span class="badge rounded-pill text-bg-danger" title="Banned until @Clock.Format(bannedUntil)">Banned</span>
+}
+@if (Player.MutedUntil is { } mutedUntil && mutedUntil > DateTime.UtcNow)
+{
+    <span class="badge rounded-pill text-bg-warning" title="Muted until @Clock.Format(mutedUntil)">Muted</span>
+}
+@if (Player.Deleted)
+{
+    <span class="badge rounded-pill text-bg-secondary">Deleted</span>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public AdminPlayerSummary Player { get; set; } = null!;
+}

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Boot-time client data updater: follows the official live game's tables (and optionally navmesh) without a client launch.
+       Live check, CDN downloads, pak reading (CUE4Parse), protocol verification and the atomic swap of GameData. Nothing game-specific. -->
+
+  <ItemGroup>
+    <PackageReference Include="CUE4Parse" Version="1.2.2.202611" />
+    <!-- lifts the version CUE4Parse brings in (9.0.0, advisory GHSA-73j8-2gch-69rq) -->
+    <PackageReference Include="Microsoft.Bcl.Memory" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.11.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+    <PackageReference Include="Sep" Version="0.18.0" />
+    <PackageReference Include="System.IO.Hashing" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mistgate.Config\Mistgate.Config.csproj" />
+    <!-- the protocol definitions the server is built with, compared with a new client's (Protocol/) -->
+    <ProjectReference Include="..\Mistgate.Protocol\Mistgate.Protocol.csproj" />
+  </ItemGroup>
+
+</Project>

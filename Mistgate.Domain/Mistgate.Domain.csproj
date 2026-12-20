@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Persistent game entities and their enums: plain C# (no EF, no networking). -->
+
+</Project>

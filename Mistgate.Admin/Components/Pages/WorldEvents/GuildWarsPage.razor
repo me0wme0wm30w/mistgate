@@ -1,0 +1,86 @@
+@page "/guild-wars"
+@attribute [Authorize(Policy = AdminRoles.ViewerPolicy)]
+@inherits AdminPage
+@using Mistgate.Admin.WorldEvents
+@using Mistgate.Game.GuildWars
+
+<PageHeader Title="Guild wars" Icon="bi-flag"
+            Subtitle="@Intro">
+    <Actions>
+        <select class="form-select" aria-label="Kind" style="min-width: 12rem" @bind="_kind" @bind:after="() => _page = 0">
+            <option value="">All kinds</option>
+            @foreach (var kind in Enum.GetValues<GuildWarKind>())
+            {
+                <option value="@kind">@kind</option>
+            }
+        </select>
+        <button type="button" class="btn btn-outline-secondary" @onclick="LoadAsync"><i class="bi bi-arrow-repeat"></i> Refresh</button>
+    </Actions>
+</PageHeader>
+
+<div class="card shadow-sm">
+    @if (_sites is null)
+    {
+        <div class="card-body"><Loading /></div>
+    }
+    else if (Shown.Count == 0)
+    {
+        <EmptyState Icon="bi-flag" Title="No war site" />
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr><th>Site</th><th>Phase</th><th>Phase window</th><th>Battle window</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var site in Shown.Skip(_page * PageSize).Take(PageSize))
+                    {
+                        <tr>
+                            <td><span class="fw-semibold">@site.Kind</span> <span class="text-body-secondary">#@site.SiteId</span></td>
+                            <td>
+                                <span class="badge @PhaseClass(site.Phase)">@site.Phase</span>
+                                @if (site.Round > 0)
+                                {
+                                    <span class="small text-body-secondary ms-1">round @site.Round</span>
+                                }
+                                <div>
+                                    @if (site.Forced) { <span class="badge text-bg-primary">Operator run</span> }
+                                    @if (site.Sealed) { <span class="badge text-bg-dark">Sealed</span> }
+                                    @if (site.Cancelled) { <span class="badge text-bg-danger">Called off</span> }
+                                </div>
+                            </td>
+                            <td class="small text-nowrap">@Clock.Format(site.PhaseStart)<br />→ @Until(site.PhaseEnd)</td>
+                            <td class="small text-nowrap">
+                                @if (site.BattleStart is not null)
+                                {
+                                    @Clock.Format(site.BattleStart)<br />@("→ " + Until(site.BattleEnd))
+                                }
+                                else
+                                {
+                                    @Display.None
+                                }
+                            </td>
+                            <td class="table-actions">
+                                <AuthorizeView Policy="@AdminRoles.GamemasterPolicy">
+                                    <GuildWarSiteActions Site="site" OnForce="OpenForce" OnAction="Ask" />
+                                </AuthorizeView>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer bg-body">
+            <Pager Page="_page" PageChanged="page => _page = page" PageSize="PageSize" Total="Shown.Count" />
+        </div>
+    }
+</div>
+
+<WarForceDialog Site="_forcing" Busy="Busy" OnClose="() => _forcing = null" OnForce="ForceAsync" />
+
+<ConfirmDialog Visible="_confirm is not null" VisibleChanged="CloseConfirm" Busy="Busy" OnConfirm="ConfirmAsync"
+               Title="@ConfirmTitle" ConfirmText="@ConfirmText" Icon="bi-flag">
+    @ConfirmBody
+</ConfirmDialog>

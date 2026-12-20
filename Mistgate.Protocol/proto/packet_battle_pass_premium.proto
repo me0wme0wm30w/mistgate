@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+
+message _battle_pass_info {
+  int32 event_id = 1;
+  int32 battle_pass_id = 2;
+  repeated .Mistgate._premium_pass_info premium_pass_info_list = 3;
+  uint64 event_start_time = 4;
+  uint64 event_end_time = 5;
+}
+message _premium_pass_info {
+  bool is_premium_pass_activated = 1;
+  int32 premium_pass_id = 2;
+  int32 reward_step = 3;
+  int32 current_buff_id = 4;
+  bool is_today_step = 5;
+  uint64 next_daily_reward_time = 6;
+  uint64 battle_pass_end_time = 7;
+}
+message _battle_pass_reward_item_info {
+  int32 reward_item_index = 1;
+  int32 reward_item_count = 2;
+}
+message CLIENT_GAME_PREMIUM_BATTLEPASS_INFO_LIST {
+}
+message GAME_WORLD_PREMIUM_BATTLEPASS_INFO_LIST {
+  uint64 character_uid = 1;
+}
+message WORLD_GAME_PREMIUM_BATTLEPASS_INFO_LIST {
+  int32 result = 1;
+  repeated .Mistgate._battle_pass_info battle_pass_info_list = 2;
+}
+message GAME_CLIENT_PREMIUM_BATTLEPASS_INFO_LIST {
+  int32 result = 1;
+  repeated .Mistgate._battle_pass_info battle_pass_info_list = 2;
+}
+message CLIENT_GAME_PREMIUM_BATTLEPASS_REWARD {
+  int32 event_id = 1;
+  int32 battle_pass_id = 2;
+  int32 premium_pass_id = 3;
+  bool is_immediate_reward = 4;
+  int32 reward_step = 5;
+}
+message GAME_CLIENT_PREMIUM_BATTLEPASS_REWARD {
+  int32 result = 1;
+  .Mistgate._battle_pass_info battle_pass_info = 2;
+  repeated .Mistgate._character_inven_item reward_item_info = 3;
+  repeated .Mistgate._cost_info cost_info_list = 4;
+}
+message CLIENT_GAME_PREMIUM_BATTLEPASS_SELECT_BUFF_FROM_BUY {
+  int32 event_id = 1;
+  int32 battle_pass_id = 2;
+  int32 premium_battle_pass_id = 3;
+  int32 select_buff_id = 4;
+}
+message GAME_CLIENT_PREMIUM_BATTLEPASS_SELECT_BUFF_FROM_BUY {
+  int32 result = 1;
+  int32 event_id = 2;
+  int32 battle_pass_id = 3;
+  int32 premium_battle_pass_id = 4;
+  int32 selected_buff_id = 5;
+  uint64 next_daily_reward_time = 6;
+  uint64 premium_pass_end_time = 7;
+}
+message CLIENT_GAME_PREMIUM_BATTLEPASS_CHANGE_BUFF {
+  int32 event_id = 1;
+  int32 battle_pass_id = 2;
+  int32 premium_battle_pass_id = 3;
+  int32 select_buff_id = 4;
+}
+message GAME_CLIENT_PREMIUM_BATTLEPASS_CHANGE_BUFF {
+  int32 result = 1;
+  int32 event_id = 2;
+  int32 battle_pass_id = 3;
+  int32 premium_battle_pass_id = 4;
+  int32 change_buff_id = 5;
+  repeated .Mistgate._cost_info cost_info_list = 6;
+}

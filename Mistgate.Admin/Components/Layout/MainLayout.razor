@@ -1,0 +1,70 @@
+@* The signed-in panel: top bar (server, theme, account), the side menu and the toast area. Times are shown in the
+   viewer's time zone once the browser has told it. *@
+@inherits LayoutComponentBase
+@using Mistgate.Game.WorldServers
+@using Microsoft.JSInterop
+@inject WorldRegistry Worlds
+@inject IJSRuntime JS
+
+<div class="admin-shell">
+    <nav class="navbar navbar-expand bg-body border-bottom sticky-top admin-topbar px-3">
+        <button class="btn btn-link text-body d-lg-none me-2 p-1" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#admin-sidebar" aria-controls="admin-sidebar" aria-label="Menu">
+            <i class="bi bi-list fs-4"></i>
+        </button>
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="">
+            <span class="brand-mark rounded-2"><i class="bi bi-hdd-rack"></i></span>
+            <span>Server admin</span>
+        </a>
+        <span class="badge badge-muted d-none d-sm-inline" title="Worlds">
+            <i class="bi bi-globe2 me-1"></i>@ServerName
+        </span>
+        <div class="ms-auto d-flex align-items-center gap-2">
+            <button type="button" class="btn btn-link text-body p-1" data-admin-theme-toggle title="Light / dark"
+                    aria-label="Switch between light and dark">
+                <i class="bi bi-moon-stars theme-icon-light"></i>
+                <i class="bi bi-sun theme-icon-dark"></i>
+            </button>
+            <UserMenu />
+        </div>
+    </nav>
+
+    <div class="admin-body">
+        <NavMenu />
+        <main class="admin-main" @key="Clock.Label">
+            @Body
+        </main>
+    </div>
+
+    <ToastHost />
+</div>
+
+<div id="blazor-error-ui" class="alert alert-danger m-0 rounded-0 fixed-bottom" data-nosnippet>
+    The panel lost its connection or hit an error. <a href="" class="reload alert-link">Reload</a>
+    <button type="button" class="btn-close float-end dismiss" aria-label="Close"></button>
+</div>
+
+@code {
+    private string ServerName => string.Join(", ", Worlds.All.Select(world => world.Name));
+
+    /// <summary>Learns the browser's time zone once; the page content is drawn again in it.</summary>
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        try
+        {
+            if (Clock.Use(await JS.InvokeAsync<string>("mistgateAdmin.timeZone")))
+            {
+                StateHasChanged();
+            }
+        }
+        catch (JSException)
+        {
+            // An old cached script without the function: times stay in UTC.
+        }
+    }
+}

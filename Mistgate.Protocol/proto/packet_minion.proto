@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+import "info_common.proto";
+
+message _packet_s_appear_minion {
+  int64 uid = 1;
+  int32 classid = 2;
+  int32 type = 3;
+  .Mistgate._vector3 loc = 4;
+  .Mistgate._vector3 rot = 5;
+  int32 state = 6;
+  int32 hp = 7;
+  int32 ownertype = 8;
+  int64 owneruid = 9;
+}
+message _packet_c_sync_minion {
+  int64 uid = 1;
+  .Mistgate._vector3 loc = 2;
+  .Mistgate._vector3 rot = 3;
+  int32 state = 4;
+}
+message _packet_s_sync_minion {
+  int64 uid = 1;
+  .Mistgate._vector3 loc = 2;
+  .Mistgate._vector3 rot = 3;
+  int32 state = 4;
+}
+message _packet_c_attack_minion {
+  int64 uid = 1;
+  int32 state = 2;
+  int32 skill = 3;
+  int32 attack_id = 4;
+  .Mistgate._vector3 loc_start = 5;
+  .Mistgate._vector3 loc_end = 6;
+  repeated .Mistgate._attack_target_info targets = 7;
+  uint32 cur_skill_step = 8;
+}
+message _packet_s_attack_minion {
+  int64 uid = 1;
+  int32 state = 2;
+  int32 skill = 3;
+  int32 attack_id = 4;
+  .Mistgate._vector3 loc_start = 5;
+  .Mistgate._vector3 loc_end = 6;
+  repeated .Mistgate._attack_target_info targets = 7;
+  uint32 cur_skill_step = 9;
+}
+message _packet_s_die_minion {
+  int64 uid = 1;
+}

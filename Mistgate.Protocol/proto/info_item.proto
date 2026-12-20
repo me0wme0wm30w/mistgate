@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package Mistgate;
+option csharp_namespace = "Mistgate.Protocol";
+
+message ItemOptionInfo {
+  uint32 index = 1;
+  uint32 value = 2;
+  uint32 slot = 3;
+  uint32 type = 4;
+}
+message ItemJewelInfo {
+  uint32 slot = 1;
+  uint32 item_index = 2;
+}
+message RandomPassiveInfo {
+  uint32 slot = 1;
+  uint32 id = 2;
+  uint32 level = 3;
+}
+message _use_item {
+  uint64 item_uid = 1;
+  int32 count = 2;
+}
+message _hold_passive_info {
+  uint64 item_uid = 1;
+  repeated .Mistgate.RandomPassiveInfo hold_passive_list = 3;
+}
+message ItemHoleOptionInfo {
+  uint32 hole_slot = 1;
+  uint32 main_hole_option_index = 2;
+  repeated uint32 sub_hole_option_index = 3;
+}
