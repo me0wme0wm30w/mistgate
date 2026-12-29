@@ -40,7 +40,7 @@ public sealed class PartyInfoTests : IAsyncLifetime
         return _caller.Received<_packet_s_party_info>(PacketType.GameClientPartyInfo).Last();
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_listed_party_of_others_is_shown()
     {
         var party = CreateParty(_leader);
@@ -51,7 +51,7 @@ public sealed class PartyInfoTests : IAsyncLifetime
         Assert.NotNull(reply.TotalPartyInfo);
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(true, "")]
     [InlineData(false, "secret")]
     public async Task A_hidden_or_locked_party_of_others_is_not_shown(bool hidden, string password)
@@ -64,7 +64,7 @@ public sealed class PartyInfoTests : IAsyncLifetime
         Assert.Null(reply.TotalPartyInfo);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_callers_own_hidden_locked_party_is_shown()
     {
         var party = CreateParty(_caller, hidden: true, password: "secret");

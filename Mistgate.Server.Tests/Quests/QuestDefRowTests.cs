@@ -88,7 +88,7 @@ public sealed class QuestDefRowTests
         Assert.Equal(kind, Quest(Row(type, 1)).Kind);
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_story_chain_continues_with_the_next_step_and_side_quests_have_none()
     {
         var sideQuest = TestServer.Quests.ById.Values.FirstOrDefault(quest => quest.QuestType == QuestTable.SubQuestType);

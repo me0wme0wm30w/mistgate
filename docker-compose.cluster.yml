@@ -25,6 +25,13 @@ x-node: &node
   volumes:
     - ${MISTGATE_GAMEDATA_DIR:-./Mistgate.Server/GameData}/tables:/app/GameData/tables:ro
     - ${MISTGATE_GAMEDATA_DIR:-./Mistgate.Server/GameData}/navmesh:/app/GameData/navmesh:ro
+    # operator settings shared by every node (docs/setup.md "Docker quick start"); the file must exist
+    - type: bind
+      source: ${MISTGATE_LOCAL_SETTINGS:-./appsettings.local.json}
+      target: /app/appsettings.local.json
+      read_only: true
+      bind:
+        create_host_path: false
 
 # settings every node shares: one database, one Redis, one auth.secret, the same world list
 x-node-env: &node-env
@@ -91,7 +98,6 @@ services:
       Mistgate__HttpPort: "8080"
       Mistgate__FrontPort: "7000"
       Mistgate__GatewayPort: "7100"
-      Mistgate__PatchRootUrl: ${MISTGATE_PATCH_ROOT_URL:-}
       Mistgate__Cluster__NodeId: node-a
       Mistgate__Cluster__HostedWorlds__0: "1"
       Mistgate__Cluster__HostsCrossServer: "true"
@@ -107,7 +113,6 @@ services:
       Mistgate__HttpPort: "8081"
       Mistgate__FrontPort: "7001"
       Mistgate__GatewayPort: "7101"
-      Mistgate__PatchRootUrl: ${MISTGATE_PATCH_ROOT_URL:-}
       Mistgate__Cluster__NodeId: node-b
       Mistgate__Cluster__HostedWorlds__0: "2"
       Mistgate__Cluster__HostsCrossServer: "false"

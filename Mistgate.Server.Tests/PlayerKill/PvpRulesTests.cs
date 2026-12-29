@@ -19,14 +19,14 @@ public sealed class PvpRulesTests
     private static PvpHitKind Decide(int mode, PvpRelation relation, bool tendency = true) =>
         Rules.Decide(Rules.Mode(mode)!, relation, tendency);
 
-    [Fact]
+    [GameDataFact]
     public void Peaceful_players_do_not_attack_strangers_but_may_hit_hostile_guilds()
     {
         Assert.Equal(PvpHitKind.Denied, Decide(Peaceful, Stranger));
         Assert.Equal(PvpHitKind.Free, Decide(Peaceful, Stranger with { EnemyGuild = true }));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Hostile_players_attack_strangers_as_aggressors_but_spare_guild_allies_and_friends()
     {
         Assert.Equal(PvpHitKind.Aggression, Decide(Hostile, Stranger));
@@ -35,14 +35,14 @@ public sealed class PvpRulesTests
         Assert.Equal(PvpHitKind.Denied, Decide(Hostile, Stranger with { Friend = true }));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Carnage_attacks_the_own_guild_but_never_the_party()
     {
         Assert.Equal(PvpHitKind.Aggression, Decide(Carnage, Stranger with { SameGuild = true }));
         Assert.Equal(PvpHitKind.Denied, Decide(Carnage, Stranger with { SameParty = true }));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Lawful_players_hunt_chaotic_players_and_aggressors_freely_and_leave_the_rest_alone()
     {
         Assert.Equal(PvpHitKind.Denied, Decide(Lawful, Stranger));
@@ -50,13 +50,13 @@ public sealed class PvpRulesTests
         Assert.Equal(PvpHitKind.Free, Decide(Lawful, Stranger with { TargetAggressor = true }));
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_stage_without_alignment_makes_an_attack_on_a_stranger_free()
     {
         Assert.Equal(PvpHitKind.Free, Decide(Hostile, Stranger, tendency: false));
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_player_under_pk_protection_cannot_be_the_target_of_an_aggression()
     {
         var protectedTarget = Stranger with { TargetProtected = true };
@@ -65,7 +65,7 @@ public sealed class PvpRulesTests
         Assert.Equal(PvpHitKind.Free, Decide(Carnage, protectedTarget with { TargetGrade = 5 }));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Grades_follow_the_alignment_point_ranges_and_points_stay_inside_them()
     {
         Assert.Equal(PvpRulesRegistry.NeutralGrade, Rules.GradeOf(0));
@@ -77,7 +77,7 @@ public sealed class PvpRulesTests
         Assert.Equal(Rules.MaxPoints, Rules.ClampPoints(1_000_000));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Stage_columns_switch_pvp_and_alignment()
     {
         var field = Rules.Stage(300330);

@@ -28,7 +28,7 @@ public sealed class SiegeEntryTests
         return new DateTimeOffset(year, month, day, hour, minute, 0, TimeSpan.Zero).ToUnixTimeSeconds();
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(10101u)]
     [InlineData(101u)]
     public void Occupation_id_is_the_siege_id_or_its_stage(uint id)
@@ -38,7 +38,7 @@ public sealed class SiegeEntryTests
         Assert.Equal(10101, siegeRow?.Int("SiegeId"));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Unknown_occupation_id()
     {
         Assert.Null(SiegeEntryRules.Resolve(TestServer.Data, 999));
@@ -74,7 +74,7 @@ public sealed class SiegeEntryTests
         Assert.Equal(PacketError.WarpFailSiegeTime, SiegeEntryRules.Check(cancelled, 0));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Calling_off_a_cycle_shows_status_4_until_the_next_auction()
     {
         await using var server = await TestServer.StartAsync();
@@ -89,7 +89,7 @@ public sealed class SiegeEntryTests
         Assert.Equal(GuildWarStatus.SiegeAuction, registry.StatusAt(Siege, Utc(2021, 12, 23, 0, 1)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Sealed_sites_come_from_the_server_config()
     {
         var config = new ServerConfig { GuildWarSealedSites = ["StrongPoint:101", "Plunder:3010", "Siege:10101"] };
@@ -105,7 +105,7 @@ public sealed class SiegeEntryTests
         Assert.False(registry.IsSealed(Siege));
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(999u, PacketError.SiegeFailByInvalidReqInStatus)]
     [InlineData(10101u, PacketError.WarpFailSiegeTime)]
     public async Task Handler_refuses_with_warp_fail(uint occupationId, PacketError reason)

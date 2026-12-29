@@ -1,8 +1,9 @@
 # syntax=docker/dockerfile:1
-# Mistgate server image: SDK stage builds/publishes Mistgate.Server, runtime stage is aspnet:8.0 as a non-root user.
+# Mistgate server image: SDK stage builds/publishes Mistgate.Server, runtime stage is aspnet:10.0 as a non-root user.
 #
 # Build context: this folder (server/, the git repo). The client protocol descriptors are in Mistgate.Protocol/proto.
-# Not in the image: game data tables / navmesh (mounted read-only at run time), the database, auth.secret, passwords.
+# Not in the image: game data tables / navmesh (mounted read-only at run time), appsettings.local.json (mounted), the
+# database, auth.secret, passwords (.dockerignore keeps them out of the build context).
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src/server
@@ -19,6 +20,7 @@ COPY Mistgate.Net/Mistgate.Net.csproj Mistgate.Net/
 COPY Mistgate.Cluster/Mistgate.Cluster.csproj Mistgate.Cluster/
 COPY Mistgate.Cluster.Redis/Mistgate.Cluster.Redis.csproj Mistgate.Cluster.Redis/
 COPY Mistgate.Game/Mistgate.Game.csproj Mistgate.Game/
+COPY Mistgate.Admin/Mistgate.Admin.csproj Mistgate.Admin/
 COPY Mistgate.Updater/Mistgate.Updater.csproj Mistgate.Updater/
 COPY Mistgate.Server/Mistgate.Server.csproj Mistgate.Server/
 RUN dotnet restore Mistgate.Server/Mistgate.Server.csproj

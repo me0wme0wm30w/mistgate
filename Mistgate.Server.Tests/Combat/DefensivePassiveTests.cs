@@ -44,7 +44,7 @@ public sealed class DefensivePassiveTests
         server.Get<PlayerCombatProfileRegistry>().SetProfile(7, stats);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fatal_damage_passive_leaves_one_hp_then_cools_down()
     {
         await using var server = await TestServer.StartAsync();
@@ -61,7 +61,7 @@ public sealed class DefensivePassiveTests
         Assert.Equal(500, later);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_survivable_hit_does_not_use_the_fatal_damage_passive()
     {
         await using var server = await TestServer.StartAsync();
@@ -74,7 +74,7 @@ public sealed class DefensivePassiveTests
         Assert.Empty(fired);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Evade_and_crit_hit_passives_follow_the_monster_roll()
     {
         await using var server = await TestServer.StartAsync();
@@ -91,7 +91,7 @@ public sealed class DefensivePassiveTests
         Assert.Empty(evadedAgain);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Fired_passives_attach_their_buffs_on_the_side_buff_target_type_names()
     {
         await using var server = await TestServer.StartAsync();
@@ -111,7 +111,7 @@ public sealed class DefensivePassiveTests
         Assert.False(buffs.Has(BuffRegistry.Player(owner.CharacterId), 17001));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_life_steal_passive_heals_its_share_of_the_damage_dealt()
     {
         await using var server = await TestServer.StartAsync();

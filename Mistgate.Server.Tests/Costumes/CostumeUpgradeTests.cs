@@ -57,7 +57,7 @@ public sealed class CostumeUpgradeTests : IAsyncLifetime
         });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_step_whose_materials_are_not_items_is_refused_and_nothing_changes()
     {
         // Step 1 needs no materials.
@@ -69,7 +69,7 @@ public sealed class CostumeUpgradeTests : IAsyncLifetime
         Assert.Equal(1, await LevelAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Steps_outside_1_to_3_have_no_row()
     {
         var costumeRow = TestServer.Data.Table("COSTUME").Find("CostumeId", Costume)!;

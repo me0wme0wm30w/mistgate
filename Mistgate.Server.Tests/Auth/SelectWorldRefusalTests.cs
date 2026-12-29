@@ -35,7 +35,7 @@ public sealed class SelectWorldRefusalTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task An_open_world_is_accepted_with_a_key()
     {
         var reply = await SelectAsync(_accountId, OpenWorld);
@@ -44,7 +44,7 @@ public sealed class SelectWorldRefusalTests : IAsyncLifetime
         Assert.NotEmpty(reply.AuthKey);
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(ClosedWorld, PacketError.AuthErrorServerChecking)]
     [InlineData(UnknownWorld, PacketError.AuthErrorNotExistSelectWorld)]
     public async Task A_world_that_cannot_be_entered_is_refused_with_a_sign_in_notice(int worldId, PacketError expected)
@@ -56,7 +56,7 @@ public sealed class SelectWorldRefusalTests : IAsyncLifetime
         ErrorClasses.AssertNotice(reply.Result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_session_that_has_not_signed_in_is_refused_as_unauthorized()
     {
         var reply = await SelectAsync(accountId: null, OpenWorld);

@@ -45,7 +45,7 @@ public sealed class PhaseLookTests : IAsyncLifetime
         return Assert.Single(client.Received<GAME_CLIENT_CHARACTER_PHASE>(PacketType.GameClientCharacterPhase)).Result;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Each_class_wears_the_look_chosen_for_it()
     {
         var client = _server.Connect(await _server.CreateCharacterAsync(Warrior));

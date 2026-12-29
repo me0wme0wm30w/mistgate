@@ -75,7 +75,7 @@ public sealed class BossContributionTests : IAsyncLifetime
             PacketType.GameClientWorldBossContributeInfo));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_ranking_follows_the_damage_dealt_to_the_boss()
     {
         AddBoss(880_001, (_first.CharacterId, 300), (_second.CharacterId, 700));
@@ -90,7 +90,7 @@ public sealed class BossContributionTests : IAsyncLifetime
         Assert.Equal(300u, reply.MyContribute.Point);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_party_counts_as_one_rank_and_lists_its_members_as_one_group()
     {
         AddBoss(880_002, (_first.CharacterId, 300), (_second.CharacterId, 700));
@@ -114,7 +114,7 @@ public sealed class BossContributionTests : IAsyncLifetime
         Assert.Equal([700u, 300u], group.ContributeInfo.Select(entry => entry.Point));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_contributor_who_went_offline_keeps_its_rank_under_its_saved_name()
     {
         var offlineId = await _server.CreateCharacterAsync(level: 40);
@@ -129,7 +129,7 @@ public sealed class BossContributionTests : IAsyncLifetime
         Assert.Equal(40, top.Level);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Without_a_boss_fight_the_player_only_gets_its_own_empty_entry()
     {
         var reply = await ContributeInfoAsync(_first);
@@ -139,7 +139,7 @@ public sealed class BossContributionTests : IAsyncLifetime
         Assert.Equal((ulong)_first.CharacterId, reply.MyContribute.UserUid);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_kill_records_the_final_ranking_and_tells_every_contributor_its_rank()
     {
         var boss = AddBoss(880_003, (_first.CharacterId, 200), (_second.CharacterId, 800));
@@ -171,7 +171,7 @@ public sealed class BossContributionTests : IAsyncLifetime
             drops.ContributeDropItem.Select(entry => entry.UserContribute.UserUid));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_expired_result_is_no_longer_shown()
     {
         var expired = new BossFightResult(

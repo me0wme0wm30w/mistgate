@@ -49,7 +49,7 @@ public sealed class WorldCharacterCountTests : IAsyncLifetime
         return characterId;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_server_change_list_counts_only_the_accounts_own_characters()
     {
         var count = 0;
@@ -63,7 +63,7 @@ public sealed class WorldCharacterCountTests : IAsyncLifetime
         Assert.Equal(1, count);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_expedition_list_counts_only_the_accounts_own_characters()
     {
         var count = 0;

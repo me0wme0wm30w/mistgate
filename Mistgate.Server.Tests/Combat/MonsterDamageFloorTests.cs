@@ -73,7 +73,7 @@ public sealed class MonsterDamageFloorTests
         Assert.Equal(0, roll.Damage);
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_floor_is_off_unless_the_operator_turns_it_on()
     {
         var official = new CombatConstantsRegistry(TestServer.Data, new ServerConfig()).Current;

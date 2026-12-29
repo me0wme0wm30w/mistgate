@@ -54,7 +54,7 @@ public sealed class PacketCipherTests
         Assert.Equal(plainFrame.Body.ToArray(), encryptedFrame.Body.ToArray());
     }
 
-    [Fact]
+    [GameDataFact]
     public void Key_comes_from_the_game_data_when_present()
     {
         // Skipped when the tables are not populated.

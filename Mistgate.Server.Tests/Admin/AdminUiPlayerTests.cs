@@ -23,7 +23,7 @@ public sealed class AdminUiPlayerTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _ui.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task Mute_and_ban_are_applied_after_their_dialog()
     {
         var page = await OpenAsync();
@@ -43,7 +43,7 @@ public sealed class AdminUiPlayerTests : IAsyncLifetime
         Assert.Contains(_ui.Toasts.Messages, toast => toast.Text.Contains("banned"));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_kick_is_confirmed_first_and_written_to_the_audit_log()
     {
         var page = await OpenAsync();
@@ -56,7 +56,7 @@ public sealed class AdminUiPlayerTests : IAsyncLifetime
         Assert.Equal("gm", Assert.Single(await AuditAsync("player.kick")).Actor);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_gift_mail_carries_the_item_picked_by_name()
     {
         var page = await OpenAsync();

@@ -110,7 +110,7 @@ public sealed class PlayerHitServiceTests : IAsyncLifetime
         }
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_hostile_player_hurts_a_stranger_the_victim_sees_it_and_the_attacker_turns_aggressor()
     {
         var zone = new Zone(91_001, PvpField);
@@ -134,7 +134,7 @@ public sealed class PlayerHitServiceTests : IAsyncLifetime
         Assert.Equal(1, attacker.ToAppear().PkAssault);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_peaceful_player_cannot_hurt_a_stranger()
     {
         var zone = new Zone(91_002, PvpField);
@@ -148,7 +148,7 @@ public sealed class PlayerHitServiceTests : IAsyncLifetime
         Assert.Empty(_victimClient.Received<_packet_s_struck>(PacketType.GameClientStruck));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Nobody_fights_on_a_stage_without_pvp()
     {
         var zone = new Zone(91_003, SafeStage);
@@ -161,7 +161,7 @@ public sealed class PlayerHitServiceTests : IAsyncLifetime
         Assert.Equal(HealthyHp, victim.Hp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Guild_members_are_spared_in_hostile_mode_and_fair_game_in_carnage()
     {
         var zone = new Zone(91_004, PvpField);
@@ -185,7 +185,7 @@ public sealed class PlayerHitServiceTests : IAsyncLifetime
         Assert.True(victim.Hp < HealthyHp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Duel_opponents_fight_anywhere_and_the_last_hit_ends_the_duel_without_a_death()
     {
         var zone = new Zone(91_005, SafeStage);
@@ -202,7 +202,7 @@ public sealed class PlayerHitServiceTests : IAsyncLifetime
         Assert.Empty(_victimClient.Received<_packet_game_client_die>(PacketType.GameClientDie));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Killing_an_innocent_player_costs_alignment_and_credits_the_killer()
     {
         var zone = new Zone(91_006, PvpField);
@@ -235,7 +235,7 @@ public sealed class PlayerHitServiceTests : IAsyncLifetime
         Assert.Contains(history, entry => entry.CharacterId == victim.CharacterId && !entry.Won);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Killing_a_chaotic_player_is_free_and_earns_alignment()
     {
         var zone = new Zone(91_007, PvpField);
@@ -255,7 +255,7 @@ public sealed class PlayerHitServiceTests : IAsyncLifetime
         Assert.Equal(expected, (await ProfileAsync(attacker.CharacterId)).AlignmentPoints);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Dead_valley_fighters_hit_other_teams_only_and_the_kill_counts_for_the_killer()
     {
         var valley = _server.Get<DeadValleyRulesRegistry>();
@@ -275,7 +275,7 @@ public sealed class PlayerHitServiceTests : IAsyncLifetime
         Assert.Equal(enemies ? 1 : 0, battles.Fighter(attacker.CharacterId)!.Kills);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Blows_landing_together_on_a_dying_player_kill_it_once()
     {
         var zone = new Zone(91_009, PvpField);
@@ -293,7 +293,7 @@ public sealed class PlayerHitServiceTests : IAsyncLifetime
         Assert.Equal(1, (await ProfileAsync(victim.CharacterId)).DailyDeathCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_duelist_left_at_one_hp_loses_to_the_next_landed_blow()
     {
         var zone = new Zone(91_010, SafeStage);
@@ -312,7 +312,7 @@ public sealed class PlayerHitServiceTests : IAsyncLifetime
         Assert.Empty(_victimClient.Received<_packet_game_client_die>(PacketType.GameClientDie));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_lethal_reflect_shows_the_whole_reflected_damage()
     {
         var zone = new Zone(91_011, PvpField);

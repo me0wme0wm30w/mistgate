@@ -37,7 +37,7 @@ public sealed class StatPushVitalsTests : IAsyncLifetime
         _client.Received<_packet_s_change_info>(PacketType.GameClientChangeInfo)
             .LastOrDefault(info => info.Type == EntityTypes.User && info.Uid == (ulong)_client.CharacterId);
 
-    [Fact]
+    [GameDataFact]
     public async Task A_stat_push_that_moves_the_max_hp_sends_the_new_bars()
     {
         var maxHp = Player.MaxHp;
@@ -51,7 +51,7 @@ public sealed class StatPushVitalsTests : IAsyncLifetime
         Assert.Equal((uint)Player.Hp, info.Hp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_stat_push_that_keeps_the_maxima_sends_no_bars()
     {
         await _client.RunAsync<CharacterStatsService>((stats, ctx) => stats.PushAsync(ctx, _client.CharacterId));
@@ -60,7 +60,7 @@ public sealed class StatPushVitalsTests : IAsyncLifetime
         Assert.Single(_client.Received<GAME_CLIENT_CHANGE_STAT>(PacketType.GameClientChangeStat));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_background_stat_push_without_a_request_still_sends_the_stats()
     {
         CharacterStats? pushed = null;
@@ -71,7 +71,7 @@ public sealed class StatPushVitalsTests : IAsyncLifetime
         Assert.Single(_client.Received<GAME_CLIENT_CHANGE_STAT>(PacketType.GameClientChangeStat));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_level_up_sends_the_refilled_mana_and_the_new_maxima()
     {
         var vitals = _server.Get<VitalsRegenRegistry>();

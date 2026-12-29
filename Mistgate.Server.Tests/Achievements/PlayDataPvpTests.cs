@@ -79,7 +79,7 @@ public sealed class PlayDataPvpTests : IAsyncLifetime
         await _server.Get<PlayerDeathRegistry>().PlayerDiedAsync(zone, victim, EntityTypes.User, (ulong)killer.CharacterId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_player_kill_counts_for_the_killer_and_the_defeat_users_fame_quest_scores_it()
     {
         var zone = new Zone(93_001, FieldStage);
@@ -104,7 +104,7 @@ public sealed class PlayDataPvpTests : IAsyncLifetime
         Assert.True(rank.Score >= DefeatUsersScore);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_victim_counts_a_death_and_a_death_to_a_player()
     {
         var zone = new Zone(93_002, FieldStage);
@@ -118,7 +118,7 @@ public sealed class PlayDataPvpTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(victim.CharacterId, PlayersKilled));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Killing_a_chaotic_wanted_player_counts_a_sinner_kill_and_a_bounty_kill()
     {
         var zone = new Zone(93_003, FieldStage);
@@ -134,7 +134,7 @@ public sealed class PlayDataPvpTests : IAsyncLifetime
         Assert.Equal(1, await CountAsync(killer.CharacterId, BountiesKilled));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_death_to_a_monster_counts_a_death_but_not_a_death_to_a_player()
     {
         var zone = new Zone(93_004, FieldStage);

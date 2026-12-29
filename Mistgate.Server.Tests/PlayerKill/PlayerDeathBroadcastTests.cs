@@ -31,7 +31,7 @@ public sealed class PlayerDeathBroadcastTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task The_players_around_see_a_player_die_with_its_killer()
     {
         var world = _server.Get<WorldService>();

@@ -22,7 +22,7 @@ public sealed class ClusterNodeTests
     /// <summary>The cross-server Domination world, hosted by node a.</summary>
     private const int DominationWorld = 900;
 
-    [Fact]
+    [GameDataFact]
     public async Task Whisper_reaches_a_player_on_another_node()
     {
         await using var nodes = await ClusterNodes.StartAsync();
@@ -48,7 +48,7 @@ public sealed class ClusterNodeTests
         Assert.Single(alice.Received<GAME_CLIENT_CHATMSG>(PacketType.GameClientChatmsg));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Presence_directory_shows_players_of_other_nodes_to_friends()
     {
         await using var nodes = await ClusterNodes.StartAsync();
@@ -78,7 +78,7 @@ public sealed class ClusterNodeTests
         Assert.Equal(ClusterNodes.Stage, bob.FriendInfoBase.Stageid);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Fan_outs_reach_every_node()
     {
         await using var nodes = await ClusterNodes.StartAsync();
@@ -100,7 +100,7 @@ public sealed class ClusterNodeTests
         Assert.Single(bob.Received<WORLD_CLIENT_NTF_STRONG_POINT_STATUS>(PacketType.WorldClientNtfStrongPointStatus));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Ticket_issued_on_one_node_is_redeemed_once_on_another()
     {
         await using var nodes = await ClusterNodes.StartAsync();
@@ -117,7 +117,7 @@ public sealed class ClusterNodeTests
         Assert.Null(secondRedeem);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Transit_and_visit_issued_on_one_node_are_picked_up_by_the_target_node()
     {
         await using var nodes = await ClusterNodes.StartAsync();
@@ -161,7 +161,7 @@ public sealed class ClusterNodeTests
             (target.HostOf(DominationWorld), target.PortOf(DominationWorld)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_lease_has_exactly_one_holder()
     {
         await using var nodes = await ClusterNodes.StartAsync();
@@ -191,7 +191,7 @@ public sealed class ClusterNodeTests
         Assert.False(await leasesA.TryAcquireAsync("daily-job"));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Logging_in_on_another_node_closes_the_older_session()
     {
         await using var nodes = await ClusterNodes.StartAsync();
@@ -208,7 +208,7 @@ public sealed class ClusterNodeTests
         Assert.Same(newer, nodes.B.Get<AccountSessionRegistry>().Local(4242));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_world_is_hosted_by_one_node_only()
     {
         await using var nodes = await ClusterNodes.StartAsync();
@@ -220,7 +220,7 @@ public sealed class ClusterNodeTests
         Assert.Contains("world:1", exception.Message);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Server_list_and_visitor_counts_include_other_nodes()
     {
         await using var nodes = await ClusterNodes.StartAsync();

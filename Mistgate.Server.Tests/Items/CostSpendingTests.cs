@@ -99,7 +99,7 @@ public sealed class CostSpendingTests : IAsyncLifetime
         return paid;
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(0, 10)]
     [InlineData(MoneyId.Copper, 0)]
     public async Task A_cost_of_nothing_is_always_paid(long id, long amount)
@@ -107,7 +107,7 @@ public sealed class CostSpendingTests : IAsyncLifetime
         Assert.True(await SpendAsync(id, amount));
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(MoneyId.Copper)]
     [InlineData(Stackable)]
     public async Task A_negative_cost_is_never_paid(long id)
@@ -118,7 +118,7 @@ public sealed class CostSpendingTests : IAsyncLifetime
         Assert.Equal(10, await MoneyAsync(MoneyId.Copper));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Money_short_of_the_cost_is_not_spent()
     {
         await SeedMoneyAsync(MoneyId.Copper, 99);
@@ -129,7 +129,7 @@ public sealed class CostSpendingTests : IAsyncLifetime
         Assert.Equal(99, await MoneyAsync(MoneyId.Copper));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Items_short_of_the_cost_are_not_touched()
     {
         if (!TablesLoaded()) return;
@@ -143,7 +143,7 @@ public sealed class CostSpendingTests : IAsyncLifetime
         Assert.Equal([2, 3], (await StacksAsync()).Values.Order());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_item_cost_takes_the_smallest_stacks_first()
     {
         if (!TablesLoaded()) return;
@@ -158,7 +158,7 @@ public sealed class CostSpendingTests : IAsyncLifetime
         Assert.Equal((big, 7), (left.Key, left.Value));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Repeated_materials_are_summed_before_the_check()
     {
         if (!TablesLoaded()) return;
@@ -171,7 +171,7 @@ public sealed class CostSpendingTests : IAsyncLifetime
         Assert.Equal(5, Assert.Single(await StacksAsync()).Value);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Missing_money_leaves_the_materials_untouched()
     {
         if (!TablesLoaded()) return;
@@ -186,7 +186,7 @@ public sealed class CostSpendingTests : IAsyncLifetime
         Assert.Equal(10, await MoneyAsync(MoneyId.Copper));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_full_payment_takes_materials_and_money_together()
     {
         if (!TablesLoaded()) return;
@@ -201,7 +201,7 @@ public sealed class CostSpendingTests : IAsyncLifetime
         Assert.Equal(0, await MoneyAsync(MoneyId.Copper));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Charging_two_currencies_reports_both_new_balances()
     {
         await SeedMoneyAsync(MoneyId.Copper, 100);

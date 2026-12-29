@@ -109,7 +109,7 @@ public sealed class RequestQuestLimitTests : IAsyncLifetime
             .Single();
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Instant_completion_spends_the_proxy_orders_and_ends_the_request()
     {
         await GiveProxyOrdersAsync(ProxyOrdersNeeded + 5);
@@ -125,7 +125,7 @@ public sealed class RequestQuestLimitTests : IAsyncLifetime
         Assert.Equal(QuestState.Completed, (await _server.QuestAsync(_client.CharacterId, KillRequest))!.State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Instant_completion_without_enough_proxy_orders_changes_nothing()
     {
         await GiveProxyOrdersAsync(ProxyOrdersNeeded - 1);
@@ -139,7 +139,7 @@ public sealed class RequestQuestLimitTests : IAsyncLifetime
         Assert.Equal(QuestState.InProgress, (await _server.QuestAsync(_client.CharacterId, KillRequest))!.State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Instant_completion_of_a_request_not_accepted_is_refused()
     {
         await GiveProxyOrdersAsync(ProxyOrdersNeeded);
@@ -150,7 +150,7 @@ public sealed class RequestQuestLimitTests : IAsyncLifetime
         Assert.Equal(ProxyOrdersNeeded, await ProxyOrdersLeftAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_daily_limit_of_instant_completions_holds_until_the_daily_reset()
     {
         var limit = TestServer.Data.Table("SYSTEM_DATA").Rows.First().Int("RequestImmediatelyCompleteCount");
@@ -166,7 +166,7 @@ public sealed class RequestQuestLimitTests : IAsyncLifetime
         Assert.Equal(ProxyOrdersNeeded, await ProxyOrdersLeftAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Uses_before_the_last_daily_reset_no_longer_count()
     {
         var limit = TestServer.Data.Table("SYSTEM_DATA").Rows.First().Int("RequestImmediatelyCompleteCount");
@@ -181,7 +181,7 @@ public sealed class RequestQuestLimitTests : IAsyncLifetime
         Assert.Equal(1, reply.ImmediatelyCompleteCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_finished_request_counts_by_its_accept_stage_and_on_the_fame_counter()
     {
         await AcceptAsync(KillRequest);
@@ -199,7 +199,7 @@ public sealed class RequestQuestLimitTests : IAsyncLifetime
         Assert.Equal(1, await CountAsync(RequestFameCounter));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_finished_request_counts_on_the_counter_naming_it()
     {
         await _server.AddQuestAsync(_client.CharacterId, NamedRequestMission, QuestState.Completed);

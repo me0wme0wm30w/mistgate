@@ -10,7 +10,7 @@ public sealed class AdminLookupServiceTests
 {
     private readonly AdminLookupService _lookup = new(new AdminNameIndex(TestServer.Data));
 
-    [Fact]
+    [GameDataFact]
     public void Items_are_found_by_name_with_names_starting_with_the_query_first()
     {
         var found = _lookup.SearchItems("iron sword", 10);
@@ -21,7 +21,7 @@ public sealed class AdminLookupServiceTests
         Assert.Empty(_lookup.SearchItems("   ", 10));
     }
 
-    [Fact]
+    [GameDataFact]
     public void An_item_id_finds_that_item_first()
     {
         var sword = _lookup.SearchItems("iron sword", 1)[0];
@@ -30,7 +30,7 @@ public sealed class AdminLookupServiceTests
         Assert.Equal(sword.Name, _lookup.ItemName(sword.ItemId));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Character_currencies_have_names_and_unknown_ids_get_a_plain_label()
     {
         Assert.Contains(_lookup.Currencies(), currency => currency.CostSubType == MoneyId.Copper && currency.Name.Length > 0);
@@ -38,7 +38,7 @@ public sealed class AdminLookupServiceTests
         Assert.Equal("Stage -1", _lookup.StageName(-1));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Classes_have_their_names_and_unknown_ones_a_plain_label()
     {
         Assert.Equal("Warrior", _lookup.ClassName(1));

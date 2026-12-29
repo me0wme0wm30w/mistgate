@@ -30,7 +30,7 @@ public sealed class SkillDamageTests
         Assert.Equal(keepMagic, damage.HasMagic);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Skill_rows_split_MulDamage_and_MulDamage_1_with_level_growth()
     {
         var skill = TestServer.Data.Table("SKILL");
@@ -57,7 +57,7 @@ public sealed class SkillDamageTests
         Assert.True(leveled.IsSkill);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Attack_rows_use_MagicDamage_for_the_spell_part()
     {
         var attacks = TestServer.Data.Table("SKILL_ATTACK").Rows;

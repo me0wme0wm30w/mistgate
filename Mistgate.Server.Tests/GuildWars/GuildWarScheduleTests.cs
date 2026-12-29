@@ -28,7 +28,7 @@ public sealed class GuildWarScheduleTests
         return GuildWarStatus.Of(schedule.Current(site, at));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Siege_cycle_auction_extension_ready_battle_and_result_until_next_auction()
     {
         // GUILD_WAR_SIEGE 10101: cycles every 4 weeks from Sun 2021-10-24; auction Thu 00:01 for 2879 min,
@@ -51,7 +51,7 @@ public sealed class GuildWarScheduleTests
         Assert.Equal(GuildWarStatus.SiegeAuction, Status(schedule, Siege, Utc(2021, 12, 23, 0, 1)));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Siege_timing_settings()
     {
         var config = new ServerConfig { SiegeCountAuctionExtension = false, SiegeReadyMinutes = 0 };
@@ -64,7 +64,7 @@ public sealed class GuildWarScheduleTests
         Assert.Equal(GuildWarStatus.SiegeBattle, Status(schedule, Siege, Utc(2021, 11, 28, 15, 50)));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Strong_point_goes_straight_back_to_protected()
     {
         // Time_UnProtection_Days_4 22:00-23:00 (Thursday)
@@ -81,7 +81,7 @@ public sealed class GuildWarScheduleTests
         Assert.Equal(GuildWarStatus.StrongPointInactive, Status(schedule, StrongPoint, Utc(2021, 5, 1)));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Plunder_ready_battle_then_idle()
     {
         // Friday 22:00, ReadyTime_Sec 300, RunTime_Minute 60
@@ -96,7 +96,7 @@ public sealed class GuildWarScheduleTests
         Assert.Equal(GuildWarStatus.PlunderNotOpen, Status(schedule, Plunder, Utc(2021, 10, 1)));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Dark_altar_battle_then_protected()
     {
         // Altar_BattleStartDayOfWeek 4 (Thursday) 22:00 for 3600 s
@@ -110,7 +110,7 @@ public sealed class GuildWarScheduleTests
         Assert.Equal(GuildWarStatus.DarkAltarSealed, Status(schedule, DarkAltar, Utc(2022, 3, 1)));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Sabuk_result_hold_is_a_setting()
     {
         var schedule = Schedule(new ServerConfig { SabukResultHoldSeconds = 3600 });

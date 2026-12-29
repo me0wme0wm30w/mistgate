@@ -16,7 +16,7 @@ public sealed class AdminGateTests
 {
     private const string Remote = "203.0.113.7";
 
-    [Fact]
+    [GameDataFact]
     public async Task Remote_clients_get_nothing_unless_remote_access_is_allowed()
     {
         await using var host = await AdminTestHost.StartAsync();
@@ -31,7 +31,7 @@ public sealed class AdminGateTests
         Assert.Equal(HttpStatusCode.OK, (await remote.GetAsync("/admin/api/auth/setup")).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_disabled_panel_serves_only_the_local_stop_path()
     {
         await using var host = await AdminTestHost.StartAsync(config => config.Admin.Enabled = false);
@@ -41,7 +41,7 @@ public sealed class AdminGateTests
         Assert.Equal(HttpStatusCode.Unauthorized, (await host.Client.PostAsync("/admin/api/maintenance/stop")).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_stop_token_stops_the_server_from_this_machine_only()
     {
         await using var host = await AdminTestHost.StartAsync(config => config.Admin.AllowRemote = true);
@@ -62,7 +62,7 @@ public sealed class AdminGateTests
         Assert.True(host.Get<IHostApplicationLifetime>().ApplicationStopping.IsCancellationRequested);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Failed_sign_ins_do_not_lock_out_the_stop_path()
     {
         await using var host = await AdminTestHost.StartAsync();
@@ -81,7 +81,7 @@ public sealed class AdminGateTests
         Assert.Equal(HttpStatusCode.Accepted, stop.StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_signed_in_owner_may_stop_but_a_gamemaster_may_not()
     {
         await using var host = await AdminTestHost.StartAsync();

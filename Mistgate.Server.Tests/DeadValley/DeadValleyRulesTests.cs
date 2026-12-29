@@ -15,7 +15,7 @@ public sealed class DeadValleyRulesTests
 
     private static readonly DeadValleyRulesRegistry Rules = new(TestServer.Data);
 
-    [Fact]
+    [GameDataFact]
     public void Bosses_and_stones_score_by_their_size()
     {
         // Skipped when the tables are not populated.
@@ -27,7 +27,7 @@ public sealed class DeadValleyRulesTests
         Assert.Equal(0, Rules.MonsterKill(999_999_999));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Beads_score_by_grade_and_a_revival_scores()
     {
         if (Rules.Info is null) return;
@@ -37,7 +37,7 @@ public sealed class DeadValleyRulesTests
         Assert.Equal(300, Rules.Revival());
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_player_kill_scores_by_the_victims_class()
     {
         if (Rules.Info is null) return;

@@ -43,7 +43,7 @@ public sealed class SafeAreaTests : IAsyncLifetime
 
     private SafeAreaRegistry Areas => _server.Get<SafeAreaRegistry>();
 
-    [Fact]
+    [GameDataFact]
     public void A_stage_with_safe_areas_has_one_around_each_safety_revival_spot_on_it()
     {
         var area = Assert.Single(Areas.Of(SnakePit));
@@ -56,7 +56,7 @@ public sealed class SafeAreaTests : IAsyncLifetime
         Assert.True(Areas.Covers(201400001, 11277.666f, 13997.876f));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Stages_without_safe_areas_and_a_zero_radius_have_none()
     {
         Assert.Empty(Areas.Of(101001010)); // Bicheon Castle: no safe area file
@@ -66,7 +66,7 @@ public sealed class SafeAreaTests : IAsyncLifetime
         Assert.Empty(none.Of(SnakePit));
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_revival_scatter_wider_than_the_radius_keeps_its_width()
     {
         var small = new SafeAreaRegistry(TestServer.Data, new ServerConfig { SafeAreaRadius = 10 });
@@ -74,7 +74,7 @@ public sealed class SafeAreaTests : IAsyncLifetime
         Assert.Equal(1000f, Assert.Single(small.Of(SnakePit)).Radius);
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(true, false)]
     [InlineData(false, true)]
     public async Task Nobody_is_hurt_when_either_side_stands_in_a_safe_area(bool attackerInside, bool victimInside)
@@ -92,7 +92,7 @@ public sealed class SafeAreaTests : IAsyncLifetime
         Assert.Equal(HealthyHp, victim.Hp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Outside_the_safe_areas_the_stage_rules_apply()
     {
         var zone = new Zone(92_002, SnakePit);
@@ -108,7 +108,7 @@ public sealed class SafeAreaTests : IAsyncLifetime
         Assert.True(victim.Hp < HealthyHp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_duel_cannot_be_asked_for_in_a_safe_area()
     {
         await _attackerClient.EnterWorldAsync(SnakePit, SpotX, SpotY);

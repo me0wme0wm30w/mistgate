@@ -20,6 +20,8 @@ using Mistgate.Server.Cluster;
 using Mistgate.Server.Database;
 using Mistgate.Server.Http;
 using Mistgate.Server.Lifecycle;
+using Mistgate.Server.Readiness;
+using Mistgate.Server.Setup;
 using Mistgate.Updater;
 
 // One-shot tool: move an existing SQLite save into PostgreSQL (see DEPLOY.md), then exit.
@@ -28,10 +30,21 @@ if (args.FirstOrDefault() == SqliteImportCommand.Name)
     return await SqliteImportCommand.RunAsync(args[1..]);
 }
 
+// One-shot tools: print the startup checklist (exit 1 when not ready), or set up against an installed client (docs/setup.md).
+if (args.FirstOrDefault() == CheckCommand.Name)
+{
+    return await CheckCommand.RunAsync(args[1..]);
+}
+
+if (args.FirstOrDefault() == SetupCommand.Name)
+{
+    return await SetupCommand.RunAsync(args[1..]);
+}
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Operator values that must not live in the repository (client versions, the content CDN, secrets): appsettings.local.json
-builder.Configuration.AddJsonFile("appsettings.local.json", optional: true, reloadOnChange: false);
+builder.Configuration.AddJsonFile(OperatorConfiguration.LocalFileName, optional: true, reloadOnChange: false);
 builder.Configuration.AddEnvironmentVariables();
 
 var config = builder.Configuration.GetSection("Mistgate").Get<ServerConfig>() ?? new ServerConfig();
@@ -69,7 +82,7 @@ builder.Services.AddGameServer(config);
 builder.Services.AddGameDatabase(config);
 
 // Client data updater (Mistgate:Updater, off by default): run right after Build, before anything reads GameData.
-builder.Services.AddGameDataUpdater(config.Updater, Path.Combine(AppContext.BaseDirectory, "GameData"));
+builder.Services.AddGameDataUpdater(config.Updater, OperatorConfiguration.GameDataDir);
 
 // Restarts without loss (Mistgate:RuntimeState): periodic snapshots of the live game state and the graceful stop (drain).
 builder.Services.AddRuntimeStateHost(config);
@@ -108,6 +121,18 @@ await using (var scope = app.Services.CreateAsyncScope())
 
 log.LogInformation("database: {Provider}", config.DatabaseProvider);
 
+// Startup checklist: what the operator still has to supply (game data, client settings, updater inputs, first admin).
+var readiness = ReadinessCheck.Run(new ReadinessContext(
+    config,
+    OperatorConfiguration.GameDataDir,
+    await AdminAccountProbe.ExistsAsync(app.Services, config)));
+ReadinessReport.Log(readiness, log);
+if (!ReadinessReport.CanStart(readiness))
+{
+    log.LogCritical("startup stopped: fix the items above (\"Mistgate.Server check\" lists them again)");
+    return 1;
+}
+
 // Operator settings stored from the admin panel, laid over the configuration files before anything reads them.
 await using (var scope = app.Services.CreateAsyncScope())
 {
@@ -145,11 +170,6 @@ if (config.Admin.Enabled)
 
 app.UseAdmin();
 log.LogInformation("http: {Count} endpoint classes", app.MapEndpoints());
-if (config.BootstrapFieldPrefix.Length == 0)
-{
-    log.LogWarning("bootstrap: Mistgate:BootstrapFieldPrefix is not set; clients will not find the version check");
-}
-
 log.LogInformation("admin: {Groups} API groups (panel {State})", app.MapAdmin(config), config.Admin.Enabled ? "on" : "off");
 if (config.Admin.Enabled)
 {

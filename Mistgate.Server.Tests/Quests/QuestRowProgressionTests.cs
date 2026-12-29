@@ -65,7 +65,7 @@ public sealed class QuestRowProgressionTests : IAsyncLifetime
         return quest!;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Reaching_the_row_count_marks_the_row_completable_and_tells_the_client()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.MoveThenPhase);
@@ -80,7 +80,7 @@ public sealed class QuestRowProgressionTests : IAsyncLifetime
         Assert.Single(_client.Received<_packet_s_completeQuest>(PacketType.GameClientCompleteQuest));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Progress_never_spills_into_the_next_row()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.MoveThenPhase);
@@ -94,7 +94,7 @@ public sealed class QuestRowProgressionTests : IAsyncLifetime
         Assert.Equal(QuestState.Completable, quest.State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Progress_is_ignored_while_the_row_waits_for_its_turn_in()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.MoveThenPhase, QuestState.Completable, 1);
@@ -105,7 +105,7 @@ public sealed class QuestRowProgressionTests : IAsyncLifetime
         Assert.Empty(_client.Sent);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Turning_in_a_finished_middle_row_starts_the_next_row_with_update_quest()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.MoveThenPhase, QuestState.Completable, 1);
@@ -124,7 +124,7 @@ public sealed class QuestRowProgressionTests : IAsyncLifetime
         Assert.Empty(_client.Received<_packet_s_endQuest>(PacketType.GameClientEndQuest));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_duplicate_turn_in_right_after_the_next_row_started_never_skips_that_row()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.MoveThenPhase, QuestState.Completable, 1);
@@ -140,7 +140,7 @@ public sealed class QuestRowProgressionTests : IAsyncLifetime
         Assert.Null(await _server.QuestAsync(_characterId, StoryQuests.AfterMoveThenPhase));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Turning_in_the_last_row_completes_the_quest_pays_its_rewards_and_starts_the_next_story_step()
     {
         var definition = TestServer.Quests.Get(StoryQuests.MoveThenPhase)!;
@@ -169,7 +169,7 @@ public sealed class QuestRowProgressionTests : IAsyncLifetime
         Assert.Equal(definition.RewardExp, (await _server.CharacterAsync(_characterId)).Exp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Turning_in_an_already_completed_quest_answers_a_failed_end_quest_without_paying_again()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.MoveThenPhase, QuestState.Completed, 2);
@@ -183,7 +183,7 @@ public sealed class QuestRowProgressionTests : IAsyncLifetime
         Assert.Equal(0L, (await _server.CharacterAsync(_characterId)).Exp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Arriving_at_the_move_to_target_completes_the_row_and_nowhere_else_does()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.MoveThenPhase);
@@ -198,7 +198,7 @@ public sealed class QuestRowProgressionTests : IAsyncLifetime
         Assert.Equal(QuestState.Completable, (await QuestAsync(StoryQuests.MoveThenPhase)).State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Kills_count_only_for_the_row_target_and_complete_the_row_at_its_count()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.KillThree);

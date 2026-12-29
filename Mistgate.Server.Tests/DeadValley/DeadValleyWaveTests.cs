@@ -48,7 +48,7 @@ public sealed class DeadValleyWaveTests : IAsyncLifetime
 
     private int Stones() => MonsterIds().Count(id => id is >= 1440001 and <= 1440004);
 
-    [Fact]
+    [GameDataFact]
     public void The_bosses_come_by_size_at_their_markers_with_their_notices()
     {
         if (!_populated) return;
@@ -64,7 +64,7 @@ public sealed class DeadValleyWaveTests : IAsyncLifetime
         Assert.Equal(75, _server.Get<DeadValleyWaveRulesRegistry>().StoneSpots.Count);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_running_battle_gets_its_stones_then_each_moment_once()
     {
         if (!_populated) return;
@@ -88,7 +88,7 @@ public sealed class DeadValleyWaveTests : IAsyncLifetime
         Assert.Equal([Wave(SmallBossWave).RowId], icon.ObjectIdList);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_destroyed_stone_is_replaced_after_the_respawn_time()
     {
         if (!_populated) return;
@@ -112,7 +112,7 @@ public sealed class DeadValleyWaveTests : IAsyncLifetime
         Assert.DoesNotContain(stone.Uid, _zone.Monsters.Keys);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Nothing_else_spawns_in_the_valley()
     {
         if (!_populated) return;
@@ -123,7 +123,7 @@ public sealed class DeadValleyWaveTests : IAsyncLifetime
         Assert.Empty(_server.Get<WorldObjectRegistry>().SpawnsFor(_zone.StageId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fighter_appears_with_its_team_and_bead_level_until_its_battle_is_over()
     {
         if (!_populated) return;
@@ -141,7 +141,7 @@ public sealed class DeadValleyWaveTests : IAsyncLifetime
         Assert.Equal(PacketType.GameClientAppearUser, player.AppearPacket().Id);
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_minimap_shows_the_moments_already_reached()
     {
         if (!_populated) return;

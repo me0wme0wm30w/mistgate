@@ -14,7 +14,7 @@ public sealed class BossScheduleTests
         new(1, 3, 1, 1000101, 10013, 0, at, (days.Length == 0 ? Enum.GetValues<DayOfWeek>() : days).ToHashSet(),
             lifetimeSeconds, BossSchedule.ChanceScale, null);
 
-    [Fact]
+    [GameDataFact]
     public void A_daily_boss_row_appears_at_its_start_time_and_stays_until_killed()
     {
         var schedule = Row(30110);
@@ -27,7 +27,7 @@ public sealed class BossScheduleTests
         Assert.Null(schedule.EndOf(new DateTime(2026, 1, 1, 10, 0, 0)));
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_row_with_a_delete_delay_leaves_after_it_and_announces_itself()
     {
         var schedule = Row(7003);

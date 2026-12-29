@@ -92,7 +92,7 @@ public sealed class DeathPenaltyTests : IAsyncLifetime
     private Task<long> ExpAsync() =>
         _server.WithDbAsync(db => db.Characters.Where(row => row.Id == _victimClient.CharacterId).Select(row => row.Exp).FirstAsync());
 
-    [Fact]
+    [GameDataFact]
     public async Task A_death_to_a_monster_costs_experience_kept_as_a_recoverable_penalty()
     {
         var zone = new Zone(92_001, PenaltyField);
@@ -112,7 +112,7 @@ public sealed class DeathPenaltyTests : IAsyncLifetime
         Assert.Single(_victimClient.Received<GAME_CLIENT_DEATH_PENALTY_INFO>(PacketType.GameClientDeathPenaltyInfo));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_chaotic_player_loses_more_experience()
     {
         var zone = new Zone(92_002, PenaltyField);
@@ -126,7 +126,7 @@ public sealed class DeathPenaltyTests : IAsyncLifetime
         Assert.True(ExpectedLoss(grade.ExpPenaltyPercent) > ExpectedLoss(0));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_stage_without_penalties_costs_nothing()
     {
         var zone = new Zone(92_003, SiegeStage);
@@ -137,7 +137,7 @@ public sealed class DeathPenaltyTests : IAsyncLifetime
         Assert.Equal(0, Assert.Single(_victimClient.Received<_packet_game_client_die>(PacketType.GameClientDie)).PenaltyExp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Free_recoveries_stop_at_the_daily_limit()
     {
         var characterId = _victimClient.CharacterId;
@@ -164,7 +164,7 @@ public sealed class DeathPenaltyTests : IAsyncLifetime
         Assert.Equal((int)PacketError.DeathPenaltyFreeRecoveryLimit, results[^1]);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_chaotic_victim_drops_money_and_materials_for_its_killer_to_pick_up()
     {
         var zone = new Zone(92_004, PenaltyField);
@@ -197,7 +197,7 @@ public sealed class DeathPenaltyTests : IAsyncLifetime
         Assert.Equal(drop.Goods, drops.Claim(killer.CharacterId, drop, DateTime.UtcNow));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Strangers_get_the_non_owner_share_after_the_protection_and_only_so_often()
     {
         var rules = _server.Get<DeathPenaltyRulesRegistry>();

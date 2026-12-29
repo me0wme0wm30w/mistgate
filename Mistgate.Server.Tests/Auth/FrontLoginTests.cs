@@ -35,7 +35,7 @@ public sealed class FrontLoginTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task The_player_key_handed_out_by_the_server_logs_in()
     {
         var client = await ServiceAuthAsync(_victim.PlayerKey);
@@ -45,7 +45,7 @@ public sealed class FrontLoginTests : IAsyncLifetime
         Assert.Equal(_victim.Id, client.Session.AccountId);
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData("guest:abcd-efgh-ijkl-mnop-QRSTUVWX")]
     [InlineData("someone@example.com")]
     [InlineData("")]
@@ -61,7 +61,7 @@ public sealed class FrontLoginTests : IAsyncLifetime
         Assert.Equal(accountsBefore, await AccountCountAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Unverified_logins_are_refused_unless_the_developer_switch_is_on()
     {
         var sdkLogin = await AuthLoginAsync();

@@ -50,7 +50,7 @@ public sealed class StatBreakdownTests : IAsyncLifetime
         return response.StatContentsList;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Every_entry_carries_a_stat_source_id_and_the_sources_add_up_to_the_total()
     {
         var rows = await AskAsync(StatusId.MaxHp, StatusId.PhysicalAttack);
@@ -74,7 +74,7 @@ public sealed class StatBreakdownTests : IAsyncLifetime
         }
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Level_and_costume_are_reported_under_their_own_sources()
     {
         var rows = await AskAsync(StatusId.PhysicalAttack);
@@ -84,7 +84,7 @@ public sealed class StatBreakdownTests : IAsyncLifetime
         Assert.Equal(5, costume.StatValue);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Source_ids_are_the_info_value_add_ids()
     {
         var ids = StatContentsMap.SourceIds(TestServer.Data);

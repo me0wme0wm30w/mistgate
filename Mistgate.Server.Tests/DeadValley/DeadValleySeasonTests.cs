@@ -52,7 +52,7 @@ public sealed class DeadValleySeasonTests : IAsyncLifetime
             .ToListAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public void Seasons_follow_each_other_every_week_from_the_schedule_start()
     {
         if (!_populated) return;
@@ -69,7 +69,7 @@ public sealed class DeadValleySeasonTests : IAsyncLifetime
         Assert.Equal(Unix(FirstSeasonStart.AddDays(7).AddHours(rewardHour)), seasons.RewardTime(seasons.ById(1)));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Equal_season_scores_share_a_rank()
     {
         var ranked = DeadValleySeasonRewardService.Rank([(1, 100), (2, 300), (3, 100), (4, 50)]);
@@ -77,7 +77,7 @@ public sealed class DeadValleySeasonTests : IAsyncLifetime
         Assert.Equal([(2L, 300L, 1), (1L, 100L, 2), (3L, 100L, 2), (4L, 50L, 4)], ranked);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_season_is_mailed_its_ranking_rewards_once()
     {
         if (!_populated) return;
@@ -107,7 +107,7 @@ public sealed class DeadValleySeasonTests : IAsyncLifetime
         Assert.Equal((2, 400), (record.Value, record.Value2));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_season_end_check_pays_ended_seasons_once_their_reward_time_has_come()
     {
         if (!_populated) return;

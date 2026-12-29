@@ -64,7 +64,7 @@ public sealed class GreatBuildingConditionTests : IAsyncLifetime
         });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_building_gated_by_a_quest_opens_only_once_the_quest_is_completed()
     {
         var client = _server.Connect(await _server.CreateCharacterAsync(level: 40));
@@ -76,7 +76,7 @@ public sealed class GreatBuildingConditionTests : IAsyncLifetime
         Assert.Equal(0u, await OpenAsync(client, QuestGatedBuilding));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_building_gated_by_an_achievement_opens_once_the_achievement_is_done()
     {
         var client = _server.Connect(await _server.CreateCharacterAsync(level: 30));
@@ -96,7 +96,7 @@ public sealed class GreatBuildingConditionTests : IAsyncLifetime
         Assert.Equal(0u, await OpenAsync(client, AchievementGatedBuilding));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_building_gated_by_another_building_needs_that_building_at_the_required_step()
     {
         var client = _server.Connect(await _server.CreateCharacterAsync(level: 40));
@@ -108,7 +108,7 @@ public sealed class GreatBuildingConditionTests : IAsyncLifetime
         Assert.Equal(0u, await OpenAsync(client, BuildingGatedBuilding));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_step_with_a_building_condition_is_refused_until_it_holds_and_nothing_is_spent()
     {
         var client = _server.Connect(await _server.CreateCharacterAsync(level: 40));

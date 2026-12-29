@@ -47,7 +47,7 @@ public sealed class GuildMemberListSyncTests : IAsyncLifetime
         });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_members_see_a_newcomer_join()
     {
         _master.ClearSent();
@@ -59,7 +59,7 @@ public sealed class GuildMemberListSyncTests : IAsyncLifetime
         Assert.Empty(_newcomer.Received<WORLD_CLIENT_GUILD_MEMBER_ADD>(PacketType.WorldClientGuildMemberAdd));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_members_see_a_member_leave()
     {
         await JoinAsync();

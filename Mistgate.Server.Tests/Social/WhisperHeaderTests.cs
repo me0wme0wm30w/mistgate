@@ -17,7 +17,7 @@ public sealed class WhisperHeaderTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task The_whisper_history_shows_the_offline_senders_guild_name_and_profile()
     {
         var me = _server.Connect(await _server.CreateCharacterAsync());

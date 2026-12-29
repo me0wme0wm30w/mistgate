@@ -65,7 +65,7 @@ public sealed class PlayerDeathTests : IAsyncLifetime
         return _server.Get<PlayerDeathRegistry>().PlayerDiedAsync(_zone, _victim, killer);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Death_to_a_monster_tells_the_client_who_killed_it_and_what_revival_costs()
     {
         var revival = TestServer.Data.Table("REVIVAL").Find("StageId", FieldStage);
@@ -86,7 +86,7 @@ public sealed class PlayerDeathTests : IAsyncLifetime
         Assert.Equal((ulong)revival.Int("SafetyDelayTime") * 1000, die.RevivalDelayMs);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Monsters_after_the_dead_player_drop_their_pending_strike_and_others_keep_theirs()
     {
         var killer = AddMonster(9_001, _client.CharacterId);
@@ -100,7 +100,7 @@ public sealed class PlayerDeathTests : IAsyncLifetime
         Assert.NotNull(bystander.StrikeAt);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Death_removes_the_buffs_not_kept_on_death()
     {
         var state = _server.Get<BuffStateRegistry>();
@@ -115,7 +115,7 @@ public sealed class PlayerDeathTests : IAsyncLifetime
         Assert.True(state.Has(key, 502));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Death_to_something_other_than_a_monster_names_the_attacker_without_a_monster_id()
     {
         const ulong attackerUid = 4242;

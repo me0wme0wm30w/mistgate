@@ -90,7 +90,7 @@ public sealed class PhasingQuestTests : IAsyncLifetime
         return (quest!.State, quest.CurrentCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Start_answers_exactly_one_phase_start_for_the_quest()
     {
         await OnPhasingRowAsync();
@@ -101,7 +101,7 @@ public sealed class PhasingQuestTests : IAsyncLifetime
         Assert.Equal(StoryQuests.MoveThenPhase, start.QuestIndex);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Entering_the_stage_never_pushes_an_unsolicited_phase_start()
     {
         await OnPhasingRowAsync();
@@ -114,7 +114,7 @@ public sealed class PhasingQuestTests : IAsyncLifetime
         Assert.Empty(PhaseStarts(_client));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Winning_the_fight_completes_the_row_and_the_turn_in_finishes_the_quest()
     {
         await OnPhasingRowAsync();
@@ -137,7 +137,7 @@ public sealed class PhasingQuestTests : IAsyncLifetime
     /// row's PhaseExitCoordinate; the server restarts the quest the same way, re-arms the row-0 MoveTo and sends
     /// nothing.
     /// </summary>
-    [Fact]
+    [GameDataFact]
     public async Task Leaving_a_running_fight_restarts_the_quest_at_row_0_with_its_move_to_armed()
     {
         await OnPhasingRowAsync();
@@ -158,7 +158,7 @@ public sealed class PhasingQuestTests : IAsyncLifetime
         Assert.Equal((QuestState.Completable, 1), await StateAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task After_a_failed_fight_walking_in_and_turning_in_row_0_starts_the_phase_again()
     {
         await OnPhasingRowAsync();
@@ -182,7 +182,7 @@ public sealed class PhasingQuestTests : IAsyncLifetime
         Assert.Equal(QuestState.Completable, (await StateAsync()).State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_quest_without_a_phasing_row_is_answered_111_and_restarted()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.KillThree, QuestState.InProgress, 2);
@@ -197,7 +197,7 @@ public sealed class PhasingQuestTests : IAsyncLifetime
         Assert.Equal(0, quest!.CurrentCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Restart_never_undoes_a_completable_row()
     {
         await OnPhasingRowAsync(QuestState.Completable, 2);
@@ -215,7 +215,7 @@ public sealed class PhasingQuestTests : IAsyncLifetime
     /// <summary>
     /// Bug B: the exit door after the boss died used to reset the finished row, so the turn-in was ignored.
     /// </summary>
-    [Fact]
+    [GameDataFact]
     public async Task Leaving_through_the_exit_door_after_winning_keeps_the_row_done_and_the_turn_in_works()
     {
         await OnPhasingRowAsync();
@@ -233,7 +233,7 @@ public sealed class PhasingQuestTests : IAsyncLifetime
         Assert.Equal(QuestState.InProgress, await QuestStateAsync(StoryQuests.AfterMoveThenPhase));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Leaving_after_the_quest_was_turned_in_changes_nothing()
     {
         await OnPhasingRowAsync(QuestState.Completed, 2);
@@ -250,7 +250,7 @@ public sealed class PhasingQuestTests : IAsyncLifetime
     /// server
     /// must answer that start once, and must not push its own start during the load.
     /// </summary>
-    [Fact]
+    [GameDataFact]
     public async Task After_a_restart_mid_fight_the_client_gets_exactly_one_phase_start_and_can_finish_the_row()
     {
         // What the database kept: row 2 running, nothing counted.
@@ -274,7 +274,7 @@ public sealed class PhasingQuestTests : IAsyncLifetime
         Assert.Equal(QuestState.Completable, await QuestStateAsync(StoryQuests.MoveThenPhase));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Every_start_is_a_fresh_fight_for_the_phasing_monsters()
     {
         const int targetType = 2;

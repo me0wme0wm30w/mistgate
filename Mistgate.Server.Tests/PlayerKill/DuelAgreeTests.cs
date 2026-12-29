@@ -53,7 +53,7 @@ public sealed class DuelAgreeTests : IAsyncLifetime
     private void StartDuel(TestClient first, TestClient second) =>
         Duels.Start(first.CharacterId, second.CharacterId, DateTime.UtcNow.AddMinutes(3));
 
-    [Fact]
+    [GameDataFact]
     public async Task Agreeing_while_already_in_a_duel_is_refused()
     {
         StartDuel(_target, _third);
@@ -66,7 +66,7 @@ public sealed class DuelAgreeTests : IAsyncLifetime
         Assert.False(Duels.InDuel(_requester.CharacterId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Agreeing_to_a_requester_already_in_a_duel_is_refused()
     {
         StartDuel(_requester, _third);
@@ -79,7 +79,7 @@ public sealed class DuelAgreeTests : IAsyncLifetime
         Assert.False(Duels.InDuel(_target.CharacterId));
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_registry_never_starts_a_second_duel_for_a_duelist()
     {
         StartDuel(_requester, _target);

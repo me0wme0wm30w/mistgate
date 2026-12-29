@@ -103,7 +103,7 @@ public sealed class PaintingGuildTradeTests : IAsyncLifetime
             PacketType.GameClientPaintingGuildTradeExchange).Single().Result;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_offer_count_that_wraps_negative_is_refused_and_the_stack_is_untouched()
     {
         if (!TablesLoaded()) return;
@@ -117,7 +117,7 @@ public sealed class PaintingGuildTradeTests : IAsyncLifetime
         Assert.Equal(0, await TradeCountAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_requested_count_that_wraps_negative_is_refused()
     {
         if (!TablesLoaded()) return;
@@ -131,7 +131,7 @@ public sealed class PaintingGuildTradeTests : IAsyncLifetime
         Assert.Equal(0, await TradeCountAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_offer_of_more_pieces_than_the_stack_holds_is_refused()
     {
         if (!TablesLoaded()) return;
@@ -142,7 +142,7 @@ public sealed class PaintingGuildTradeTests : IAsyncLifetime
         Assert.Equal(10, await CountAsync(_owner, OfferedPiece));
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(0)]
     [InlineData(999999)]
     [InlineData(1007)]
@@ -156,7 +156,7 @@ public sealed class PaintingGuildTradeTests : IAsyncLifetime
         Assert.Equal(10, await CountAsync(_owner, OfferedPiece));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Only_pieces_of_the_events_painting_can_be_offered_or_requested()
     {
         if (!TablesLoaded()) return;
@@ -169,7 +169,7 @@ public sealed class PaintingGuildTradeTests : IAsyncLifetime
         Assert.Equal(0, await TradeCountAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_open_trade_cap_holds_for_the_event()
     {
         if (!TablesLoaded()) return;
@@ -185,7 +185,7 @@ public sealed class PaintingGuildTradeTests : IAsyncLifetime
         Assert.Equal(5, await CountAsync(_owner, OfferedPiece));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_stored_trade_with_a_negative_price_cannot_be_answered()
     {
         if (!TablesLoaded()) return;
@@ -216,7 +216,7 @@ public sealed class PaintingGuildTradeTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(_answerer, OfferedPiece));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Answering_a_trade_pays_the_requested_pieces_and_delivers_the_offer()
     {
         if (!TablesLoaded()) return;
@@ -231,7 +231,7 @@ public sealed class PaintingGuildTradeTests : IAsyncLifetime
         Assert.Equal(2, await CountAsync(_answerer, OfferedPiece));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_cancel_racing_an_answer_lets_only_one_of_them_through()
     {
         if (!TablesLoaded()) return;

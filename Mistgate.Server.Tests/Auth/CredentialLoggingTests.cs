@@ -27,7 +27,7 @@ public sealed class CredentialLoggingTests
 {
     private static readonly HandlerCatalog Catalog = new(typeof(GameAuthHandler).Assembly);
 
-    [Fact]
+    [GameDataFact]
     public async Task An_http_guest_sign_in_logs_no_device_id_or_token()
     {
         var log = new CapturedLog();
@@ -59,7 +59,7 @@ public sealed class CredentialLoggingTests
         Assert.Equal("", LogRedaction.Query(""));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Front_and_gateway_logins_log_no_player_key_or_auth_key()
     {
         await using var server = await TestServer.StartAsync();

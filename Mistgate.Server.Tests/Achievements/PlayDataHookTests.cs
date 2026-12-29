@@ -51,7 +51,7 @@ public sealed class PlayDataHookTests : IAsyncLifetime
             .SingleOrDefaultAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_item_obtained_counts_by_grade_and_by_its_own_id()
     {
         const int uncommonGrade = 2;
@@ -69,7 +69,7 @@ public sealed class PlayDataHookTests : IAsyncLifetime
         Assert.Equal(1, await CountAsync(10001));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Repeated_grants_merging_into_one_stack_count_every_item()
     {
         var stackable = TestServer.Data.Table("ITEM").Rows
@@ -95,7 +95,7 @@ public sealed class PlayDataHookTests : IAsyncLifetime
         Assert.Equal(10, await CountAsync(14242));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Counting_stays_out_of_the_unit_of_work_that_feeds_it()
     {
         const int magicOrb = 230120001;
@@ -112,7 +112,7 @@ public sealed class PlayDataHookTests : IAsyncLifetime
         Assert.Equal(1, await CountAsync(10001));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Counters_of_a_unit_of_work_are_counted_and_pushed_only_once_it_is_saved()
     {
         await _client.RunAsync<PlayDataService>(async (playData, ctx) =>
@@ -130,7 +130,7 @@ public sealed class PlayDataHookTests : IAsyncLifetime
         Assert.Equal(1, await CountAsync(2501));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Counters_of_a_unit_of_work_that_is_never_saved_do_not_count()
     {
         await _client.RunAsync<PlayDataService>((playData, ctx) =>
@@ -140,7 +140,7 @@ public sealed class PlayDataHookTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(2501));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Items_taken_out_of_storage_are_not_obtained_again()
     {
         const int magicOrb = 230120001;
@@ -154,7 +154,7 @@ public sealed class PlayDataHookTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(10001));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Currency_gained_and_spent_count_by_currency()
     {
         await _client.RunAsync<InventoryService>(async (inventory, _) =>
@@ -171,7 +171,7 @@ public sealed class PlayDataHookTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(1106));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_finished_main_quest_counts_by_quest_type_with_its_gold_reward()
     {
         var quest = TestServer.Quests.ById.Values
@@ -187,7 +187,7 @@ public sealed class PlayDataHookTests : IAsyncLifetime
         Assert.True(await CountAsync(801) >= quest.RewardGold);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Missions_count_on_their_mission_group_only_the_first_time_kind()
     {
         await CompleteMissionAsync(GinkgoValleyMission);
@@ -197,7 +197,7 @@ public sealed class PlayDataHookTests : IAsyncLifetime
         Assert.Equal(1, await CountAsync(GinkgoValleyMissions));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Completed_daily_tasks_count_for_the_daily_task_fame_quest()
     {
         await _client.RunAsync<PlayDataService>((playData, ctx) =>
@@ -207,7 +207,7 @@ public sealed class PlayDataHookTests : IAsyncLifetime
         Assert.Equal(2, await CountAsync(4404));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Taking_back_a_trade_listing_is_not_an_item_obtained()
     {
         const int magicOrb = 230120001;

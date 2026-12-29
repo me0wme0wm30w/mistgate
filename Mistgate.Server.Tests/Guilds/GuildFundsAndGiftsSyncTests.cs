@@ -56,7 +56,7 @@ public sealed class GuildFundsAndGiftsSyncTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_donation_shows_the_new_funds_to_every_member_online()
     {
         await _master.SendAsync<GuildCostExchangeHandler>(new CLIENT_GAME_GUILD_COST_EXCHANGE
@@ -74,7 +74,7 @@ public sealed class GuildFundsAndGiftsSyncTests : IAsyncLifetime
         });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_funds_are_shown_only_once_the_change_is_saved_and_once_per_save()
     {
         await using var scope = _server.Services.CreateAsyncScope();
@@ -97,7 +97,7 @@ public sealed class GuildFundsAndGiftsSyncTests : IAsyncLifetime
         Assert.Equal(400, after.Last().GuildCostInfo.Single(cost => cost.CostSubType == GuildFunds).CurrentValue);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Opening_the_key_box_hands_the_others_a_gift_they_see_at_once()
     {
         await _server.WithDbAsync(async db =>

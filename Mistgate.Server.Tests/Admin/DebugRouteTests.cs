@@ -24,13 +24,13 @@ public sealed class DebugRouteTests
         return response.StatusCode;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Debug_routes_are_not_mapped_by_default()
     {
         Assert.Equal(HttpStatusCode.NotFound, await ProbeAsync(debugRoutes: false));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Debug_routes_answer_when_the_developer_setting_is_on()
     {
         Assert.Equal(HttpStatusCode.OK, await ProbeAsync(debugRoutes: true));

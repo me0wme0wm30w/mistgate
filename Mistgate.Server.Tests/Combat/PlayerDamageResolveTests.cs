@@ -65,7 +65,7 @@ public sealed class PlayerDamageResolveTests
         return monster;
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_blind_attacker_always_misses()
     {
         var hit = Registry().Resolve(Strike(blind: true), MonsterAt(1000), null, Now, new FixedRandom(0.0));
@@ -75,7 +75,7 @@ public sealed class PlayerDamageResolveTests
         Assert.Empty(hit.Procs);
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_proc_that_fires_adds_its_damage_bonus_to_the_hit()
     {
         var hit = Registry().Resolve(Strike(), MonsterAt(300), null, Now, new FixedRandom(0.5, 0.99, 0.5));
@@ -84,7 +84,7 @@ public sealed class PlayerDamageResolveTests
         Assert.Equal(1300, hit.Roll.Damage);
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_proc_whose_hp_threshold_is_not_met_leaves_the_hit_alone()
     {
         var hit = Registry().Resolve(Strike(), MonsterAt(900), null, Now, new FixedRandom(0.5, 0.99, 0.5));
@@ -93,7 +93,7 @@ public sealed class PlayerDamageResolveTests
         Assert.Equal(1000, hit.Roll.Damage);
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_miss_neither_fires_a_proc_nor_starts_its_cooldown()
     {
         var registry = Registry();

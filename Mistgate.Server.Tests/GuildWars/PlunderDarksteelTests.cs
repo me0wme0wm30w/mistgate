@@ -130,7 +130,7 @@ public sealed class PlunderDarksteelTests : IAsyncLifetime
             .SingleOrDefaultAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_winning_attacker_takes_all_the_darksteel_below_the_cap()
     {
         if (TaxCap() is not > 1000) return;
@@ -145,7 +145,7 @@ public sealed class PlunderDarksteelTests : IAsyncLifetime
         Assert.Equal(1000, PlunderWarService.PlunderedOf(battle));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_winning_attacker_takes_no_more_than_the_cap()
     {
         if (TaxCap() is not { } cap) return;
@@ -158,7 +158,7 @@ public sealed class PlunderDarksteelTests : IAsyncLifetime
         Assert.Equal(cap, await GuildDarksteelAsync(_attacker));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_held_defense_moves_no_darksteel_and_the_defender_wins()
     {
         if (TaxCap() is null) return;
@@ -174,7 +174,7 @@ public sealed class PlunderDarksteelTests : IAsyncLifetime
         Assert.Equal(0, PlunderWarService.PlunderedOf(battle));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_replayed_settlement_takes_the_darksteel_only_once()
     {
         if (TaxCap() is not { } cap) return;

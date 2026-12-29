@@ -39,7 +39,7 @@ public sealed class WorldObjectWireTests
         Assert.Equal(3, WorldObject.ObjectEntityType);
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_used_up_object_reports_state_100_and_a_usable_one_0()
     {
         Assert.Equal(0u, Ore(2).State);
@@ -48,7 +48,7 @@ public sealed class WorldObjectWireTests
         Assert.Equal(100u, Ore(0).ToAppear(created: false).ObjectState);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Disappear_carries_entity_type_3()
     {
         var usedUp = Ore(0);

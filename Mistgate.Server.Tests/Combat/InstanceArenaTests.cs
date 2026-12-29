@@ -7,7 +7,7 @@ namespace Mistgate.Server.Tests.Combat;
 /// <summary>INSTANCE_DUNGEON_SETTING.BossAppearPlayer1WarpXYZ as the boss arena anchor.</summary>
 public sealed class InstanceArenaTests
 {
-    [Fact]
+    [GameDataFact]
     public void Boss_arena_comes_from_the_cutscene_warp_spot()
     {
         var arena = InstanceSpawnGenerator.BossArena(TestServer.Data, 200400201);
@@ -17,7 +17,7 @@ public sealed class InstanceArenaTests
         Assert.Equal((-14700f, 810f), InstanceSpawnGenerator.ArenaBossSpot(arena.Value.Player1, arena.Value.Yaw));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Stages_without_a_warp_spot_have_no_arena()
     {
         Assert.Null(InstanceSpawnGenerator.BossArena(TestServer.Data, 200300000));

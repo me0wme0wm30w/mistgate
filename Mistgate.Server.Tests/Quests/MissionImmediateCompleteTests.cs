@@ -103,7 +103,7 @@ public sealed class MissionImmediateCompleteTests : IAsyncLifetime
             .SingleOrDefaultAsync(quest => quest.CharacterId == _client.CharacterId && quest.QuestIndex == questIndex))?.State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Instant_completion_of_a_mission_spends_its_proxy_orders_and_counts_the_use()
     {
         await GiveProxyOrdersAsync(3);
@@ -118,7 +118,7 @@ public sealed class MissionImmediateCompleteTests : IAsyncLifetime
         Assert.Equal(QuestState.Completed, await StateAsync(InstantMission));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Instant_completion_of_a_mission_sends_its_gold_and_items()
     {
         await GiveProxyOrdersAsync(1);
@@ -129,7 +129,7 @@ public sealed class MissionImmediateCompleteTests : IAsyncLifetime
         AssertRewardsSent();
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Handing_in_a_done_mission_sends_its_gold_and_items()
     {
         await _server.AddQuestAsync(_client.CharacterId, InstantMission, QuestState.Completable);
@@ -151,7 +151,7 @@ public sealed class MissionImmediateCompleteTests : IAsyncLifetime
         Assert.Contains(items.UpdateItems, item => item.ItemIndex == RewardItem);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Instant_completion_without_proxy_orders_is_refused()
     {
         await _server.AddQuestAsync(_client.CharacterId, InstantMission);
@@ -162,7 +162,7 @@ public sealed class MissionImmediateCompleteTests : IAsyncLifetime
         Assert.Equal(QuestState.InProgress, await StateAsync(InstantMission));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Instant_completion_past_the_daily_limit_is_refused_until_the_reset()
     {
         Assert.True(DailyLimit > 0);
@@ -178,7 +178,7 @@ public sealed class MissionImmediateCompleteTests : IAsyncLifetime
         Assert.Equal(QuestState.InProgress, await StateAsync(InstantMission));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Uses_before_the_daily_reset_no_longer_count_against_the_limit()
     {
         var lastReset = _server.Get<ResetClockRegistry>().LastDaily(UnixTime.Now);
@@ -192,7 +192,7 @@ public sealed class MissionImmediateCompleteTests : IAsyncLifetime
         Assert.Equal(1, reply.ImmediatelyCompleteCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_mission_without_instant_completion_is_refused()
     {
         await GiveProxyOrdersAsync(1);
@@ -204,7 +204,7 @@ public sealed class MissionImmediateCompleteTests : IAsyncLifetime
         Assert.Equal(QuestState.InProgress, await StateAsync(PlainMission));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_main_story_quest_cannot_be_completed_at_once()
     {
         await _server.AddQuestAsync(_client.CharacterId, MainQuest);
@@ -215,7 +215,7 @@ public sealed class MissionImmediateCompleteTests : IAsyncLifetime
         Assert.Equal(QuestState.InProgress, await StateAsync(MainQuest));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_mission_not_taken_cannot_be_completed_at_once()
     {
         await GiveProxyOrdersAsync(1);
@@ -226,7 +226,7 @@ public sealed class MissionImmediateCompleteTests : IAsyncLifetime
         Assert.Equal(1, await ProxyOrdersLeftAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_quest_list_carries_todays_mission_instant_completions()
     {
         await SetUsedAsync(3, UnixTime.Now);

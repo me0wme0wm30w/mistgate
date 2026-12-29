@@ -46,7 +46,7 @@ public sealed class ZoneChangeRegenTests : IAsyncLifetime
     private static CharacterStats Stats() =>
         new(1, 50, new Dictionary<int, long> { [StatusId.MaxHp] = 10_000, [StatusId.HpRecovery] = 100 }, 0);
 
-    [Fact]
+    [GameDataFact]
     public async Task Regeneration_goes_on_after_a_warp()
     {
         var before = await EnterAsync(FirstStage);
@@ -66,7 +66,7 @@ public sealed class ZoneChangeRegenTests : IAsyncLifetime
         Assert.Equal(SecondStage, Vitals.Find(_client.CharacterId)!.RageStageId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Leaving_the_game_stops_the_tracking()
     {
         var player = await EnterAsync(FirstStage);
@@ -78,7 +78,7 @@ public sealed class ZoneChangeRegenTests : IAsyncLifetime
         Assert.Null(Vitals.Find(_client.CharacterId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_warp_keeps_the_live_hp_of_a_damaged_player()
     {
         await _server.WithDbAsync(db => db.Characters

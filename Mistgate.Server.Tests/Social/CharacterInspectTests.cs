@@ -53,7 +53,7 @@ public sealed class CharacterInspectTests : IAsyncLifetime
         return info;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_inspected_characters_guild_grade_and_title_are_shown()
     {
         var viewer = await _server.CreateCharacterAsync();
@@ -68,7 +68,7 @@ public sealed class CharacterInspectTests : IAsyncLifetime
         Assert.Equal((GuildService.GradeVice, 4, "Scout"), (guildInfo.GuildMemberGrade, guildInfo.GuildLevel, guildInfo.GuildCustomTitle));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Mastery_total_and_great_building_steps_are_shown()
     {
         var viewer = await _server.CreateCharacterAsync();
@@ -90,7 +90,7 @@ public sealed class CharacterInspectTests : IAsyncLifetime
         Assert.Equal(((uint)Building, 6), (building.BuildingId, building.Level));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_application_to_the_viewers_guild_is_flagged()
     {
         var viewer = await _server.CreateCharacterAsync();
@@ -115,7 +115,7 @@ public sealed class CharacterInspectTests : IAsyncLifetime
         Assert.Null(info.GuildInfo);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Pets_jewels_potential_and_holy_stuff_are_shown()
     {
         var viewer = await _server.CreateCharacterAsync();
@@ -157,7 +157,7 @@ public sealed class CharacterInspectTests : IAsyncLifetime
         Assert.Equal((1u, 2u), (holy.PhaseGroupId, holy.Grade));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_guild_partner_is_shown()
     {
         var viewer = await _server.CreateCharacterAsync();

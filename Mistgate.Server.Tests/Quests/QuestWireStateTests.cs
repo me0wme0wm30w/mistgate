@@ -39,7 +39,7 @@ public sealed class QuestWireStateTests : IAsyncLifetime
     }
 
     // Row 1 running; row 1 done, waiting for the turn-in; row 2 (phasing) running; row 2 done.
-    [Theory]
+    [GameDataTheory]
     [InlineData(QuestState.InProgress, 0, 1, 0)]
     [InlineData(QuestState.Completable, 1, 1, 1)]
     [InlineData(QuestState.InProgress, 1, 2, 0)]
@@ -58,7 +58,7 @@ public sealed class QuestWireStateTests : IAsyncLifetime
         Assert.Equal(wireCount, wire.CurrentCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Completed_quest_is_sent_as_completed()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.MoveThenPhase, QuestState.Completed, 2);

@@ -33,7 +33,7 @@ public sealed class HttpGuestLoginTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _host.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_new_install_signs_in_as_guest_and_logs_in_again_with_its_device_and_token()
     {
         var signIn = await PostAsync("/auth/checkAuthVerify", new { Channel = "guest", DeviceID = "" });
@@ -51,7 +51,7 @@ public sealed class HttpGuestLoginTests : IAsyncLifetime
         Assert.True(relogin.GetProperty("isHumanVerified").GetBoolean());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Login_check_with_a_null_token_is_refused_not_failed()
     {
         var signIn = await PostAsync("/auth/checkAuthVerify", new { Channel = "guest", DeviceID = "" });
@@ -64,7 +64,7 @@ public sealed class HttpGuestLoginTests : IAsyncLifetime
         Assert.False((await response.Content.ReadFromJsonAsync<JsonElement>()).TryGetProperty("PlayerKey", out _));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Login_check_without_the_issued_token_sends_the_client_back_to_guest_sign_in()
     {
         var signIn = await PostAsync("/auth/checkAuthVerify", new { Channel = "guest", DeviceID = "" });
@@ -82,7 +82,7 @@ public sealed class HttpGuestLoginTests : IAsyncLifetime
         });
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData("test", "victim@example.com", "test:victim@example.com")]
     [InlineData("sdk1", "42", "sdk1:42")]
     [InlineData("recovered", "7", "recovered:7")]
@@ -99,7 +99,7 @@ public sealed class HttpGuestLoginTests : IAsyncLifetime
         Assert.NotEqual(victim.PlayerKey, PlayerKeyOf(byLoginCheck));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_provider_sign_in_that_cannot_be_verified_is_refused()
     {
         var accountsBefore = await _host.WithDbAsync(db => db.Accounts.CountAsync());

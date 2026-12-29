@@ -71,7 +71,7 @@ public sealed class SkillOwnershipTests : IAsyncLifetime
     }
 
     /// <summary>A learned skill (1102), the class's normal attack (10010) and evade (19010).</summary>
-    [Theory]
+    [GameDataTheory]
     [InlineData(1102)]
     [InlineData(10010)]
     [InlineData(19010)]
@@ -81,7 +81,7 @@ public sealed class SkillOwnershipTests : IAsyncLifetime
     }
 
     /// <summary>A skill not learned yet (1601), another class's normal attack (20010) and skill (2101).</summary>
-    [Theory]
+    [GameDataTheory]
     [InlineData(1601)]
     [InlineData(20010)]
     [InlineData(2101)]
@@ -91,7 +91,7 @@ public sealed class SkillOwnershipTests : IAsyncLifetime
     }
 
     /// <summary>Spinning Slash (1601) is a Warrior preset of the valley (PlayerSkill09, level 8), not learned here.</summary>
-    [Fact]
+    [GameDataFact]
     public async Task Dead_valley_presets_are_castable_in_the_valley_only()
     {
         Assert.Equal((int)PacketError.SkillNotLearn, await CastAsync(1601));

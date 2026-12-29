@@ -86,7 +86,7 @@ public sealed class DuelBlowTests : IAsyncLifetime
         Assert.Empty(loserClient.Received<_packet_game_client_die>(PacketType.GameClientDie));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_reflected_blow_leaves_the_attacking_duelist_at_one_hp_and_loses_it_the_duel()
     {
         var zone = new Zone(93_001, SafeStage);
@@ -106,7 +106,7 @@ public sealed class DuelBlowTests : IAsyncLifetime
         AssertDuelWon(victim, attacker, _firstClient);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Damage_over_time_from_the_duel_opponent_leaves_one_hp_and_decides_the_duel()
     {
         await _firstClient.EnterWorldAsync(FieldStage, 0, 0);
@@ -131,7 +131,7 @@ public sealed class DuelBlowTests : IAsyncLifetime
         AssertDuelWon(opponent, victim, _firstClient);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_death_to_the_duel_opponent_costs_no_death_penalty()
     {
         var zone = new Zone(93_003, PenaltyField);
@@ -148,7 +148,7 @@ public sealed class DuelBlowTests : IAsyncLifetime
         Assert.Empty(_firstClient.Received<GAME_CLIENT_DEATH_PENALTY_ADD>(PacketType.GameClientDeathPenaltyAdd));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_blow_that_decides_a_duel_is_not_reflected_back_to_its_winner()
     {
         var zone = new Zone(93_004, SafeStage);

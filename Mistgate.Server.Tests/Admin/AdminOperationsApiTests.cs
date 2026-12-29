@@ -34,7 +34,7 @@ public sealed class AdminOperationsApiTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _host.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task The_status_lists_the_worlds_and_the_node()
     {
         var status = await Owner.GetJsonAsync<AdminStatusView>("/admin/api/status");
@@ -47,7 +47,7 @@ public sealed class AdminOperationsApiTests : IAsyncLifetime
         Assert.False(maintenance.Stopping);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_notice_is_sent_now_and_a_scheduled_one_runs_when_due()
     {
         var now = await Owner.PostAsync("/admin/api/announcements", new { message = "Server event at 20:00", durationSeconds = 30 });
@@ -73,7 +73,7 @@ public sealed class AdminOperationsApiTests : IAsyncLifetime
         Assert.Empty(await Owner.GetJsonAsync<List<AdminScheduledNoticeView>>("/admin/api/announcements/scheduled"));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_world_boss_is_forced_up_once_and_sent_away()
     {
         var schedules = await Owner.GetJsonAsync<List<AdminBossScheduleView>>("/admin/api/world-bosses");
@@ -95,7 +95,7 @@ public sealed class AdminOperationsApiTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.NotFound, (await Owner.PostAsync("/admin/api/world-bosses/1/spawn")).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_guild_war_site_is_opened_now_and_handed_back_to_its_schedule()
     {
         var sites = await Owner.GetJsonAsync<List<AdminWarSiteView>>("/admin/api/guild-wars");
@@ -116,7 +116,7 @@ public sealed class AdminOperationsApiTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.BadRequest, (await Owner.PostAsync($"{path}/force", new { battleMinutes = 0 })).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Every_action_is_in_the_audit_log()
     {
         await Owner.PostAsync("/admin/api/announcements", new { message = "Audit me", durationSeconds = 5 });
@@ -127,7 +127,7 @@ public sealed class AdminOperationsApiTests : IAsyncLifetime
         Assert.Equal("owner", audit[0].Actor);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_openapi_document_describes_the_admin_api_only()
     {
         var response = await Owner.GetAsync("/admin/api/openapi/admin.json");

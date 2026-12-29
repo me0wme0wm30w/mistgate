@@ -2,6 +2,7 @@ using Mistgate.Domain.Growth;
 using Mistgate.Game.Costs;
 using Mistgate.Protocol;
 using Mistgate.Server.Handlers.Game.Item;
+using Mistgate.Server.Tests.Infrastructure;
 using Xunit;
 
 namespace Mistgate.Server.Tests.Items;
@@ -50,7 +51,7 @@ public sealed class LegacyTranscendenceTests : IAsyncLifetime
         return Assert.Single(replies);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_roll_in_the_destroy_band_destroys_the_item()
     {
         _bed.Script(0.6, 0.0);
@@ -62,7 +63,7 @@ public sealed class LegacyTranscendenceTests : IAsyncLifetime
         Assert.Empty(await _bed.BindingsAsync(BindingKind.MagicStone));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_success_raises_the_step_and_reports_the_item()
     {
         _bed.Script(0.0);
@@ -74,7 +75,7 @@ public sealed class LegacyTranscendenceTests : IAsyncLifetime
         Assert.Equal(1, await _bed.CountItemAsync(Stone));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_material_that_is_not_the_stone_is_refused_and_kept()
     {
         var junk = await _bed.SeedItemAsync(Junk, count: 5);
@@ -87,7 +88,7 @@ public sealed class LegacyTranscendenceTests : IAsyncLifetime
         Assert.Equal(2, await _bed.CountItemAsync(Stone));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_locked_item_is_not_enhanced()
     {
         await _bed.Server.WithDbAsync(async db =>

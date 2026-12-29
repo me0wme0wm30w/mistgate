@@ -43,7 +43,7 @@ public sealed class QuestTriggerTests : IAsyncLifetime
         return row!;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_level_row_completes_once_the_character_reaches_the_level()
     {
         if (OneRowQuest(row => row.IsLevel && row.MissionTarget > 1) is not { } levelQuest) return;
@@ -55,7 +55,7 @@ public sealed class QuestTriggerTests : IAsyncLifetime
         Assert.Equal(QuestState.Completable, (await QuestAsync(client, quest)).State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_level_row_stays_open_one_level_short()
     {
         if (OneRowQuest(row => row.IsLevel && row.MissionTarget > 1) is not { } levelQuest) return;
@@ -68,7 +68,7 @@ public sealed class QuestTriggerTests : IAsyncLifetime
         Assert.Empty(client.Sent);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_gather_row_counts_its_own_object_only()
     {
         var gatherQuest = OneRowQuest(row => row.Type == QuestMissionType.ObjectQuestItemGet && row.MissionTarget > 0);
@@ -87,7 +87,7 @@ public sealed class QuestTriggerTests : IAsyncLifetime
         Assert.Equal(1, (await QuestAsync(client, quest)).CurrentCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_script_row_completes_on_the_quest_action_of_its_type()
     {
         if (OneRowQuest(row => row.Type == QuestMissionType.ScriptPlay) is not { } scriptQuest) return;
@@ -100,7 +100,7 @@ public sealed class QuestTriggerTests : IAsyncLifetime
         Assert.Equal(QuestState.Completable, (await QuestAsync(client, quest)).State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_script_row_ignores_a_quest_action_of_another_type()
     {
         if (OneRowQuest(row => row.Type == QuestMissionType.ScriptPlay) is not { } scriptQuest) return;
@@ -113,7 +113,7 @@ public sealed class QuestTriggerTests : IAsyncLifetime
         Assert.Equal(QuestState.InProgress, (await QuestAsync(client, quest)).State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_tracker_report_completes_the_whole_row_at_once()
     {
         if (OneRowQuest(row => row.CompletesOnTracker && row.Count > 1) is not { } trackerQuest) return;
@@ -128,7 +128,7 @@ public sealed class QuestTriggerTests : IAsyncLifetime
         Assert.Equal((QuestState.Completable, mission.Count), (row.State, row.CurrentCount));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_tracker_report_for_another_target_is_ignored()
     {
         if (OneRowQuest(row => row.CompletesOnTracker && row.MissionTarget > 0) is not { } trackerQuest) return;
@@ -142,7 +142,7 @@ public sealed class QuestTriggerTests : IAsyncLifetime
         Assert.Equal((QuestState.InProgress, 0), await StateAsync(client, quest));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Finishing_a_quest_counts_for_the_rows_waiting_on_it()
     {
         var waiting = OneRowQuest(row =>
@@ -159,7 +159,7 @@ public sealed class QuestTriggerTests : IAsyncLifetime
         Assert.Equal(QuestState.Completable, (await QuestAsync(client, quest)).State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Progress_of_zero_still_counts_one()
     {
         if (TestServer.Quests.Get(StoryQuests.KillThree) is not { } killQuest) return;

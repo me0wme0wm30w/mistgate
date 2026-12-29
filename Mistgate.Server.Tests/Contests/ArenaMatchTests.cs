@@ -73,7 +73,7 @@ public sealed class ArenaMatchTests : IAsyncLifetime
         return _server.Get<PlayerDeathRegistry>().PlayerDiedAsync(zone, fallen, EntityTypes.User, (ulong)killer.CharacterId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_single_match_is_won_by_the_team_left_standing()
     {
         if (!_populated) return;
@@ -119,7 +119,7 @@ public sealed class ArenaMatchTests : IAsyncLifetime
         Assert.Equal(0, _server.Get<PartyRegistry>().Of(_alpha.CharacterId)!.ContestUid);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Best_of_three_plays_on_and_a_round_out_of_time_goes_to_the_team_with_more_standing()
     {
         if (!_populated) return;
@@ -147,7 +147,7 @@ public sealed class ArenaMatchTests : IAsyncLifetime
         Assert.Equal(1, await CounterAsync(_server, _alpha.CharacterId, Losses));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fallen_fighter_stays_down_until_the_next_round()
     {
         if (!_populated) return;
@@ -171,7 +171,7 @@ public sealed class ArenaMatchTests : IAsyncLifetime
         Assert.Equal((1u, 1u, 1u, 2u), (alive.ATeamAliveCount, alive.BTeamAliveCount, alive.ATeamCount, alive.BTeamCount));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fallen_arena_fighter_cannot_be_revived_by_a_teammate_before_the_next_round()
     {
         if (!_populated) return;
@@ -190,7 +190,7 @@ public sealed class ArenaMatchTests : IAsyncLifetime
         Assert.Equal(0, Player(gamma).Hp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fighter_who_leaves_loses_the_match_and_counts_nothing()
     {
         if (!_populated) return;
@@ -209,7 +209,7 @@ public sealed class ArenaMatchTests : IAsyncLifetime
             Assert.Equal((0, 1, 0), await records.TotalsAsync(_beta.CharacterId)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_round_out_of_time_with_equal_teams_standing_is_drawn_and_so_is_the_match()
     {
         if (!_populated) return;
@@ -223,7 +223,7 @@ public sealed class ArenaMatchTests : IAsyncLifetime
             await CounterAsync(_server, _alpha.CharacterId, Losses), await CounterAsync(_server, _alpha.CharacterId, Finished)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_running_match_survives_a_restart()
     {
         if (!_populated) return;

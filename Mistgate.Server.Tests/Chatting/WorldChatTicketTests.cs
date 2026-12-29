@@ -45,7 +45,7 @@ public sealed class WorldChatTicketTests : IAsyncLifetime
     private _stack_item_info SentStack() =>
         _client.Received<_packet_s_change_item_stack>(PacketType.GameClientChangeItemStack).Single().ItemInfo;
 
-    [Fact]
+    [GameDataFact]
     public async Task A_world_chat_line_sends_the_ticket_left()
     {
         var ticket = await GiveAsync(Ticket, 3);
@@ -60,7 +60,7 @@ public sealed class WorldChatTicketTests : IAsyncLifetime
         Assert.Equal(((ulong)ticket.Id, 2), (stack.Itemuid, stack.Itemcount));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Sharing_an_item_on_the_world_channel_sends_the_last_ticket_as_used_up()
     {
         var ticket = await GiveAsync(Ticket, 1);

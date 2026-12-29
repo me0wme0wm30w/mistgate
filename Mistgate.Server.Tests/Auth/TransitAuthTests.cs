@@ -41,7 +41,7 @@ public sealed class TransitAuthTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_return_without_the_held_key_is_refused()
     {
         var bare = await ReturnAuthAsync("");
@@ -53,7 +53,7 @@ public sealed class TransitAuthTests : IAsyncLifetime
         Assert.Null(transitOnly.Session.AccountId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_return_with_the_held_key_comes_home()
     {
         await IssueTransitAsync(TransServerType.Return);
@@ -64,13 +64,13 @@ public sealed class TransitAuthTests : IAsyncLifetime
         Assert.Equal(_accountId, client.Session.AccountId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_return_after_a_restart_needs_only_the_held_key()
     {
         Assert.Equal(0, Result(await ReturnAuthAsync(_heldKey)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_arrival_needs_its_transit_and_the_held_key()
     {
         var noTransit = await ArrivalAuthAsync(_heldKey);
@@ -84,7 +84,7 @@ public sealed class TransitAuthTests : IAsyncLifetime
         Assert.Equal(VisitedWorld, arrived.Session.WorldId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_banned_account_is_refused()
     {
         await IssueTransitAsync(TransServerType.Expedition);
@@ -99,7 +99,7 @@ public sealed class TransitAuthTests : IAsyncLifetime
         Assert.Equal((int)PacketError.AuthAccountBlock, Result(await ReturnAuthAsync(_heldKey)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_draining_server_refuses_trans_server_logins()
     {
         await IssueTransitAsync(TransServerType.Expedition);

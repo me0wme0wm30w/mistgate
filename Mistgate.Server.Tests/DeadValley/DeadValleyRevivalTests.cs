@@ -55,7 +55,7 @@ public sealed class DeadValleyRevivalTests : IAsyncLifetime
         return Assert.Single(_reviver.Received<GAME_CLIENT_ONE_USER_REBIRTH>(PacketType.GameClientOneUserRebirth));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Reviving_yourself_is_refused_and_scores_nothing()
     {
         if (!_populated) return;
@@ -69,7 +69,7 @@ public sealed class DeadValleyRevivalTests : IAsyncLifetime
         Assert.Equal(0, Battles.Fighter(reviver.CharacterId)!.Score);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Reviving_an_enemy_fighter_is_refused_and_scores_nothing()
     {
         if (!_populated) return;
@@ -84,7 +84,7 @@ public sealed class DeadValleyRevivalTests : IAsyncLifetime
         Assert.Equal(0, Battles.Fighter(reviver.CharacterId)!.Score);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Reviving_a_teammate_scores_the_revival()
     {
         if (!_populated) return;

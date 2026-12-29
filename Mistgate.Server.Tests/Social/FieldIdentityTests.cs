@@ -53,7 +53,7 @@ public sealed class FieldIdentityTests : IAsyncLifetime
         });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Entering_the_field_shows_the_guild_plate_and_the_shown_titles_in_the_appear()
     {
         var client = _server.Connect(await _server.CreateCharacterAsync());
@@ -74,7 +74,7 @@ public sealed class FieldIdentityTests : IAsyncLifetime
         Assert.Equal(("Hunter", TitleId, TitleBg), (appear.CustomTitle, appear.EndlessTitleId, appear.EndlessTitleBg));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_hidden_custom_title_is_not_in_the_appear()
     {
         var client = _server.Connect(await _server.CreateCharacterAsync());
@@ -90,7 +90,7 @@ public sealed class FieldIdentityTests : IAsyncLifetime
         Assert.Equal("", Live(client).ToAppear().CustomTitle);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Joining_and_leaving_a_guild_updates_the_plate_and_tells_the_players_around()
     {
         var (watched, watcher) = await TwoPlayersSideBySideAsync();
@@ -110,7 +110,7 @@ public sealed class FieldIdentityTests : IAsyncLifetime
             PacketType.GameClientGuildMemberLeaveFieldBroadcast));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_new_endless_title_is_broadcast_to_the_players_around_and_kept_for_later_appears()
     {
         var (watched, watcher) = await TwoPlayersSideBySideAsync();

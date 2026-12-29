@@ -37,7 +37,7 @@ public sealed class ReconnectRefusalTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_valid_key_resumes_the_session()
     {
         var client = await ReconnectAsync();
@@ -46,7 +46,7 @@ public sealed class ReconnectRefusalTests : IAsyncLifetime
         Assert.Equal(_characterId, client.Session.CharacterId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_key_handed_out_on_a_visited_world_resumes_the_session()
     {
         var visitedWorld = _server.Get<ServerConfig>().ConquerWorldId;
@@ -58,7 +58,7 @@ public sealed class ReconnectRefusalTests : IAsyncLifetime
         Assert.Equal(_accountId, client.Session.AccountId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_banned_account_is_refused()
     {
         await UpdateAccountAsync(account => account.BannedUntil = DateTime.UtcNow.AddHours(1));
@@ -66,7 +66,7 @@ public sealed class ReconnectRefusalTests : IAsyncLifetime
         Assert.Equal((int)PacketError.AuthAccountBlock, RefusalOf(await ReconnectAsync()));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_draining_server_drops_reconnects_without_an_answer_so_the_client_retries()
     {
         await _server.Get<ServerDrainRegistry>().BeginAsync();
@@ -78,7 +78,7 @@ public sealed class ReconnectRefusalTests : IAsyncLifetime
         Assert.Null(client.Session.AccountId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_key_handed_out_before_a_kick_no_longer_reconnects()
     {
         await UpdateAccountAsync(account => account.KeysRevokedAt = DateTime.UtcNow);
@@ -86,7 +86,7 @@ public sealed class ReconnectRefusalTests : IAsyncLifetime
         Assert.Equal((int)PacketError.LoginReconnectWrongAuthkeyUser, RefusalOf(await ReconnectAsync()));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_banned_account_is_not_brought_back_into_the_world_by_the_sync()
     {
         var client = await ReconnectAsync();
@@ -99,7 +99,7 @@ public sealed class ReconnectRefusalTests : IAsyncLifetime
         Assert.True(client.Session.CloseRequested);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_kick_after_the_reconnect_keeps_the_sync_from_bringing_the_character_back()
     {
         var client = await ReconnectAsync();

@@ -20,7 +20,7 @@ public sealed class GameSettingsCommitTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_slow_commit_does_not_undo_a_change_committed_meanwhile()
     {
         await using var database = await ScratchDatabase.CreateAsync();

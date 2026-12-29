@@ -25,7 +25,7 @@ public sealed partial class AdminUiHostingTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _host.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task The_panel_answers_loopback_clients_and_sends_signed_out_ones_to_sign_in()
     {
         var anonymous = _host.NewClient();
@@ -45,7 +45,7 @@ public sealed partial class AdminUiHostingTests : IAsyncLifetime
         Assert.Contains("Dashboard", await dashboard.Content.ReadAsStringAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Remote_clients_get_nothing_unless_remote_access_is_allowed()
     {
         var remote = _host.NewClient();
@@ -59,14 +59,14 @@ public sealed partial class AdminUiHostingTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.OK, (await remote.GetAsync("/admin/login")).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Panel_pages_exist_only_under_admin_and_unknown_panel_paths_are_not_found()
     {
         Assert.Equal(HttpStatusCode.NotFound, (await _host.Client.GetAsync("/login")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await _host.Client.GetAsync("/admin/no-such-page")).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_page_beyond_the_role_sends_the_admin_to_the_notice()
     {
         var viewer = await _host.Client.CreateAndSignInAsync(_host, "watcher", AdminRole.Viewer);
@@ -78,7 +78,7 @@ public sealed partial class AdminUiHostingTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.OK, (await viewer.GetAsync("/admin/settings")).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_sign_in_form_starts_a_session()
     {
         using var http = _host.App.GetTestClient();

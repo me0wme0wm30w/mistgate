@@ -50,7 +50,7 @@ public sealed class WantedFameTests : IAsyncLifetime
 
     private WantedRulesRegistry Rules => _server.Get<WantedRulesRegistry>();
 
-    [Fact]
+    [GameDataFact]
     public void Each_grade_pays_its_table_reputation_to_the_bounty_fame_quest()
     {
         Assert.Equal(DefeatUsersQuest, Rules.FameQuestId);
@@ -58,7 +58,7 @@ public sealed class WantedFameTests : IAsyncLifetime
         Assert.Equal(20, Rules.FamePointsAt(-600));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_wanted_list_shows_the_reputation_of_the_target_grade()
     {
         await CreateProfilesAsync(targetAlignment: -600);
@@ -71,7 +71,7 @@ public sealed class WantedFameTests : IAsyncLifetime
         Assert.Equal(Rules.FamePoints(3), poster.FramPoint);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Defeating_a_bounty_target_earns_the_hunter_its_reputation()
     {
         await CreateProfilesAsync(targetAlignment: 0);
@@ -98,7 +98,7 @@ public sealed class WantedFameTests : IAsyncLifetime
         Assert.True(rank.Score >= (ulong)points);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_target_of_a_grade_without_reputation_earns_none()
     {
         await CreateProfilesAsync(targetAlignment: 5500);
@@ -111,7 +111,7 @@ public sealed class WantedFameTests : IAsyncLifetime
         Assert.Empty(await _server.WithDbAsync(db => db.Set<CharacterFameScore>().AsNoTracking().ToListAsync()));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Awards_to_one_hunter_at_the_same_time_all_count()
     {
         await CreateProfilesAsync(targetAlignment: 0);
@@ -132,7 +132,7 @@ public sealed class WantedFameTests : IAsyncLifetime
         Assert.Equal(Awards * Points, stored.Score);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_wanted_player_killed_by_its_own_effect_keeps_its_bounty()
     {
         await CreateProfilesAsync(targetAlignment: 0);

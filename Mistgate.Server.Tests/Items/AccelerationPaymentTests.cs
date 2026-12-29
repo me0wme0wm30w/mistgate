@@ -96,7 +96,7 @@ public sealed class AccelerationPaymentTests : IAsyncLifetime
         return endsAt - building.UpgradeEndAt;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_unsealing_slot_is_not_accelerated_with_another_currency()
     {
         if (!TablesLoaded()) return;
@@ -108,7 +108,7 @@ public sealed class AccelerationPaymentTests : IAsyncLifetime
         Assert.Equal(1000, await MoneyAsync(MoneyId.Copper));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_unsealing_slot_is_accelerated_with_its_own_currency()
     {
         if (!TablesLoaded()) return;
@@ -120,7 +120,7 @@ public sealed class AccelerationPaymentTests : IAsyncLifetime
         Assert.Equal(940, await MoneyAsync(MoneyId.Gold));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_building_upgrade_is_not_accelerated_with_an_item_that_is_no_acceleration_item()
     {
         if (!TablesLoaded()) return;
@@ -128,7 +128,7 @@ public sealed class AccelerationPaymentTests : IAsyncLifetime
         Assert.Equal(0, await AccelerateBuildingAsync(Junk, 100_000));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_acceleration_item_cuts_its_own_time_whatever_the_request_asks()
     {
         if (!TablesLoaded()) return;

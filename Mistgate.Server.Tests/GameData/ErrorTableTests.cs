@@ -47,7 +47,7 @@ public sealed class ErrorTableTests
         PacketError.AuthErrorServerChecking,
     };
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(PacketError.DbNotData)]
     [InlineData(PacketError.DbDuplicateData)]
     [InlineData(PacketError.DbDeadlock)]
@@ -62,7 +62,7 @@ public sealed class ErrorTableTests
         Assert.True(ErrorClasses.IsCritical((int)code));
     }
 
-    [Theory]
+    [GameDataTheory]
     [MemberData(nameof(ItemOpsRefusals))]
     public void Item_growth_refusals_are_notices(int code)
     {
@@ -77,7 +77,7 @@ public sealed class ErrorTableTests
         Assert.Equal(codes.Length, codes.Distinct().Count());
     }
 
-    [Theory]
+    [GameDataTheory]
     [MemberData(nameof(ReplyRefusals))]
     public void Reply_refusals_are_notices(PacketError code)
     {

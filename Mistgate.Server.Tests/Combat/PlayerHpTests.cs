@@ -37,7 +37,7 @@ public sealed class PlayerHpTests : IAsyncLifetime
         MaxHp = maxHp,
     };
 
-    [Fact]
+    [GameDataFact]
     public void A_heal_never_raises_a_player_at_zero_hp_but_a_set_does()
     {
         var player = NewPlayer(0, 1000);
@@ -48,7 +48,7 @@ public sealed class PlayerHpTests : IAsyncLifetime
         Assert.Equal(1000, player.Hp);
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_heal_stops_at_the_max_hp()
     {
         var player = NewPlayer(900, 1000);
@@ -56,7 +56,7 @@ public sealed class PlayerHpTests : IAsyncLifetime
         Assert.Equal(1000, player.Heal(500));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Heals_and_blows_landing_together_lose_no_update()
     {
         var player = NewPlayer(5000, 10_000);
@@ -76,7 +76,7 @@ public sealed class PlayerHpTests : IAsyncLifetime
         Assert.Equal(5000, player.Hp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_phasing_monster_hit_does_not_raise_a_player_at_zero_hp()
     {
         await _client.EnterWorldAsync(FieldStage, 0, 0);

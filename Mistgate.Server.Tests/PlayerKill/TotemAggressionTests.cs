@@ -72,7 +72,7 @@ public sealed class TotemAggressionTests : IAsyncLifetime
             await db.SaveChangesAsync();
         });
 
-    [Fact]
+    [GameDataFact]
     public async Task A_debuffing_totem_marks_its_owner_as_aggressor()
     {
         var zone = new Zone(92_001, PvpField);

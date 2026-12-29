@@ -34,7 +34,7 @@ public sealed class ProgressionServiceTests : IAsyncLifetime
         return level;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Exp_below_the_next_level_accumulates_and_is_reported_as_a_gain()
     {
         var client = _server.Connect(await _server.CreateCharacterAsync(Warrior));
@@ -49,7 +49,7 @@ public sealed class ProgressionServiceTests : IAsyncLifetime
         Assert.Empty(client.Received<GAME_CLIENT_LEVEL_UP>(PacketType.GameClientLevelUp));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Exp_carries_over_several_levels_and_keeps_the_rest()
     {
         var client = _server.Connect(await _server.CreateCharacterAsync(Warrior));
@@ -63,7 +63,7 @@ public sealed class ProgressionServiceTests : IAsyncLifetime
         Assert.Equal((3, 5UL), (levelUp.Level, levelUp.Exp));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_operator_level_cap_stops_levels_and_exp_at_the_caps_requirement()
     {
         await using var capped = await TestServer.StartAsync(new ServerConfig { LevelCap = 3 });
@@ -78,7 +78,7 @@ public sealed class ProgressionServiceTests : IAsyncLifetime
         Assert.Equal(ReqLevel1 + ReqLevel2 + ReqLevel3, gain.Exp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task No_exp_changes_nothing_and_sends_nothing()
     {
         var client = _server.Connect(await _server.CreateCharacterAsync(Warrior));

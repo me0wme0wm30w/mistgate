@@ -32,7 +32,7 @@ public sealed class RageRegenTests : IAsyncLifetime
 
     private RageRulesRegistry Rules => _server.Get<RageRulesRegistry>();
 
-    [Fact]
+    [GameDataFact]
     public void The_class_table_gives_the_gauge_and_its_recovery()
     {
         var row = TestServer.Data.Table("CLASS").Find("ClassId", Warrior)!;
@@ -44,7 +44,7 @@ public sealed class RageRegenTests : IAsyncLifetime
         Assert.True(rule.PerTick > 0);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Rage_stats_add_to_the_class_values()
     {
         var plain = Rules.For(Warrior, FieldStage);
@@ -54,7 +54,7 @@ public sealed class RageRegenTests : IAsyncLifetime
         Assert.Equal(plain.RecoveryRatio - 75, slowed.RecoveryRatio);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Dead_valley_uses_its_own_class_values()
     {
         var valley = _server.Get<DeadValleyRulesRegistry>();
@@ -71,7 +71,7 @@ public sealed class RageRegenTests : IAsyncLifetime
         Assert.Equal(row.Int("MaxRagePerRecovery"), rule.RecoveryRatio);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_living_player_recovers_rage_every_tick_and_is_told()
     {
         await _client.EnterWorldAsync(FieldStage, 0, 0);
@@ -91,7 +91,7 @@ public sealed class RageRegenTests : IAsyncLifetime
         Assert.Equal((uint)perTick, change.Rage);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Entering_and_leaving_dead_valley_switches_the_rage_rule()
     {
         var valley = _server.Get<DeadValleyRulesRegistry>();

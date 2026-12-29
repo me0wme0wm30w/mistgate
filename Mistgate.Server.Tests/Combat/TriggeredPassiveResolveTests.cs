@@ -68,7 +68,7 @@ public sealed class TriggeredPassiveResolveTests
 
     private static MonsterEntity Monster() => TestMonsters.Entity(TestMonsters.Template(maxHp: 1_000_000));
 
-    [Fact]
+    [GameDataFact]
     public void A_crit_damage_passive_doubles_the_crit_hit()
     {
         var doubleCrit = Passive(204033, PassiveCondition.OnCritAttack, 0, (59, 10000));
@@ -81,7 +81,7 @@ public sealed class TriggeredPassiveResolveTests
         Assert.InRange(boosted.Roll.Damage, baseline.Roll.Damage * 2 - 1, baseline.Roll.Damage * 2 + 1);
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_crit_passive_does_not_fire_on_a_plain_hit()
     {
         var doubleCrit = Passive(204033, PassiveCondition.OnCritAttack, 0, (59, 10000));
@@ -92,7 +92,7 @@ public sealed class TriggeredPassiveResolveTests
         Assert.Empty(hit.Procs);
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_target_buff_passive_turns_the_hit_into_a_bash_with_its_bash_damage()
     {
         var whenDazed = Passive(611111, PassiveCondition.OnAttackTargetBuff, 10010, (57, 1500));
@@ -110,7 +110,7 @@ public sealed class TriggeredPassiveResolveTests
         Assert.Empty(notDazed.Procs);
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_skill_hit_on_a_target_carrying_its_smite_buff_is_a_bash()
     {
         // Splitting Slash (1104) bashes a Dazed (10010) target.
@@ -125,7 +125,7 @@ public sealed class TriggeredPassiveResolveTests
         Assert.DoesNotContain(plain.Procs, passive => passive.PassiveId == 706005);
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_all_skills_bash_state_makes_every_hit_a_bash()
     {
         var strike = Strike([]) with { AllSkillsBash = true };
@@ -135,7 +135,7 @@ public sealed class TriggeredPassiveResolveTests
         Assert.True(hit.Bash);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Skill_only_passives_take_part_in_their_trigger_attack_only()
     {
         // SKILL_SPECIAL_ABILITY: skill 1102 levels 1..4, attack 110202 -> on-attack passive 600101.
@@ -149,7 +149,7 @@ public sealed class TriggeredPassiveResolveTests
         Assert.DoesNotContain(onOther.Procs, passive => passive.PassiveId == 600101);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Kill_passives_fire_on_the_kill_only()
     {
         var onKill = Passive(800001, PassiveCondition.OnKill) with { CoolTimeSeconds = 30 };

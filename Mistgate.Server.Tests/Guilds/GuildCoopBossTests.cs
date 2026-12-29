@@ -26,7 +26,7 @@ public sealed class GuildCoopBossTests : IAsyncLifetime
 
     private CoopBossDef Boss => _server.Get<GuildCoopMissionRegistry>().Bosses.OrderBy(boss => boss.GroupId).First();
 
-    [Fact]
+    [GameDataFact]
     public void Each_group_boss_stands_on_its_stage_marker_with_rewards()
     {
         Assert.All(_server.Get<GuildCoopMissionRegistry>().Bosses, boss =>
@@ -37,7 +37,7 @@ public sealed class GuildCoopBossTests : IAsyncLifetime
         });
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(1, 10013, 2242f, -2400f, 1020f)] // [Spawn Point] Spiked Mace General
     [InlineData(6, 10063, -1106f, 2833f, 2f)] // [Spawn Point] Hoary Lance General
     public void The_boss_appears_on_its_stage_spawn_point(int groupId, int stageId, float x, float y, float z)
@@ -48,7 +48,7 @@ public sealed class GuildCoopBossTests : IAsyncLifetime
         Assert.Equal((stageId, x, y, z), (point.StageId, point.X, point.Y, point.Z));
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_summon_object_stands_on_the_boss_stage()
     {
         var spawns = _server.Get<WorldObjectRegistry>().SpawnsFor(Boss.StageId);
@@ -56,7 +56,7 @@ public sealed class GuildCoopBossTests : IAsyncLifetime
         Assert.Contains(spawns, spawn => spawn.ObjectId == Boss.ObjectId && spawn.X == Boss.X && spawn.Y == Boss.Y);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Without_an_unused_summon_the_object_refuses()
     {
         var (player, zone, _) = await SummonerAsync(summons: 0);
@@ -66,7 +66,7 @@ public sealed class GuildCoopBossTests : IAsyncLifetime
         Assert.Equal(PacketError.GuildCoopMissionObjectNotExistBossCount, refusal);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_member_without_the_summon_authority_is_refused()
     {
         var (player, zone, _) = await SummonerAsync(summons: 1, grade: GuildService.GradeMember);
@@ -76,7 +76,7 @@ public sealed class GuildCoopBossTests : IAsyncLifetime
         Assert.Equal(PacketError.GuildCoopMissionObjectErrorMemberAuthorityNotExist, refusal);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Summoning_spends_the_summon_and_brings_the_boss_once()
     {
         var (player, zone, guildId) = await SummonerAsync(summons: 1);
@@ -91,7 +91,7 @@ public sealed class GuildCoopBossTests : IAsyncLifetime
         Assert.Equal(PacketError.GuildCoopMissionObjectAlreadyMonsterSpawned, again);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Killing_the_boss_mails_the_guild_and_mvp_rewards()
     {
         var (player, zone, guildId) = await SummonerAsync(summons: 1);
@@ -116,7 +116,7 @@ public sealed class GuildCoopBossTests : IAsyncLifetime
         Assert.Null(_server.Get<GuildCoopBossRegistry>().OfGuild(guildId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_boss_whose_time_is_up_leaves()
     {
         var (player, zone, guildId) = await SummonerAsync(summons: 1);

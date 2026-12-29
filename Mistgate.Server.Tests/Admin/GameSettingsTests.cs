@@ -27,7 +27,7 @@ public sealed class GameSettingsTests : IAsyncLifetime
 
     private ServerConfig Config => _server.Get<ServerConfig>();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_live_setting_applies_at_once_and_survives_a_restart()
     {
         var change = await SetAsync("ExpRatePercent", 250);
@@ -46,7 +46,7 @@ public sealed class GameSettingsTests : IAsyncLifetime
         Assert.Equal(250, restarted.Get<ServerConfig>().ExpRatePercent);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_state_shows_official_default_file_value_override_and_effective_value()
     {
         await SetAsync("PkAggressorSeconds", 120);
@@ -59,7 +59,7 @@ public sealed class GameSettingsTests : IAsyncLifetime
         Assert.Equal(120, state.Effective.GetInt32());
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData("PkAggressorSeconds", "0")]
     [InlineData("PkAggressorSeconds", "\"ten\"")]
     [InlineData("PkAggressorSeconds", "1.5")]
@@ -80,7 +80,7 @@ public sealed class GameSettingsTests : IAsyncLifetime
         Assert.Null(_server.Get<GameSettingsRegistry>().State(key)!.Override);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_unknown_or_infrastructure_key_is_not_a_setting()
     {
         var change = await SetAsync("HttpPort", 9999);
@@ -89,7 +89,7 @@ public sealed class GameSettingsTests : IAsyncLifetime
         Assert.Equal(8080, Config.HttpPort);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_restart_setting_is_stored_but_waits_for_the_next_start()
     {
         var change = await SetAsync("SiegeReadyMinutes", 20);
@@ -109,7 +109,7 @@ public sealed class GameSettingsTests : IAsyncLifetime
         Assert.False(restarted.Get<GameSettingsRegistry>().State("SiegeReadyMinutes")!.RestartPending);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_reset_puts_the_file_value_back()
     {
         await SetAsync("PkAggressorSeconds", 300);
@@ -122,7 +122,7 @@ public sealed class GameSettingsTests : IAsyncLifetime
         Assert.Null(reset.After!.Override);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Cached_game_rules_pick_up_a_live_change()
     {
         Assert.Empty(_server.Get<ContentLockRegistry>().Locks);
@@ -138,7 +138,7 @@ public sealed class GameSettingsTests : IAsyncLifetime
         Assert.True(_server.Get<CombatConstantsRegistry>().Current.MonsterKillFloor);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Every_catalog_entry_maps_to_a_server_setting_and_a_valid_default()
     {
         var states = _server.Get<GameSettingsRegistry>().States();

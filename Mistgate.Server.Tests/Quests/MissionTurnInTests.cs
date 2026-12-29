@@ -45,7 +45,7 @@ public sealed class MissionTurnInTests : IAsyncLifetime
         Assert.DoesNotContain(_client.Received<_packet_s_endQuest>(PacketType.GameClientEndQuest), end => end.Result == 0);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Ending_an_unfinished_mission_is_refused()
     {
         await _client.SendAsync<EndQuestHandler>(new _packet_c_endQuest { QuestIndex = Mission });
@@ -53,7 +53,7 @@ public sealed class MissionTurnInTests : IAsyncLifetime
         await AssertUnfinishedAsync();
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Completing_an_unfinished_mission_is_refused()
     {
         await _client.SendAsync<CompleteQuestHandler>(new _packet_c_completeQuest { QuestIndex = Mission });
@@ -61,7 +61,7 @@ public sealed class MissionTurnInTests : IAsyncLifetime
         await AssertUnfinishedAsync();
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_mission_whose_objective_is_done_is_handed_in()
     {
         await _client.RunAsync<QuestService>((quests, ctx) => quests.MarkCompletableAsync(ctx, _client.CharacterId, Mission));

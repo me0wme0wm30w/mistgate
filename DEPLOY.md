@@ -28,6 +28,7 @@ Folder layout used by the defaults:
 /opt/mistgate/
   server/                     this repo
     .env                      from .env.example
+    appsettings.local.json    from Mistgate.Server/appsettings.local.example.json
     secrets/db_password
     secrets/auth.secret
     Mistgate.Server/GameData/tables/    *.csv
@@ -57,6 +58,10 @@ chmod 644 secrets/db_password secrets/auth.secret             # readable by post
   Changing this file later does not change the password inside an existing database. To change it, run `ALTER USER mistgate PASSWORD '...'` and then update the file.
 - **`auth.secret`** must hold exactly 32 bytes (`Mistgate:AuthSecretPath`). The server refuses to start if it does not.
   To keep the tickets of an existing install valid, copy its `Mistgate.Server/auth.secret` here instead.
+- **`appsettings.local.json`** (next to `.env`, or `MISTGATE_LOCAL_SETTINGS`) holds the client-specific settings
+  (`ClientVersions`, `BootstrapFieldPrefix`, `PatchRootUrl`, `PatchSubPath`, updater). It is mounted read-only into the
+  container, and compose refuses to start without it. Create it from `Mistgate.Server/appsettings.local.example.json`
+  ([docs/setup.md](docs/setup.md), section 4) and make it readable by UID 1654 (`chmod 644`).
 - Other server settings are environment variables of the `server` service: `Mistgate__<Key>`, for example `Mistgate__LevelCap: "120"`.
   Gameplay values (rates, level cap, schedules, PK and boss timings...) can instead be changed live from the admin panel
   (section 12); the full list, with what needs a restart, is in [docs/settings.md](docs/settings.md).
@@ -69,7 +74,8 @@ Never put passwords in `.env`, in the compose files or in the image.
 
 ```sh
 docker compose up -d --build
-docker compose logs -f server     # expect "database: Postgres", "warm-up: ..." and "http: N endpoint classes"
+docker compose run --rm --no-deps server check    # the startup checklist; exit code 0 = ready
+docker compose logs -f server     # expect "database: Postgres", "readiness: ...", "warm-up: ..." and "http: N endpoint classes"
 ```
 
 On every start the server applies its PostgreSQL migrations (`Mistgate.Persistence.Postgres/Migrations`).

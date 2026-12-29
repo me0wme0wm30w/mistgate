@@ -77,7 +77,7 @@ public sealed class RewardGrantTests : IAsyncLifetime
             .SumAsync(item => item.StackCount));
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(1, false)]
     [InlineData(MoneyId.Copper, true)]
     [InlineData(99_999, true)]
@@ -88,7 +88,7 @@ public sealed class RewardGrantTests : IAsyncLifetime
         Assert.Equal(isMoney, RewardService.IsMoney(id));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Money_grants_add_up_in_the_balance_and_in_the_granted_list()
     {
         var bag = await GrantAsync((MoneyId.Copper, 300), (MoneyId.Copper, 200));
@@ -98,7 +98,7 @@ public sealed class RewardGrantTests : IAsyncLifetime
         Assert.Equal(500, bag.Costs[MoneyId.Copper].CurrentValue);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Stackable_grants_in_one_request_share_one_stack()
     {
         if (!TablesLoaded()) return;
@@ -110,7 +110,7 @@ public sealed class RewardGrantTests : IAsyncLifetime
         Assert.Equal(7, Assert.Single(bag.Granted).Itemcount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Non_stackable_grants_are_capped_at_one_hundred_units()
     {
         if (!TablesLoaded()) return;
@@ -120,7 +120,7 @@ public sealed class RewardGrantTests : IAsyncLifetime
         Assert.Equal(100, await CountOfAsync(Equipment));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task With_a_full_bag_equipment_is_mailed_instead()
     {
         if (!TablesLoaded()) return;
@@ -134,7 +134,7 @@ public sealed class RewardGrantTests : IAsyncLifetime
         Assert.Equal((Equipment, 2), (mailed.Itemindex, mailed.Itemcount));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task With_one_slot_left_only_the_overflow_is_mailed()
     {
         if (!TablesLoaded()) return;
@@ -147,7 +147,7 @@ public sealed class RewardGrantTests : IAsyncLifetime
         Assert.Equal(2, Assert.Single(bag.Mailed).Itemcount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task With_a_full_bag_a_stack_already_owned_still_grows()
     {
         if (!TablesLoaded()) return;
@@ -161,7 +161,7 @@ public sealed class RewardGrantTests : IAsyncLifetime
         Assert.Equal(6, await CountOfAsync(Stackable));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task With_a_full_bag_a_new_stack_is_mailed_and_not_reported_as_granted()
     {
         if (!TablesLoaded()) return;
@@ -175,7 +175,7 @@ public sealed class RewardGrantTests : IAsyncLifetime
         Assert.Empty(bag.Granted);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Bag_full_items_arrive_by_system_mail_after_the_save()
     {
         if (!TablesLoaded()) return;
@@ -189,7 +189,7 @@ public sealed class RewardGrantTests : IAsyncLifetime
         Assert.Equal((Equipment, 2L), (attachment.Index, attachment.Count));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Without_the_mail_on_full_bag_setting_the_bag_has_no_limit()
     {
         if (!TablesLoaded()) return;

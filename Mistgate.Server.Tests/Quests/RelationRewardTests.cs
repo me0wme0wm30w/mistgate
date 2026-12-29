@@ -102,7 +102,7 @@ public sealed class RelationRewardTests : IAsyncLifetime
         Assert.Equal(QuestState.Completed, (await _server.QuestAsync(_client.CharacterId, relationId))!.State);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Every_relation_quest_is_a_quest_with_its_steps()
     {
         var relations = TestServer.Data.Table("QUEST_RELATION").Rows.GroupBy(row => row.Int("RelationId")).ToList();
@@ -116,7 +116,7 @@ public sealed class RelationRewardTests : IAsyncLifetime
         });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_relation_quest_waits_for_the_one_that_opens_it()
     {
         Assert.False(await AcceptAsync(RelationIds[1]));
@@ -127,7 +127,7 @@ public sealed class RelationRewardTests : IAsyncLifetime
         Assert.True(await AcceptAsync(RelationIds[1]));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_relation_quest_reports_its_current_step_after_a_relog()
     {
         const int stepsDone = 3;
@@ -153,7 +153,7 @@ public sealed class RelationRewardTests : IAsyncLifetime
         Assert.Equal(stepsDone + 1, echoed.State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_unfinished_episode_pays_nothing()
     {
         Assert.True(await AcceptAsync(RelationIds[0]));
@@ -165,7 +165,7 @@ public sealed class RelationRewardTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(EpisodeCounter));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_finished_episode_pays_and_counts_once()
     {
         foreach (var relationId in RelationIds)

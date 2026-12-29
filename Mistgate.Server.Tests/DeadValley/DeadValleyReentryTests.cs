@@ -80,7 +80,7 @@ public sealed class DeadValleyReentryTests : IAsyncLifetime
         return log;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Entering_again_after_the_battle_ended_finishes_it_and_joins_a_running_battle()
     {
         if (!_populated) return;
@@ -101,7 +101,7 @@ public sealed class DeadValleyReentryTests : IAsyncLifetime
         Assert.NotNull(Battles.Fighter(_first.CharacterId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fighter_finished_while_away_gets_its_result_on_its_live_session()
     {
         if (!_populated) return;
@@ -122,7 +122,7 @@ public sealed class DeadValleyReentryTests : IAsyncLifetime
         Assert.Single(_first.Received<GAME_CLIENT_DEADVALLEY_BATTLE_RESULT>(PacketType.GameClientDeadvalleyBattleResult));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fighter_finished_while_offline_has_its_stay_ended_and_is_moved_out_of_the_valley()
     {
         if (!_populated) return;

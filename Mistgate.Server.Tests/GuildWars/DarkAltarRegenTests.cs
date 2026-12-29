@@ -68,7 +68,7 @@ public sealed class DarkAltarRegenTests : IAsyncLifetime
         return info;
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_destroyed_altar_comes_back_on_the_regeneration_day_and_time()
     {
         if (Altar is not { } altar) return;
@@ -79,7 +79,7 @@ public sealed class DarkAltarRegenTests : IAsyncLifetime
         Assert.Equal(Utc(2022, 8, 4, 21, 50), DarkAltarRegen.At(schedule, altar, Utc(2022, 7, 7, 22, 30)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_destroyed_altar_shows_its_regeneration_and_opens_no_battle()
     {
         if (Altar is null) return;
@@ -98,7 +98,7 @@ public sealed class DarkAltarRegenTests : IAsyncLifetime
         Assert.DoesNotContain(opened, battle => battle.WorldId == worldId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_altar_that_held_has_no_regeneration()
     {
         if (Altar is null) return;

@@ -16,7 +16,7 @@ public sealed class SiegeEveCalendarTests
         return new DateTimeOffset(year, month, day, hour, minute, 0, TimeSpan.Zero).ToUnixTimeSeconds();
     }
 
-    [Fact]
+    [GameDataFact]
     public void Events_follow_the_table_days_of_the_running_cycle_and_the_open_ended_one_lasts_until_the_battle_ends()
     {
         if (TestServer.Data.Table("GUILD_WAR_SIEGE").Find("SiegeId", SiegeId) is not { } siege) return;
@@ -37,7 +37,7 @@ public sealed class SiegeEveCalendarTests
         Assert.Equal((ulong)Utc(2021, 11, 28, 23), cheering.EndTime);
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_next_cycle_brings_new_windows()
     {
         if (TestServer.Data.Table("GUILD_WAR_SIEGE").Find("SiegeId", SiegeId) is not { } siege) return;
@@ -49,7 +49,7 @@ public sealed class SiegeEveCalendarTests
         Assert.Equal((ulong)Utc(2021, 12, 20), item.StartTime);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_event_list_is_pushed_when_a_window_opens_or_closes()
     {
         if (TestServer.Data.Table("GUILD_WAR_SIEGE").Find("SiegeId", SiegeId) is null) return;

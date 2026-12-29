@@ -46,7 +46,7 @@ public sealed class PartyMemberNotifyTests : IAsyncLifetime
 
     private PlayerEntity Player(TestClient client) => _server.Get<WorldService>().Find(client.CharacterId)!;
 
-    [Fact]
+    [GameDataFact]
     public async Task A_member_dying_is_shown_to_the_party()
     {
         var member = Player(_member);
@@ -59,7 +59,7 @@ public sealed class PartyMemberNotifyTests : IAsyncLifetime
         Assert.Empty(_member.Received<_packet_s_notify_party_member_alive>(PacketType.GameClientNotifyPartyMemberAlive));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_member_reaching_a_new_level_is_shown_to_the_party()
     {
         await _member.RunAsync<ProgressionService>((progression, ctx) =>
@@ -71,7 +71,7 @@ public sealed class PartyMemberNotifyTests : IAsyncLifetime
         Assert.Empty(_member.Received<_packet_s_notify_partymember_info_update>(PacketType.GameClientNotifyPartymemberInfoUpdate));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_member_moving_to_another_stage_is_shown_to_the_party()
     {
         await _member.EnterWorldAsync(OtherStage, 0, 0, level: 10);
@@ -81,7 +81,7 @@ public sealed class PartyMemberNotifyTests : IAsyncLifetime
         Assert.Equal((_member.CharacterId, OtherStage), (update.UpdatePartymemberId, update.Stageid));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_member_s_bars_reach_the_party_in_its_instance()
     {
         var world = _server.Get<WorldService>();
@@ -101,7 +101,7 @@ public sealed class PartyMemberNotifyTests : IAsyncLifetime
         Assert.Empty(_member.Received<_packet_s_sync_party_member_info>(PacketType.GameClientSyncPartyMemberInfoInStage));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_member_s_bars_skip_the_members_in_another_zone()
     {
         await _mate.EnterWorldAsync(OtherStage, 0, 0, level: 10);

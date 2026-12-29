@@ -28,7 +28,7 @@ public sealed class AdminShutdownTests
 
     private static readonly TimeSpan DrainTime = TimeSpan.FromSeconds(2);
 
-    [Fact]
+    [GameDataFact]
     public async Task Panel_connections_open_or_reopened_during_the_drain_do_not_hold_up_the_stop()
     {
         var drain = new SlowDrain(DrainTime);

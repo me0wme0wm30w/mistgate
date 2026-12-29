@@ -80,7 +80,7 @@ public sealed class TradeCurrencyTests : IAsyncLifetime
         return client.Received<GAME_CLIENT_REGISTER_TRADE_ITEM>(PacketType.GameClientRegisterTradeItem).Single().Result;
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(MoneyId.Copper)]
     [InlineData(MoneyId.Darksteel)]
     [InlineData(Tradable)]
@@ -95,7 +95,7 @@ public sealed class TradeCurrencyTests : IAsyncLifetime
         Assert.Equal(0, await _server.WithDbAsync(db => db.Set<TradeListing>().CountAsync()));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_listing_priced_in_an_exchange_currency_is_registered()
     {
         if (!TablesLoaded()) return;
@@ -105,7 +105,7 @@ public sealed class TradeCurrencyTests : IAsyncLifetime
         Assert.Equal(0, await RegisterAsync(stack, TradeCurrency));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_stored_listing_in_a_currency_the_exchange_does_not_use_cannot_be_bought()
     {
         if (!TablesLoaded()) return;

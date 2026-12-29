@@ -85,7 +85,7 @@ public sealed class PlunderInfoTests : IAsyncLifetime
         return Assert.Single(client.Received<WORLD_CLIENT_ACK_PLUNDER_INFO>(PacketType.WorldClientAckPlunderInfo));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_attacker_sees_the_total_and_its_own_guilds_share()
     {
         OpenPlunder();
@@ -97,7 +97,7 @@ public sealed class PlunderInfoTests : IAsyncLifetime
         Assert.Equal(100, reply.BlackIronPlunderCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_defender_sees_the_total_and_no_share_of_its_own()
     {
         OpenPlunder();
@@ -109,7 +109,7 @@ public sealed class PlunderInfoTests : IAsyncLifetime
         Assert.Equal(0, reply.BlackIronPlunderCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_player_without_a_guild_sees_only_the_total()
     {
         OpenPlunder();
@@ -121,7 +121,7 @@ public sealed class PlunderInfoTests : IAsyncLifetime
         Assert.Equal(0, reply.BlackIronPlunderCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Without_a_running_plunder_the_channel_is_closed_and_nothing_was_taken()
     {
         var client = _server.Connect(await MasterOfAsync(_firstAttacker));

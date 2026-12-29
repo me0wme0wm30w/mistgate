@@ -62,7 +62,7 @@ public sealed class SublimationTests : IAsyncLifetime
         return Assert.Single(_bed.Client.Received<GAME_CLIENT_MAKE_LOFTY>(PacketType.GameClientMakeLofty));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_success_uses_up_all_three_materials_and_the_price_and_grants_a_mythic_treasure()
     {
         var materials = await SeedMaterialsAsync();
@@ -91,7 +91,7 @@ public sealed class SublimationTests : IAsyncLifetime
         Assert.Contains(reply.UpdateItems, item => item.ItemUid == reply.LoftyItemUid);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_failure_takes_the_side_materials_and_the_price_and_returns_the_center_material_unchanged()
     {
         var materials = await SeedMaterialsAsync(tranceStep: 3);
@@ -115,7 +115,7 @@ public sealed class SublimationTests : IAsyncLifetime
         Assert.Equal(1, await _bed.PlayDataAsync(RecipeAttempts));
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(0, false)]
     [InlineData(7, true)]
     public async Task The_success_rate_is_the_sum_of_the_materials_rates_by_special_enhancement_step(int step, bool succeeds)
@@ -132,7 +132,7 @@ public sealed class SublimationTests : IAsyncLifetime
         Assert.Equal((int)expected, reply.LoftyResult);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Matching_materials_raise_the_weight_of_their_mythic_counterpart()
     {
         var rewards = _bed.Server.Get<SublimationRegistry>().Rewards(Recipe);
@@ -156,7 +156,7 @@ public sealed class SublimationTests : IAsyncLifetime
         Assert.Equal(FavouredReward, useId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Without_the_price_nothing_is_used_up_and_nothing_counts()
     {
         var materials = await SeedMaterialsAsync();
@@ -174,7 +174,7 @@ public sealed class SublimationTests : IAsyncLifetime
         Assert.Equal(0, await _bed.PlayDataAsync(RecipeAttempts));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Materials_of_another_grade_are_refused()
     {
         var materials = await SeedMaterialsAsync(itemIndex: EpicTreasure);
@@ -186,7 +186,7 @@ public sealed class SublimationTests : IAsyncLifetime
         Assert.Equal(DarksteelCost, await _bed.CurrencyAsync(MoneyId.Darksteel));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Two_materials_are_not_enough()
     {
         var materials = await SeedMaterialsAsync();
@@ -197,7 +197,7 @@ public sealed class SublimationTests : IAsyncLifetime
         Assert.Equal((int)PacketError.ItemDiffMaterialCount, reply.Result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_spirit_treasure_worn_by_a_spirit_cannot_be_a_material()
     {
         var materials = await SeedMaterialsAsync();
@@ -209,7 +209,7 @@ public sealed class SublimationTests : IAsyncLifetime
         Assert.Equal((int)PacketError.ItemEquipNotUseMeterial, reply.Result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_altar_only_works_in_its_stage()
     {
         var materials = await SeedMaterialsAsync();

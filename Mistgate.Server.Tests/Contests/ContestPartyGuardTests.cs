@@ -47,7 +47,7 @@ public sealed class ContestPartyGuardTests : IAsyncLifetime
     private static int PartyError(TestClient client) =>
         client.Received<_packet_s_party_error>(PacketType.GameClientPartyError).Select(error => error.PartyErrorId).LastOrDefault();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_contest_party_keeps_its_type_while_its_match_runs()
     {
         if (!_populated) return;
@@ -62,7 +62,7 @@ public sealed class ContestPartyGuardTests : IAsyncLifetime
         Assert.Equal(PartyCapacity.BattleFieldStageType, party.Attribute.PartyStageType);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_party_holding_more_members_than_the_new_type_allows_keeps_its_type()
     {
         if (!_populated) return;
@@ -82,7 +82,7 @@ public sealed class ContestPartyGuardTests : IAsyncLifetime
         Assert.Equal(PartyCapacity.BattleFieldStageType, party.Attribute.PartyStageType);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_ordinary_dungeon_admits_no_more_than_its_capacity()
     {
         if (!_populated) return;

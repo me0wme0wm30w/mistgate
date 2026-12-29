@@ -3,6 +3,7 @@ using Mistgate.Game.Costs;
 using Mistgate.Game.Items.Transcendence;
 using Mistgate.Protocol;
 using Mistgate.Server.Handlers.Game.Item;
+using Mistgate.Server.Tests.Infrastructure;
 using Xunit;
 
 namespace Mistgate.Server.Tests.Items;
@@ -52,7 +53,7 @@ public sealed class MysticalPieceSpecialEnhancementTests : IAsyncLifetime
         return Assert.Single(replies);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_success_raises_the_step_pays_the_price_and_adds_the_step_stats()
     {
         var statBefore = await _bed.StatusAsync(Status);
@@ -69,7 +70,7 @@ public sealed class MysticalPieceSpecialEnhancementTests : IAsyncLifetime
         Assert.Equal(statBefore + StepOneValue, await _bed.StatusAsync(Status));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_failure_keeps_the_piece_as_it_was()
     {
         _bed.Script(0.8);
@@ -81,7 +82,7 @@ public sealed class MysticalPieceSpecialEnhancementTests : IAsyncLifetime
         Assert.Equal(1, await _bed.CountItemAsync(Stone));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_great_failure_destroys_the_piece_takes_it_out_of_its_deck_and_leaves_pieces()
     {
         _bed.Script(0.6, 0.0);
@@ -95,7 +96,7 @@ public sealed class MysticalPieceSpecialEnhancementTests : IAsyncLifetime
         Assert.True(await _bed.CountItemAsync(TreasureShard) > 0);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_piece_at_the_last_step_cannot_go_further()
     {
         await _bed.SetTranceStepAsync(_piece, 7);

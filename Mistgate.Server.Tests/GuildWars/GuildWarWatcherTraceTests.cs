@@ -64,7 +64,7 @@ public sealed class GuildWarWatcherTraceTests : IAsyncLifetime
         return Assert.Single(updates).SiegeWatcherTraceUserInfo;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_traced_fighter_position_is_pushed_while_alive_on_the_battlefield()
     {
         Traces.Track(_watcher.CharacterId, _target.CharacterId, _battle);
@@ -77,7 +77,7 @@ public sealed class GuildWarWatcherTraceTests : IAsyncLifetime
         Assert.Equal(_target.CharacterId, Traces.TargetOf(_watcher.CharacterId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_trace_ends_when_the_fighter_dies()
     {
         Traces.Track(_watcher.CharacterId, _target.CharacterId, _battle);
@@ -89,7 +89,7 @@ public sealed class GuildWarWatcherTraceTests : IAsyncLifetime
         Assert.Null(Traces.TargetOf(_watcher.CharacterId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_trace_ends_when_the_battle_is_over()
     {
         Traces.Track(_watcher.CharacterId, _target.CharacterId, _battle);
@@ -101,7 +101,7 @@ public sealed class GuildWarWatcherTraceTests : IAsyncLifetime
         Assert.Null(Traces.TargetOf(_watcher.CharacterId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Switching_target_while_the_old_trace_ends_keeps_the_new_trace()
     {
         var watcher = _server.Get<WorldService>().Find(_watcher.CharacterId)!;
@@ -127,7 +127,7 @@ public sealed class GuildWarWatcherTraceTests : IAsyncLifetime
         }
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_stopped_trace_sends_nothing()
     {
         Traces.Track(_watcher.CharacterId, _target.CharacterId, _battle);

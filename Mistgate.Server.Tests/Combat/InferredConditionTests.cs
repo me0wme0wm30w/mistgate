@@ -39,7 +39,7 @@ public sealed class InferredConditionTests
         Assert.False(PassiveProcs.MatchesAttack(third, Hit));
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_back_attack_passive_needs_the_attacker_behind_the_target()
     {
         var back = Row(641053);
@@ -54,7 +54,7 @@ public sealed class InferredConditionTests
         Assert.True(AttackConditions.IsBehind(0, 0, 90, 0, -100));
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_controlled_target_passive_needs_its_crowd_control_type()
     {
         var whenStunned = Row(610923);
@@ -65,7 +65,7 @@ public sealed class InferredConditionTests
         Assert.False(PassiveProcs.MatchesAttack(whenStunned, Hit));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Boss_and_monster_passives_split_by_monster_grade()
     {
         var onBosses = Row(620344);
@@ -78,7 +78,7 @@ public sealed class InferredConditionTests
         Assert.False(PassiveProcs.MatchesAttack(onMonsters, Hit with { TargetIsCharacter = true }));
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_buff_category_passive_reads_the_target_buff_categories()
     {
         var onBlinded = Row(204030);
@@ -118,7 +118,7 @@ public sealed class InferredConditionTests
         Assert.True(PassiveProcs.MatchesAttack(characterTwo, twoStacks with { TargetIsCharacter = true }));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Own_buff_passives_read_the_attacker_buffs()
     {
         var whileSilenced = Row(611036);
@@ -130,7 +130,7 @@ public sealed class InferredConditionTests
         Assert.False(PassiveProcs.MatchesAttack(fifthStack, Hit with { OwnBuffs = Buffs((60107, 4)) }));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Damage_dealt_passives_steal_life_on_every_hit()
     {
         var drain = Row(651101);
@@ -139,7 +139,7 @@ public sealed class InferredConditionTests
         Assert.Equal(1.0, PassiveProcs.LifeSteal([drain]));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Character_kills_join_the_kill_family_and_death_delay_stays_unhandled()
     {
         Assert.True(PassiveProcs.IsCharacterKill(Row(151129)));
@@ -147,7 +147,7 @@ public sealed class InferredConditionTests
         Assert.False(PassiveProcs.IsFatalDamage(Row(131226)));
     }
 
-    [Fact]
+    [GameDataFact]
     public void On_use_passives_follow_ultimates_crowd_control_and_own_buffs()
     {
         var plain = new SkillUseTrigger(false, 0, BuffPicture.Empty);

@@ -20,7 +20,7 @@ public sealed class AdminUiMaintenanceTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _ui.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task The_stop_needs_the_typed_phrase()
     {
         var page = _ui.Render<MaintenancePage>();

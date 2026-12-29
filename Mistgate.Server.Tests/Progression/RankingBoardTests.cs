@@ -56,7 +56,7 @@ public sealed class RankingBoardTests : IAsyncLifetime
         return board.RankingInfo.Select(row => row.CharacterUid).ToList();
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_class_power_board_ranks_only_that_class()
     {
         var strongWarrior = await CharacterAsync(Warrior, 10, 900);
@@ -76,7 +76,7 @@ public sealed class RankingBoardTests : IAsyncLifetime
         Assert.Equal(3u, allInfo.Myrank);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_level_board_ranks_by_level_not_power()
     {
         var high = await CharacterAsync(Warrior, 30, 100);
@@ -88,7 +88,7 @@ public sealed class RankingBoardTests : IAsyncLifetime
         Assert.Equal((2u, 5u), (info.Myrank, info.CurrentValue));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_clan_board_ranks_clans_by_their_members_power()
     {
         var a1 = await CharacterAsync(Warrior, 10, 400);
@@ -117,7 +117,7 @@ public sealed class RankingBoardTests : IAsyncLifetime
         Assert.Equal((2u, 700u), (info.Myrank, info.CurrentValue));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_category_without_a_kept_score_has_an_empty_board_and_no_rank()
     {
         var me = await CharacterAsync(Warrior, 10, 400);

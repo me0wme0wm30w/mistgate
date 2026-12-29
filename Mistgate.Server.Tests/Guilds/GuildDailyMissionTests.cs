@@ -31,7 +31,7 @@ public sealed class GuildDailyMissionTests : IAsyncLifetime
         .OrderBy(mission => mission.MissionId)
         .First();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_gather_of_the_mission_type_counts_and_is_pushed()
     {
         var client = await MemberAsync();
@@ -44,7 +44,7 @@ public sealed class GuildDailyMissionTests : IAsyncLifetime
         Assert.Contains(pushed[^1].GuildDailyMissionInfos, info => info.Index == GatherMission.MissionId && info.Count == 1);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_character_without_a_guild_counts_nothing()
     {
         var characterId = await _server.CreateCharacterAsync();
@@ -55,7 +55,7 @@ public sealed class GuildDailyMissionTests : IAsyncLifetime
         Assert.Null(await RowAsync(characterId, GatherMission.MissionId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Turning_in_a_finished_mission_pays_member_and_guild_once()
     {
         var client = await MemberAsync();

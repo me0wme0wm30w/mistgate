@@ -43,7 +43,7 @@ public sealed class ArenaEntryTests : IAsyncLifetime
 
     private ArenaMatchRegistry Matches => _server.Get<ArenaMatchRegistry>();
 
-    [Fact]
+    [GameDataFact]
     public async Task The_field_is_read_from_its_table_row_and_stage_timers()
     {
         if (!_populated) return;
@@ -57,7 +57,7 @@ public sealed class ArenaEntryTests : IAsyncLifetime
         Assert.Equal((80, 100_000L, ArenaTickets), (field.EnterLevel, field.MinCombatPoint, field.TicketType));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_match_starts_with_both_teams_and_costs_every_member_one_entry()
     {
         if (!_populated) return;
@@ -77,7 +77,7 @@ public sealed class ArenaEntryTests : IAsyncLifetime
         Assert.Equal(9, await TicketsAsync(_server, _rival.CharacterId, ArenaTickets));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_party_with_one_team_only_cannot_start()
     {
         if (!_populated) return;
@@ -89,7 +89,7 @@ public sealed class ArenaEntryTests : IAsyncLifetime
         Assert.Null(Matches.Of(_leader.CharacterId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Only_the_leader_of_an_arena_party_starts_a_match()
     {
         if (!_populated) return;
@@ -108,7 +108,7 @@ public sealed class ArenaEntryTests : IAsyncLifetime
         Assert.Equal((int)PacketError.PartyEnterFailNotBattleField, StartError(plain));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_member_short_of_power_score_or_entries_stops_the_match_and_nobody_pays()
     {
         if (!_populated) return;
@@ -139,7 +139,7 @@ public sealed class ArenaEntryTests : IAsyncLifetime
         Assert.Null(Matches.Of(_leader.CharacterId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Teams_are_fixed_and_the_party_closed_while_its_match_runs()
     {
         if (!_populated) return;

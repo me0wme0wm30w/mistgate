@@ -30,7 +30,7 @@ public sealed class CashbagReceivePushTests : IAsyncLifetime
 
     private static bool TablesLoaded() => TestServer.Data.Table("UI_SHOP_GOODS").Find("GoodsId", GoodsId) is not null;
 
-    [Fact]
+    [GameDataFact]
     public async Task A_received_entry_pushes_its_new_item_as_an_item_update()
     {
         if (!TablesLoaded()) return;

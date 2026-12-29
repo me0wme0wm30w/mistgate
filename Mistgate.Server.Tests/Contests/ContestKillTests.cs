@@ -48,7 +48,7 @@ public sealed class ContestKillTests : IAsyncLifetime
 
     private PlayerEntity Player(TestClient client) => _server.Get<WorldService>().Find(client.CharacterId)!;
 
-    [Fact]
+    [GameDataFact]
     public async Task A_kill_inside_a_team_fight_pays_no_bounty_and_counts_no_player_kill()
     {
         if (!_populated) return;

@@ -12,6 +12,12 @@ services:
       - pak_key
     volumes: !override
       - ${MISTGATE_GAMEDATA_DIR:-./Mistgate.Server/GameData}:/app/GameData
+      - type: bind
+        source: ${MISTGATE_LOCAL_SETTINGS:-./appsettings.local.json}
+        target: /app/appsettings.local.json
+        read_only: true
+        bind:
+          create_host_path: false
 
 secrets:
   pak_key:

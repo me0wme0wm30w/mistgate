@@ -23,7 +23,7 @@ public sealed class AdminAuthTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _host.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task The_setup_token_creates_the_first_owner_once()
     {
         Assert.True((await Owner.GetJsonAsync<AdminSetupState>("/admin/api/auth/setup")).SetupRequired);
@@ -43,7 +43,7 @@ public sealed class AdminAuthTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.Conflict, again.StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Sign_in_needs_the_right_password_and_sign_out_ends_the_session()
     {
         await Owner.SetupOwnerAsync();
@@ -59,7 +59,7 @@ public sealed class AdminAuthTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.Unauthorized, (await other.GetAsync("/admin/api/status")).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_failed_sign_in_with_an_overlong_username_is_audited_within_the_column_limits()
     {
         await Owner.SetupOwnerAsync();
@@ -76,7 +76,7 @@ public sealed class AdminAuthTests : IAsyncLifetime
         Assert.InRange(entry.Target.Length, 1, AdminAuditEntry.MaxTargetLength);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Roles_gate_reading_player_actions_and_settings()
     {
         await Owner.SetupOwnerAsync();
@@ -96,7 +96,7 @@ public sealed class AdminAuthTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.OK, (await Owner.PutAsync("/admin/api/settings/ExpRatePercent", setting)).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_password_change_ends_the_other_sessions()
     {
         await Owner.SetupOwnerAsync();
@@ -112,7 +112,7 @@ public sealed class AdminAuthTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.OK, (await second.LoginAsync("owner", "a brand new password")).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Sign_in_attempts_are_rate_limited_per_address()
     {
         await Owner.SetupOwnerAsync();
@@ -129,7 +129,7 @@ public sealed class AdminAuthTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.OK, (await _host.NewClient().LoginAsync("owner")).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_last_enabled_owner_stays_and_nobody_removes_themselves()
     {
         await Owner.SetupOwnerAsync();
@@ -142,7 +142,7 @@ public sealed class AdminAuthTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.Conflict, delete.StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_disabled_account_loses_its_session()
     {
         await Owner.SetupOwnerAsync();

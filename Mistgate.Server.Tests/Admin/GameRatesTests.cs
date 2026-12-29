@@ -9,7 +9,7 @@ namespace Mistgate.Server.Tests.Admin;
 /// <summary>The operator drop rates scale monster loot: 0 % drops nothing, 100 % is the table.</summary>
 public sealed class GameRatesTests
 {
-    [Fact]
+    [GameDataFact]
     public async Task Zero_rates_drop_neither_items_nor_currency()
     {
         await using var server = await TestServer.StartAsync(new ServerConfig { DropRatePercent = 0, MoneyDropRatePercent = 0 });
@@ -28,7 +28,7 @@ public sealed class GameRatesTests
         }
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Official_rates_drop_from_the_tables()
     {
         await using var server = await TestServer.StartAsync();

@@ -25,7 +25,7 @@ public sealed class CharacterRefusalTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task Renaming_to_a_name_in_use_answers_name_in_use_and_keeps_the_name()
     {
         var other = await _server.CharacterAsync(await _server.CreateCharacterAsync());
@@ -38,7 +38,7 @@ public sealed class CharacterRefusalTests : IAsyncLifetime
         Assert.Equal(before, (await _server.CharacterAsync(_client.CharacterId)).Name);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Renaming_to_an_empty_name_answers_the_name_length_rule()
     {
         var result = await RenameAsync("   ");
@@ -47,7 +47,7 @@ public sealed class CharacterRefusalTests : IAsyncLifetime
         ErrorClasses.AssertNotice(result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_quick_slot_outside_the_bar_answers_wrong_quick_slot()
     {
         var request = new CLIENT_GAME_QUICKSLOT_UPDATE { SlotIndex = QuickslotUpdateHandler.MaxSlots, ItemIndex = 1 };
@@ -59,7 +59,7 @@ public sealed class CharacterRefusalTests : IAsyncLifetime
         ErrorClasses.AssertNotice(reply.Result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_empty_appearance_change_answers_invalid_customization()
     {
         await _client.SendAsync<CustomizeChangeHandler>(new CLIENT_GAME_CUSTOMIZE_CHANGE());
@@ -69,7 +69,7 @@ public sealed class CharacterRefusalTests : IAsyncLifetime
         ErrorClasses.AssertNotice(reply.Result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Locking_an_item_the_bag_does_not_hold_answers_item_not_found()
     {
         await _client.SendAsync<ChangeItemLockHandler>(new CLIENT_GAME_CHANGE_ITEM_LOCK { ItemUid = 987654321, IsLock = true });

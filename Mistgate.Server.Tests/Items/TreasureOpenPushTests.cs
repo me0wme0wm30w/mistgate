@@ -17,7 +17,7 @@ public sealed class TreasureOpenPushTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _bed.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_new_reward_item_is_pushed_as_an_item_update()
     {
         var row = TestServer.Data.Table("GREAT_BUILDING_TREASURE").Rows

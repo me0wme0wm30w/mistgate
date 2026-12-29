@@ -4,6 +4,7 @@ using Mistgate.Game.Items.Transcendence;
 using Mistgate.Game.Stats;
 using Mistgate.Protocol;
 using Mistgate.Server.Handlers.Game.Pet;
+using Mistgate.Server.Tests.Infrastructure;
 using Xunit;
 
 namespace Mistgate.Server.Tests.Items;
@@ -83,7 +84,7 @@ public sealed class SpiritTreasureTranceTests : IAsyncLifetime
         return value;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_success_raises_the_step_pays_the_price_counts_and_adds_the_step_stats()
     {
         await PayableAsync();
@@ -107,7 +108,7 @@ public sealed class SpiritTreasureTranceTests : IAsyncLifetime
         Assert.Equal(0, await _bed.PlayDataAsync(Failures));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_failure_keeps_the_treasure_as_it_was_but_still_costs_and_counts()
     {
         await PayableAsync();
@@ -123,7 +124,7 @@ public sealed class SpiritTreasureTranceTests : IAsyncLifetime
         Assert.Equal(1, await _bed.PlayDataAsync(Failures));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_great_failure_destroys_the_treasure_frees_its_slot_and_leaves_pieces()
     {
         await PayableAsync();
@@ -146,7 +147,7 @@ public sealed class SpiritTreasureTranceTests : IAsyncLifetime
         Assert.Equal(0, await _bed.PlayDataAsync(Successes));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_booster_is_used_up_and_turns_a_roll_above_the_base_rate_into_a_success()
     {
         await PayableAsync(booster: true);
@@ -158,7 +159,7 @@ public sealed class SpiritTreasureTranceTests : IAsyncLifetime
         Assert.Equal(0, await _bed.CountItemAsync(Booster));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Without_the_stone_nothing_is_paid_and_nothing_counts()
     {
         await _bed.SeedCurrencyAsync(MoneyId.Darksteel, 1000000);
@@ -173,7 +174,7 @@ public sealed class SpiritTreasureTranceTests : IAsyncLifetime
         Assert.Equal(0, await _bed.PlayDataAsync(Attempts));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_treasure_at_the_last_step_cannot_go_further()
     {
         await _bed.Server.WithDbAsync(async db =>
@@ -191,7 +192,7 @@ public sealed class SpiritTreasureTranceTests : IAsyncLifetime
         Assert.Equal(0, await _bed.PlayDataAsync(Attempts));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_stone_stack_the_client_names_is_used_first()
     {
         var olderStack = await _bed.SeedItemAsync(Stone);
@@ -213,7 +214,7 @@ public sealed class SpiritTreasureTranceTests : IAsyncLifetime
         Assert.NotNull(await _bed.ItemAsync(olderStack));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_treasure_not_in_the_named_slot_is_refused()
     {
         await PayableAsync();

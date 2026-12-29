@@ -99,7 +99,7 @@ public sealed class ItemOpsServiceTests : IAsyncLifetime
         return result;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Stackable_items_granted_in_one_operation_merge_into_one_stack()
     {
         await _client.RunAsync<ItemOpsService>(async (itemOps, _) =>
@@ -116,7 +116,7 @@ public sealed class ItemOpsServiceTests : IAsyncLifetime
         Assert.Equal(7, stack.StackCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Stackable_items_merge_into_the_stack_already_owned()
     {
         await SeedAsync(Stackable, 5);
@@ -131,7 +131,7 @@ public sealed class ItemOpsServiceTests : IAsyncLifetime
         Assert.Equal(7, stack.StackCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Non_stackable_items_become_one_row_per_unit()
     {
         await _client.RunAsync<ItemOpsService>(async (ops, _) =>
@@ -145,7 +145,7 @@ public sealed class ItemOpsServiceTests : IAsyncLifetime
         Assert.All(items, item => Assert.Equal(1, item.StackCount));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Unknown_items_are_not_granted()
     {
         await _client.RunAsync<ItemOpsService>(async (itemOps, _) =>
@@ -159,7 +159,7 @@ public sealed class ItemOpsServiceTests : IAsyncLifetime
         Assert.Empty(await ItemsAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Consumption_spans_stacks_and_deletes_the_emptied_one()
     {
         var first = await SeedAsync(Stackable, 2);
@@ -176,7 +176,7 @@ public sealed class ItemOpsServiceTests : IAsyncLifetime
         Assert.DoesNotContain(await ItemsAsync(), item => item.Id == first);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Not_enough_material_takes_nothing()
     {
         await SeedAsync(Stackable, 2);
@@ -187,7 +187,7 @@ public sealed class ItemOpsServiceTests : IAsyncLifetime
         Assert.Equal(2, Assert.Single(await ItemsAsync()).StackCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Locked_stacks_are_never_consumed()
     {
         await SeedAsync(Stackable, 10, locked: true);
@@ -198,7 +198,7 @@ public sealed class ItemOpsServiceTests : IAsyncLifetime
         Assert.Equal(10, Assert.Single(await ItemsAsync()).StackCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Not_enough_currency_takes_neither_currency_nor_materials()
     {
         await SeedAsync(Stackable, 5);
@@ -211,7 +211,7 @@ public sealed class ItemOpsServiceTests : IAsyncLifetime
         Assert.Equal(100, await CurrencyAmountAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Materials_and_currency_are_taken_together_when_everything_is_there()
     {
         await SeedAsync(Stackable, 5);

@@ -23,7 +23,7 @@ public sealed class AdminUiSettingsTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _ui.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public void Every_group_of_the_catalog_is_listed_and_the_first_one_is_shown()
     {
         var page = _ui.Render<SettingsPage>();
@@ -35,7 +35,7 @@ public sealed class AdminUiSettingsTests : IAsyncLifetime
         Assert.NotNull(page.Find("#row-ExpRatePercent"));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Saving_stores_the_value_through_the_service_and_reset_removes_it()
     {
         var page = _ui.Render<SettingsPage>();
@@ -53,7 +53,7 @@ public sealed class AdminUiSettingsTests : IAsyncLifetime
         Assert.Null((await SettingAsync("ExpRatePercent")).Override);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_value_the_service_refuses_shows_its_reason_and_is_not_stored()
     {
         var page = _ui.Render<SettingsPage>();

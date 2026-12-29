@@ -29,7 +29,7 @@ public sealed class BossSpotTests(ITestOutputHelper output) : IAsyncLifetime
         return (point.X, point.Y, point.Z);
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(50100, -880f, 6110f, -1670f)] // Leader's Chamber III 1F: item link of the boss on its stage
     [InlineData(20300, 0f, 13f, 456f)] // Black Flame Abaddon: item link of Nerkan's Specter
     [InlineData(1050805100, 7282f, -2156f, 2819f)] // Demoniac Mine Depths: the mission to defeat Transformed Hong Yeom
@@ -38,7 +38,7 @@ public sealed class BossSpotTests(ITestOutputHelper output) : IAsyncLifetime
         Assert.Equal((x, y, z), SpotOf(timelineId));
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(60104, 25349f, -21810f, 3386f)] // Secret Peak 1F, spawn position 35
     [InlineData(60304, 25349f, -21810f, 3386f)] // Secret Peak 2F, spawn position 35
     [InlineData(60201, -19925f, 22570f, 3420f)] // Secret Peak 1F, spawn position 36
@@ -49,14 +49,14 @@ public sealed class BossSpotTests(ITestOutputHelper output) : IAsyncLifetime
         Assert.Equal((x, y, z), SpotOf(timelineId));
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_boss_without_a_shared_position_takes_the_spot_it_has_elsewhere_on_the_same_map()
     {
         // Novice Secret Peak: Thousand Blood Nefariox under its own position number, at its Secret Peak 1F spot
         Assert.Equal((25349f, -21810f, 3386f), SpotOf(55104));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Only_bosses_the_tables_give_no_place_for_stay_unplaced()
     {
         var unplaced = Schedules.Placed

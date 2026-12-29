@@ -44,7 +44,7 @@ public sealed class BossRestartTests : IAsyncLifetime
             .Where(monster => monster.MonsterId == BossId && !monster.Dead)
             .ToList();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_boss_killed_in_its_appearance_does_not_come_back_after_a_restart()
     {
         var start = CurrentStart(ScheduleOf(_server));
@@ -58,7 +58,7 @@ public sealed class BossRestartTests : IAsyncLifetime
         Assert.Empty(LivingBosses(_restarted));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_living_boss_comes_back_with_its_health_and_contributions()
     {
         var start = CurrentStart(ScheduleOf(_server));
@@ -78,7 +78,7 @@ public sealed class BossRestartTests : IAsyncLifetime
         Assert.Single(LivingBosses(_restarted));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Fight_results_stay_viewable_until_they_expire()
     {
         var contributor = new BossContributor(7, "Hero", 1, 50, 900);
@@ -102,7 +102,7 @@ public sealed class BossRestartTests : IAsyncLifetime
         Assert.Null(_restarted.Get<BossContributionRegistry>().Find(12, DateTime.UtcNow.AddSeconds(2)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_summoned_coop_boss_stands_again_with_its_departure_time()
     {
         var def = _server.Get<GuildCoopMissionRegistry>().Bosses.OrderBy(boss => boss.GroupId).First();

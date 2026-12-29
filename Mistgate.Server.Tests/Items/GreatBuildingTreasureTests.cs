@@ -88,7 +88,7 @@ public sealed class GreatBuildingTreasureTests : IAsyncLifetime
             PacketType.GameClientUpgradeGreatBuildingTreasure).Single().Result;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_upgrade_takes_the_treasure_and_the_recipe_cost()
     {
         if (!TablesLoaded()) return;
@@ -103,7 +103,7 @@ public sealed class GreatBuildingTreasureTests : IAsyncLifetime
         Assert.Equal(5000 - Price, await CopperAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_upgrade_without_the_recipe_cost_is_refused()
     {
         if (!TablesLoaded()) return;
@@ -116,7 +116,7 @@ public sealed class GreatBuildingTreasureTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(Reward));
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(-5)]
     [InlineData(0)]
     public async Task A_material_with_a_count_below_one_is_refused(int count)
@@ -132,7 +132,7 @@ public sealed class GreatBuildingTreasureTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(Reward));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_material_outside_the_recipe_is_refused_and_kept()
     {
         if (!TablesLoaded()) return;

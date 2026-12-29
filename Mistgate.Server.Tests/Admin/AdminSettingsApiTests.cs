@@ -22,7 +22,7 @@ public sealed class AdminSettingsApiTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _host.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task The_list_carries_metadata_for_every_setting()
     {
         var settings = await Owner.GetJsonAsync<List<AdminSettingView>>("/admin/api/settings");
@@ -39,7 +39,7 @@ public sealed class AdminSettingsApiTests : IAsyncLifetime
         Assert.Contains("Developer.GamemasterCommands", developer);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_change_applies_live_and_is_in_the_history()
     {
         var response = await Owner.PutAsync("/admin/api/settings/ExpRatePercent", new { value = 300 });
@@ -53,7 +53,7 @@ public sealed class AdminSettingsApiTests : IAsyncLifetime
         Assert.Equal(("owner", "100", "300"), (entry.Actor, entry.OldValue, entry.NewValue));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Invalid_values_and_unknown_keys_are_refused()
     {
         var tooHigh = await Owner.PutAsync("/admin/api/settings/DailyResetHourUtc", new { value = 24 });
@@ -64,7 +64,7 @@ public sealed class AdminSettingsApiTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.NotFound, (await Owner.GetAsync("/admin/api/settings/HttpPort")).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_restart_setting_reports_the_pending_change()
     {
         var response = await Owner.PutAsync("/admin/api/settings/DailyResetHourUtc", new { value = 5 });
@@ -76,7 +76,7 @@ public sealed class AdminSettingsApiTests : IAsyncLifetime
         Assert.Equal(0, _host.Config.DailyResetHourUtc);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_reset_returns_to_the_file_value()
     {
         await Owner.PutAsync("/admin/api/settings/Developer.GamemasterCommands", new { value = true });

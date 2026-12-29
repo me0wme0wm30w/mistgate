@@ -51,7 +51,7 @@ public sealed class SkillBoundPassiveTests
             Blind: false);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Have_buff_check_passives_join_the_skill_only_while_the_caster_carries_the_buff()
     {
         var registry = new SkillPassiveRegistry(Tables);
@@ -65,7 +65,7 @@ public sealed class SkillBoundPassiveTests
         Assert.Contains(660112, human);
     }
 
-    [Fact]
+    [GameDataFact]
     public void On_use_passives_are_the_skill_family_four_rows_of_its_level()
     {
         var onUse = new SkillPassiveRegistry(Tables).OnUse(1101, 10).Select(passive => passive.PassiveId).ToList();
@@ -74,7 +74,7 @@ public sealed class SkillBoundPassiveTests
         Assert.DoesNotContain(611036, onUse);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Always_hits_applies_from_the_level_whose_on_use_passive_says_so()
     {
         var registry = new SkillPassiveRegistry(Tables);
@@ -84,7 +84,7 @@ public sealed class SkillBoundPassiveTests
         Assert.False(registry.AlwaysHits(10010, 1));
     }
 
-    [Fact]
+    [GameDataFact]
     public void An_always_hitting_skill_lands_a_roll_that_would_miss()
     {
         var constants = new CombatConstantsRegistry(TestServer.Data, new ServerConfig());

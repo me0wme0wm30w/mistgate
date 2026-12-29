@@ -34,7 +34,7 @@ public sealed class GatewayIdentityTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task Before_authentication_only_auth_and_keep_alive_packets_are_handled()
     {
         var client = Anonymous();
@@ -49,7 +49,7 @@ public sealed class GatewayIdentityTests : IAsyncLifetime
         Assert.NotEmpty(client.Sent);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Warp_ready_needs_an_authenticated_owner()
     {
         var anonymous = Anonymous();
@@ -63,7 +63,7 @@ public sealed class GatewayIdentityTests : IAsyncLifetime
         Assert.Null(_server.Get<WorldService>().Find(_victimId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Game_login_never_binds_another_account()
     {
         var anonymous = Anonymous();
@@ -74,7 +74,7 @@ public sealed class GatewayIdentityTests : IAsyncLifetime
         Assert.NotEqual(0, Assert.Single(anonymous.Received<_packet_s_login>(PacketType.GameClientLogin)).Result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Trans_server_select_needs_an_authenticated_owner()
     {
         var anonymous = Anonymous();

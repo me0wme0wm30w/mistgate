@@ -54,14 +54,14 @@ public sealed class GuildAllianceAgreeTests : IAsyncLifetime
         return reply.Last().Result;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_alliance_request_is_accepted_between_guilds_at_peace()
     {
         Assert.Equal(0, await AgreeAsync());
         Assert.True(await AlliedAsync());
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(true)]
     [InlineData(false)]
     public async Task An_alliance_request_is_refused_while_either_guild_is_hostile_to_the_other(bool ourDeclaration)

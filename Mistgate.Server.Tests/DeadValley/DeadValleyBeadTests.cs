@@ -50,7 +50,7 @@ public sealed class DeadValleyBeadTests : IAsyncLifetime
 
     private List<WorldObject> ObjectsOnGround() => _zone.Objects.Values.OfType<WorldObject>().ToList();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_valley_monster_drops_stat_beads_around_its_death_spot()
     {
         if (!_populated) return;
@@ -72,7 +72,7 @@ public sealed class DeadValleyBeadTests : IAsyncLifetime
         Assert.Equal(2, ObjectsOnGround().Count);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Absorbing_a_bead_scores_raises_its_stat_buff_and_tells_the_battle()
     {
         if (!_populated) return;
@@ -92,7 +92,7 @@ public sealed class DeadValleyBeadTests : IAsyncLifetime
         Assert.False(info.IsGetMaxLv);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_stat_buff_stops_at_its_highest_level_and_further_beads_are_refused()
     {
         if (!_populated) return;
@@ -115,7 +115,7 @@ public sealed class DeadValleyBeadTests : IAsyncLifetime
         Assert.Equal(DeadValleyBeadRegistry.MaxStackMessage, notice.MessageStringId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_killed_fighter_loses_bead_levels_that_fall_as_a_bead_and_the_battle_hears_of_the_kill()
     {
         if (!_populated) return;
@@ -146,7 +146,7 @@ public sealed class DeadValleyBeadTests : IAsyncLifetime
         Assert.Equal([second.Name, first.Name], victimNotice.MessageArg);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fighter_without_bead_levels_drops_the_static_bead()
     {
         if (!_populated) return;

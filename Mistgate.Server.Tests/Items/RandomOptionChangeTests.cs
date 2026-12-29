@@ -3,6 +3,7 @@ using Mistgate.Domain.Items;
 using Mistgate.Game.Costs;
 using Mistgate.Protocol;
 using Mistgate.Server.Handlers.Game.Item;
+using Mistgate.Server.Tests.Infrastructure;
 using Xunit;
 
 namespace Mistgate.Server.Tests.Items;
@@ -78,7 +79,7 @@ public sealed class RandomOptionChangeTests : IAsyncLifetime
         Assert.Null(await PendingAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_change_pays_the_grade_price_and_reports_it()
     {
         await PayableAsync();
@@ -97,7 +98,7 @@ public sealed class RandomOptionChangeTests : IAsyncLifetime
         Assert.NotNull(await PendingAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Without_enough_currency_the_change_is_refused_and_nothing_changes()
     {
         await _bed.SeedItemAsync(OptionStone, count: 5);
@@ -113,7 +114,7 @@ public sealed class RandomOptionChangeTests : IAsyncLifetime
         await AssertUnchangedAsync(5999, 5000, 5, 0);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Without_the_lock_price_a_locked_change_is_refused_and_nothing_changes()
     {
         await PayableAsync(gold: TwoLocksGold - 1);
@@ -124,7 +125,7 @@ public sealed class RandomOptionChangeTests : IAsyncLifetime
         await AssertUnchangedAsync(10000, 5000, 5, TwoLocksGold - 1);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Locked_slots_keep_their_options_and_add_the_lock_price()
     {
         await PayableAsync(gold: 100);
@@ -143,7 +144,7 @@ public sealed class RandomOptionChangeTests : IAsyncLifetime
         Assert.DoesNotContain(options[1].Type, new uint[] { 30, 32 });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task One_locked_slot_costs_the_one_lock_price()
     {
         await PayableAsync(gold: 100);
@@ -156,7 +157,7 @@ public sealed class RandomOptionChangeTests : IAsyncLifetime
         Assert.Equal(2, reply.RandomOptionList.Count(option => option.Type != 31));
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(1, 2, 3)]
     [InlineData(2, 2)]
     [InlineData(4)]
@@ -171,7 +172,7 @@ public sealed class RandomOptionChangeTests : IAsyncLifetime
         await AssertUnchangedAsync(10000, 5000, 5, 1000);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_special_change_with_locks_is_refused()
     {
         await PayableAsync(gold: 1000);
@@ -182,7 +183,7 @@ public sealed class RandomOptionChangeTests : IAsyncLifetime
         await AssertUnchangedAsync(10000, 5000, 5, 1000);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_pending_change_reports_its_locked_slots_and_deciding_keeps_the_options()
     {
         await PayableAsync(gold: 100);

@@ -134,7 +134,7 @@ public sealed class SiegeResultTests : IAsyncLifetime
         return reply;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_won_siege_hands_the_castle_over_and_ends_the_old_rule()
     {
         if (!HasSiege) return;
@@ -156,7 +156,7 @@ public sealed class SiegeResultTests : IAsyncLifetime
         Assert.Equal(4_000, storage.Amount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_held_castle_keeps_its_owner_and_occupation_time()
     {
         if (!HasSiege) return;
@@ -171,7 +171,7 @@ public sealed class SiegeResultTests : IAsyncLifetime
         Assert.Equal(7, after.ImperialOrder);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_result_is_stored_with_the_winning_camp_the_stake_and_every_fighter()
     {
         if (!HasSiege) return;
@@ -190,7 +190,7 @@ public sealed class SiegeResultTests : IAsyncLifetime
         Assert.Contains(result.Fighters, fighter => fighter.Name == "Striker" && fighter.Occupation == 100);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_mail_result_screen_comes_from_the_stored_result_once_the_battlefield_is_gone()
     {
         if (!HasSiege) return;
@@ -208,7 +208,7 @@ public sealed class SiegeResultTests : IAsyncLifetime
         Assert.Equal("Striker", reply.MvpUserName);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Before_any_siege_the_mail_result_screen_shows_only_the_defender()
     {
         if (!HasSiege) return;
@@ -220,7 +220,7 @@ public sealed class SiegeResultTests : IAsyncLifetime
         Assert.Empty(reply.RankInfoList);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_new_holder_shows_the_stake_it_paid_for_the_castle()
     {
         if (!HasSiege) return;

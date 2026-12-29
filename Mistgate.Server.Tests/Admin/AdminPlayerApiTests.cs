@@ -34,7 +34,7 @@ public sealed class AdminPlayerApiTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _host.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task Players_are_found_by_name_and_id_and_shown_in_full()
     {
         var byName = await Owner.GetJsonAsync<List<AdminPlayerSummary>>("/admin/api/players?query=her");
@@ -53,7 +53,7 @@ public sealed class AdminPlayerApiTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.NotFound, (await Owner.GetAsync("/admin/api/players/999999")).StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_ban_refuses_the_account_logins_until_it_is_lifted()
     {
         var ban = await Owner.PostAsync($"/admin/api/accounts/{_accountId}/ban", new { minutes = 60, reason = "botting" });
@@ -70,7 +70,7 @@ public sealed class AdminPlayerApiTests : IAsyncLifetime
         Assert.Equal(["player.unban", "player.ban"], audit.Select(entry => entry.Action));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_mute_silences_the_character_until_it_is_lifted()
     {
         var mute = await Owner.PostAsync($"/admin/api/players/{_characterId}/mute", new { minutes = 30 });
@@ -85,7 +85,7 @@ public sealed class AdminPlayerApiTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_gift_arrives_by_system_mail_and_unknown_items_are_refused()
     {
         var itemId = TestServer.Data.Table("ITEM").Rows.First().Int("ItemId");
@@ -109,7 +109,7 @@ public sealed class AdminPlayerApiTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.BadRequest, unknown.StatusCode);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_kick_and_a_ban_revoke_the_account_reconnect_keys()
     {
         Assert.Null((await AccountAsync()).KeysRevokedAt);
@@ -123,7 +123,7 @@ public sealed class AdminPlayerApiTests : IAsyncLifetime
         Assert.True(banned >= kicked);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_offline_character_is_kicked_nowhere_and_moved_to_a_safe_spot_for_its_next_login()
     {
         var kick = await AdminApiClient.ReadAsync<AdminActionResult>(
@@ -137,7 +137,7 @@ public sealed class AdminPlayerApiTests : IAsyncLifetime
         Assert.True(moved.Location.StageId > 0);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_viewer_may_look_but_not_act()
     {
         var viewer = await Owner.CreateAndSignInAsync(_host, "watcher", AdminRole.Viewer);

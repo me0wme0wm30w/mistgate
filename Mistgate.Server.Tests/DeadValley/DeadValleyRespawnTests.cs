@@ -28,7 +28,7 @@ public sealed class DeadValleyRespawnTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_killed_stone_or_boss_stays_dead_in_the_world_zone()
     {
         if (!_populated) return;
@@ -49,7 +49,7 @@ public sealed class DeadValleyRespawnTests : IAsyncLifetime
         }
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Wave_bosses_still_standing_leave_when_their_battle_is_gone()
     {
         if (!_populated) return;

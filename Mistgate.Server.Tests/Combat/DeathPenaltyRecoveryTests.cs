@@ -90,7 +90,7 @@ public sealed class DeathPenaltyRecoveryTests : IAsyncLifetime
 
     private async Task<long> ExpAsync() => (await _server.CharacterAsync(_characterId)).Exp;
 
-    [Fact]
+    [GameDataFact]
     public async Task Free_recovery_returns_the_free_share_of_the_lost_experience()
     {
         if (PenaltyRow() is not { } row) return;
@@ -105,7 +105,7 @@ public sealed class DeathPenaltyRecoveryTests : IAsyncLifetime
         Assert.Equal(StartExp + expected, await ExpAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task General_recovery_charges_its_cost_and_returns_the_general_share()
     {
         if (PenaltyRow() is not { } row || row.Int("GeneralRecovery_CostType") != MoneyId.Copper) return;
@@ -122,7 +122,7 @@ public sealed class DeathPenaltyRecoveryTests : IAsyncLifetime
         Assert.Equal(5, copper.CurrentValue);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task General_recovery_without_the_cost_changes_nothing()
     {
         if (PenaltyRow() is not { } row || row.Long("GeneralRecovery_CostCnt") <= 1) return;
@@ -137,7 +137,7 @@ public sealed class DeathPenaltyRecoveryTests : IAsyncLifetime
         Assert.Single(await PenaltiesAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_penalty_can_be_recovered_only_once()
     {
         var penaltyId = await AddPenaltyAsync(_characterId);
@@ -150,7 +150,7 @@ public sealed class DeathPenaltyRecoveryTests : IAsyncLifetime
         Assert.Equal(expAfterFirst, await ExpAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Another_character_cannot_recover_someone_elses_penalty()
     {
         var penaltyId = await AddPenaltyAsync(_characterId);
@@ -162,7 +162,7 @@ public sealed class DeathPenaltyRecoveryTests : IAsyncLifetime
         Assert.Single(await PenaltiesAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Another_character_cannot_delete_someone_elses_penalty()
     {
         var penaltyId = await AddPenaltyAsync(_characterId);
@@ -178,7 +178,7 @@ public sealed class DeathPenaltyRecoveryTests : IAsyncLifetime
         Assert.Single(await PenaltiesAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_penalty_list_holds_only_unrecovered_penalties_newest_first()
     {
         var older = await AddPenaltyAsync(_characterId, DateTime.UtcNow.AddHours(-2));
@@ -191,7 +191,7 @@ public sealed class DeathPenaltyRecoveryTests : IAsyncLifetime
         Assert.Equal([newer, older], penalties.Select(penalty => penalty.Id));
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(-1)]
     [InlineData(4)]
     [InlineData(99)]
@@ -206,7 +206,7 @@ public sealed class DeathPenaltyRecoveryTests : IAsyncLifetime
         Assert.Single(await PenaltiesAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_expired_penalty_cannot_be_recovered()
     {
         var lifetime = _server.Get<DeathPenaltyRulesRegistry>().Lifetime;

@@ -49,7 +49,7 @@ public sealed class SocialListTests : IAsyncLifetime
         });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_friend_entry_carries_the_friends_guild_plate_profile_and_shown_title()
     {
         var me = await _server.CreateCharacterAsync();
@@ -72,7 +72,7 @@ public sealed class SocialListTests : IAsyncLifetime
         Assert.Equal(("hello", "Hunter"), (entry.Profile, entry.CustomTitle));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Recommendations_leave_out_blocked_and_already_invited_players()
     {
         var me = _server.Connect(await _server.CreateCharacterAsync());
@@ -97,7 +97,7 @@ public sealed class SocialListTests : IAsyncLifetime
         Assert.DoesNotContain((ulong)me.CharacterId, uids);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Guild_search_finds_guilds_by_part_of_their_name_with_their_ranking_position()
     {
         var client = _server.Connect(await _server.CreateCharacterAsync());
@@ -117,7 +117,7 @@ public sealed class SocialListTests : IAsyncLifetime
         Assert.Equal([("IronWolf", 2, "Boss"), ("SilverWolf", 3, "Boss")], found);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Character_search_shows_the_guild_plate_and_profile()
     {
         var client = _server.Connect(await _server.CreateCharacterAsync());

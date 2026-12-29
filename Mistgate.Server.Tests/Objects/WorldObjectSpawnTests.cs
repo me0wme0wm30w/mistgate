@@ -16,7 +16,7 @@ public sealed class WorldObjectSpawnTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public void A_placed_object_does_not_keep_the_zone_objects_from_spawning()
     {
         var objects = _server.Get<WorldObjectRegistry>();

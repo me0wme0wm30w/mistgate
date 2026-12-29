@@ -64,7 +64,7 @@ public sealed class WantedBountyTests : IAsyncLifetime
     private Task<List<PlayerKillWanted>> BountiesAsync() =>
         _server.WithDbAsync(db => db.Set<PlayerKillWanted>().AsNoTracking().ToListAsync());
 
-    [Fact]
+    [GameDataFact]
     public async Task A_bounty_follows_the_table_currency_and_range()
     {
         async Task<PacketError> ErrorOf(int prizeType, long prize) => (PacketError)(await RegisterAsync(prizeType, prize)).Error;
@@ -76,7 +76,7 @@ public sealed class WantedBountyTests : IAsyncLifetime
         Assert.Empty(await BountiesAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Registering_pays_prize_and_fee_and_tells_the_target()
     {
         var registration = await RegisterAsync(Rules.PrizeType, Rules.MinPrize);
@@ -93,7 +93,7 @@ public sealed class WantedBountyTests : IAsyncLifetime
         Assert.Empty(notice.Attachments);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_target_carries_one_bounty_at_a_time()
     {
         Assert.Equal(0, (await RegisterAsync(Rules.PrizeType, Rules.MinPrize)).Error);
@@ -105,7 +105,7 @@ public sealed class WantedBountyTests : IAsyncLifetime
         Assert.Single(await BountiesAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_hunter_who_kills_the_target_receives_the_prize_less_the_commission()
     {
         await RegisterAsync(Rules.PrizeType, Rules.MaxPrize);
@@ -144,7 +144,7 @@ public sealed class WantedBountyTests : IAsyncLifetime
         Assert.Equal(PkStateService.NotWantedState, informs.Last().WantedState);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_expired_bounty_goes_back_to_its_registrant()
     {
         await RegisterAsync(Rules.PrizeType, Rules.MinPrize);
@@ -184,7 +184,7 @@ public sealed class WantedBountyTests : IAsyncLifetime
         return (ulong)new DateTimeOffset(at, TimeSpan.Zero).ToUnixTimeSeconds();
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_bounty_on_a_pk_opponent_can_be_offered_only_shortly_after_the_event()
     {
         var oldEvent = await PkEventAsync(Rules.ActionWindow + TimeSpan.FromMinutes(1));

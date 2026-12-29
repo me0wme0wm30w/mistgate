@@ -14,7 +14,7 @@ public sealed class GuildWarMarkerTests
 
     // 205 has no waypoint table of its own: it shares the map of 201.
     // 201500010 is placed by Location, not WarpCoordinate.
-    [Theory]
+    [GameDataTheory]
     [InlineData(201, WaypointSubType.SabukWarCapture, 16070f, -17438f, 2102f)]
     [InlineData(205, WaypointSubType.SabukWarCapture, 16070f, -17438f, 2102f)]
     [InlineData(214, WaypointSubType.SabukWarCapture, 16070f, -17438f, 2102f)]
@@ -36,14 +36,14 @@ public sealed class GuildWarMarkerTests
         Assert.Equal(z, position[2], 3);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Siege_stage_has_no_marker()
     {
         Assert.Null(Marker(101, WaypointSubType.SabukWarCapture));
         Assert.Null(Marker(101, WaypointSubType.WarBoss));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Sabuk_castle_lists_four_guardians_and_outposts()
     {
         var guardians = GuildWarSpots.Markers(TestServer.Data, 221, WaypointSubType.SabukWarBoss);

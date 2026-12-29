@@ -22,7 +22,7 @@ public sealed class GuildCoopMissionRuleTests
         Assert.Equal(7, mission.WeekClearCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_contents_mission_counts_only_its_own_detail()
     {
         var raid = Registry.Missions.FirstOrDefault(mission => mission.Type == QuestMissionType.Learn

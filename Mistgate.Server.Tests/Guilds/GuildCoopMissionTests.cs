@@ -30,7 +30,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
 
     private GuildCoopMissionRegistry Registry => _server.Get<GuildCoopMissionRegistry>();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_guild_below_the_coop_development_level_has_no_missions()
     {
         var (client, _) = await GuildMemberAsync(developLevel: Registry.DevelopLevel - 1);
@@ -42,7 +42,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
         Assert.Empty(list.Single().CurrnetGuildMissionList);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_open_guild_gets_a_group_and_a_board_of_that_group_sized_by_difficulty()
     {
         var (client, guildId) = await GuildMemberAsync();
@@ -64,7 +64,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
         }
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Taking_a_board_mission_tells_the_client_and_opens_it()
     {
         var (client, guildId) = await GuildMemberAsync();
@@ -77,7 +77,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
         Assert.Equal(QuestState.InProgress, (await RowAsync(client.CharacterId, mission.MissionId))!.State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_mission_that_is_not_on_the_board_is_refused()
     {
         var (client, guildId) = await GuildMemberAsync();
@@ -93,7 +93,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
         Assert.NotEqual(0, guildId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_member_who_just_joined_waits_before_taking_missions()
     {
         var (client, guildId) = await GuildMemberAsync(joinedHoursAgo: 0);
@@ -104,7 +104,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
         Assert.Equal(PacketError.GuildCoopMissionMemberJoinTimeLimit, refusal);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_member_holds_only_as_many_missions_as_the_accept_limit()
     {
         var (client, guildId) = await GuildMemberAsync();
@@ -119,7 +119,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
         Assert.Equal(PacketError.NotMatchGuildCoopMissionId, refusal);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Gathering_the_mission_object_type_counts_and_other_types_do_not()
     {
         var (client, guildId) = await GuildMemberAsync();
@@ -136,7 +136,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
         Assert.Equal(1, counter.Single().Count);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_last_count_makes_the_mission_ready_to_turn_in()
     {
         var (client, guildId) = await GuildMemberAsync();
@@ -151,7 +151,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
         Assert.Single(client.Received<_packet_s_completeQuest>(PacketType.GameClientCompleteQuest));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_member_who_left_the_guild_loses_the_mission_on_the_next_count()
     {
         var (client, guildId) = await GuildMemberAsync();
@@ -169,7 +169,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
         Assert.Equal(0, row.Count);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Turning_in_pays_the_member_and_brings_coop_points_to_the_guild()
     {
         var (client, guildId) = await GuildMemberAsync();
@@ -193,7 +193,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
         Assert.Equal((ulong)mission.CoopPoint, popup.GuildMemberList.Single().MissionPoint);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_unfinished_mission_cannot_be_turned_in()
     {
         var (client, guildId) = await GuildMemberAsync();
@@ -206,7 +206,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
         Assert.Equal(0, (await StateAsync(client))!.Point);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Reaching_the_group_points_completes_the_group_and_starts_a_new_period()
     {
         var (client, guildId) = await GuildMemberAsync();
@@ -231,7 +231,7 @@ public sealed class GuildCoopMissionTests : IAsyncLifetime
             PacketType.WorldClientGuildCoopMissionChangedMission));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_daily_clear_limit_refuses_more_missions_until_the_daily_reset()
     {
         var (client, guildId) = await GuildMemberAsync();

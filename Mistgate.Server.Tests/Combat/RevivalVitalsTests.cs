@@ -45,7 +45,7 @@ public sealed class RevivalVitalsTests : IAsyncLifetime
         _client.Received<_packet_s_change_info>(PacketType.GameClientChangeInfo)
             .LastOrDefault(info => info.Type == EntityTypes.User && info.Uid == (ulong)_client.CharacterId);
 
-    [Fact]
+    [GameDataFact]
     public async Task Reviving_sends_the_full_bars_at_the_stat_maxima()
     {
         await _client.SendAsync<RevivalHandler>(new _packet_c_revival { Type = PlayerRevivalService.ReviveInPlace });
@@ -57,7 +57,7 @@ public sealed class RevivalVitalsTests : IAsyncLifetime
         Assert.Equal(_stats.MaxHp, Player.Hp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Being_revived_by_another_player_sends_the_bars()
     {
         await _helper.SendAsync<OneUserRebirthHandler>(new CLIENT_GAME_ONE_USER_REBIRTH { TargetUid = (ulong)_client.CharacterId });

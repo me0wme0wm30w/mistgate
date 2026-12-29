@@ -22,7 +22,7 @@ public sealed class SingleNodeTests
     /// <summary>The cross-server Domination world.</summary>
     private const int DominationWorld = 900;
 
-    [Fact]
+    [GameDataFact]
     public async Task A_single_node_hosts_everything_and_holds_every_lease()
     {
         await using var server = await TestServer.StartAsync();
@@ -43,7 +43,7 @@ public sealed class SingleNodeTests
         Assert.Null(await server.Get<IClusterStore>().GetAsync(ClusterKeys.Lease("any-job")));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_single_node_never_publishes_on_the_bus()
     {
         await using var server = await TestServer.StartAsync();
@@ -93,7 +93,7 @@ public sealed class SingleNodeTests
         Assert.Equal(meId, (await server.Get<PresenceDirectoryRegistry>().LocateAsync(meId))?.CharacterId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Tickets_stay_one_shot_and_expire_with_their_lifetime()
     {
         await using var server = await TestServer.StartAsync();
@@ -111,7 +111,7 @@ public sealed class SingleNodeTests
         Assert.True(tickets.Verify(key, 5, 6, 1, TimeSpan.FromMinutes(1)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Transits_and_visits_behave_as_before()
     {
         await using var server = await TestServer.StartAsync();
@@ -145,7 +145,7 @@ public sealed class SingleNodeTests
         Assert.Null(await server.Get<IClusterStore>().GetAsync(ClusterKeys.Visit(81)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Gateways_are_this_node_unless_configured()
     {
         await using var server = await TestServer.StartAsync();

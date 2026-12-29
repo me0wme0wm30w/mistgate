@@ -1,7 +1,8 @@
 # GameData
 
 The server reads the game's static data live from the client, so it always matches the client version it serves.
-These folders are not in the repository; populate them from the client before running the server.
+These folders are not in the repository; populate them from the client before running the server
+([docs/setup.md](../../docs/setup.md), section 3).
 
 | Folder | Contents | Source |
 |---|---|---|

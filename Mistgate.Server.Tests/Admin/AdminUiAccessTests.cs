@@ -22,7 +22,7 @@ public sealed class AdminUiAccessTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _ui.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public void A_signed_out_visitor_is_sent_to_the_sign_in_page()
     {
         _ui.Render<Routes>();
@@ -30,7 +30,7 @@ public sealed class AdminUiAccessTests : IAsyncLifetime
         Assert.Contains("login?ReturnUrl=", _ui.Navigation.Uri);
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_viewer_reads_the_settings_but_cannot_change_them()
     {
         _ui.SignIn("watcher", AdminRole.Viewer);
@@ -43,7 +43,7 @@ public sealed class AdminUiAccessTests : IAsyncLifetime
         Assert.All(page.FindAll(".setting-editor input"), input => Assert.True(input.HasAttribute("disabled")));
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_viewer_gets_no_stop_button_and_no_admins_menu()
     {
         _ui.SignIn("watcher", AdminRole.Viewer);
@@ -56,7 +56,7 @@ public sealed class AdminUiAccessTests : IAsyncLifetime
         Assert.DoesNotContain("href=\"admins\"", menu.Markup);
     }
 
-    [Fact]
+    [GameDataFact]
     public void An_owner_only_page_tells_other_roles_it_is_not_for_them()
     {
         _ui.SignIn("gm", AdminRole.Gamemaster);
@@ -67,7 +67,7 @@ public sealed class AdminUiAccessTests : IAsyncLifetime
         Assert.Contains("Not available for your role", routes.Markup);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Player_actions_are_offered_to_gamemasters_only()
     {
         var characterId = await AdminUiData.CreateCharacterAsync(_ui.Host, "Watched");

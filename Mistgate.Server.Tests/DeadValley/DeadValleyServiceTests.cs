@@ -43,7 +43,7 @@ public sealed class DeadValleyServiceTests : IAsyncLifetime
     private Task<PlayerEntity> EnterAsync(TestClient client, int classId) =>
         DeadValleyEntry.EnterAsync(_server, client, _zone, classId);
 
-    [Fact]
+    [GameDataFact]
     public async Task Entrants_get_separate_teams_and_live_score_updates()
     {
         if (!_populated) return;
@@ -66,7 +66,7 @@ public sealed class DeadValleyServiceTests : IAsyncLifetime
         Assert.Equal(750, ranks.TeamRanks[0].TeamScore);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_kill_between_teams_scores_for_the_victims_class_and_counts_a_death()
     {
         if (!_populated) return;
@@ -83,7 +83,7 @@ public sealed class DeadValleyServiceTests : IAsyncLifetime
         Assert.Equal(1, battles.Fighter(second.CharacterId)!.Deaths);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_end_of_battle_ranks_the_teams_rewards_and_records_the_season_score()
     {
         if (!_populated) return;
@@ -120,7 +120,7 @@ public sealed class DeadValleyServiceTests : IAsyncLifetime
         });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_battle_under_the_reward_floor_earns_no_reward()
     {
         if (!_populated) return;
@@ -136,7 +136,7 @@ public sealed class DeadValleyServiceTests : IAsyncLifetime
         Assert.Empty(result.GetMvpRewardItems);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Finishing_a_battle_twice_logs_it_once()
     {
         if (!_populated) return;
@@ -156,7 +156,7 @@ public sealed class DeadValleyServiceTests : IAsyncLifetime
         Assert.Equal(1, counted);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Leaving_while_the_battle_runs_forfeits_its_score()
     {
         if (!_populated) return;

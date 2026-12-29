@@ -1,5 +1,6 @@
 using Mistgate.Protocol;
 using Mistgate.Server.Handlers.Game.Item;
+using Mistgate.Server.Tests.Infrastructure;
 using Xunit;
 
 namespace Mistgate.Server.Tests.Items;
@@ -32,7 +33,7 @@ public sealed class TransferItemTests : IAsyncLifetime
         return Assert.Single(_bed.Client.Received<GAME_CLIENT_TRANSFER_ITEM>(PacketType.GameClientTransferItem));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_step_moves_between_two_items_of_the_same_kind()
     {
         var target = await _bed.SeedItemAsync(MagicStone);
@@ -46,7 +47,7 @@ public sealed class TransferItemTests : IAsyncLifetime
         Assert.Null(await _bed.ItemAsync(material));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_magic_stone_cannot_give_its_step_to_a_spirit_treasure()
     {
         var target = await _bed.SeedItemAsync(SpiritTreasure);
@@ -59,7 +60,7 @@ public sealed class TransferItemTests : IAsyncLifetime
         Assert.NotNull(await _bed.ItemAsync(material));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_locked_material_is_refused()
     {
         var target = await _bed.SeedItemAsync(MagicStone);

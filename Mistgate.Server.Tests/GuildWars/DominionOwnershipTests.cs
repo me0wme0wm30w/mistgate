@@ -53,7 +53,7 @@ public sealed class DominionOwnershipTests : IAsyncLifetime
         return _client.RunAsync<DominionOwnershipService>((ownership, _) => work(ownership));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_holder_taking_its_own_site_again_changes_nothing()
     {
         var before = await DominionAsync(DominionId);
@@ -68,7 +68,7 @@ public sealed class DominionOwnershipTests : IAsyncLifetime
         Assert.Equal(1, await _server.WithDbAsync(db => db.Set<DominionAppointment>().CountAsync()));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_new_holder_starts_a_new_rule()
     {
         long previous = 0;
@@ -82,7 +82,7 @@ public sealed class DominionOwnershipTests : IAsyncLifetime
         Assert.Equal(0, await _server.WithDbAsync(db => db.Set<DominionAppointment>().CountAsync()));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_disbanded_guild_releases_every_site_and_its_bids()
     {
         await RunAsync(ownership => ownership.ReleaseGuildAsync(Holder));

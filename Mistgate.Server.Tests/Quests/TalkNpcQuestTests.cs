@@ -43,7 +43,7 @@ public sealed class TalkNpcQuestTests : IAsyncLifetime
     }
 
     // The row's NPC, or no NPC given.
-    [Theory]
+    [GameDataTheory]
     [InlineData(StoryQuests.TalkNpcId)]
     [InlineData(0)]
     public async Task Talking_to_the_rows_npc_completes_the_row(int flag)
@@ -54,7 +54,7 @@ public sealed class TalkNpcQuestTests : IAsyncLifetime
         Assert.Single(_client.Received<_packet_s_completeQuest>(PacketType.GameClientCompleteQuest));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Talking_to_another_npc_does_not_count()
     {
         await ActionAsync(TalkNpcFind, StoryQuests.TalkNpcId + 1);
@@ -63,7 +63,7 @@ public sealed class TalkNpcQuestTests : IAsyncLifetime
         Assert.Equal((QuestState.InProgress, 0), (quest!.State, quest.CurrentCount));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Another_action_type_with_the_right_npc_does_not_count()
     {
         await ActionAsync(100, StoryQuests.TalkNpcId);
@@ -71,7 +71,7 @@ public sealed class TalkNpcQuestTests : IAsyncLifetime
         Assert.Equal(QuestState.InProgress, await TalkQuestStateAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Every_quest_action_is_acknowledged()
     {
         await ActionAsync(100, 0);

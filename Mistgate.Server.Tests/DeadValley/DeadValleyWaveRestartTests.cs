@@ -67,7 +67,7 @@ public sealed class DeadValleyWaveRestartTests : IAsyncLifetime
         return (bosses[1].MonsterId, bosses[1].MaxHp / 2, endsAt);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_living_bosses_stand_again_with_their_health_while_the_battle_runs()
     {
         if (!_populated) return;
@@ -91,7 +91,7 @@ public sealed class DeadValleyWaveRestartTests : IAsyncLifetime
         Assert.Equal(4, SmallBosses(zone).Count);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Nothing_comes_back_once_the_battle_time_is_over()
     {
         if (!_populated) return;
@@ -106,7 +106,7 @@ public sealed class DeadValleyWaveRestartTests : IAsyncLifetime
         Assert.Empty(zone.Monsters.Values.Where(monster => monster.MonsterId / 10_000 == 140));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_later_battle_in_the_valley_does_not_inherit_a_saved_battle()
     {
         if (!_populated) return;
@@ -131,7 +131,7 @@ public sealed class DeadValleyWaveRestartTests : IAsyncLifetime
         Assert.Empty(waves.Capture().Where(saved => saved.EndsAt != battle.EndsAt));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_moment_whose_bosses_all_died_before_the_restart_loses_its_icon()
     {
         if (!_populated) return;

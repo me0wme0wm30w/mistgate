@@ -26,7 +26,7 @@ public sealed class GuildWarWeeklyScheduleTests
     }
 
     // Each a week after the battle checked in GuildWarScheduleTests.
-    [Theory]
+    [GameDataTheory]
     [InlineData(GuildWarKind.Plunder, 3010, 19, GuildWarStatus.PlunderBattle)]
     [InlineData(GuildWarKind.StrongPoint, 101, 18, GuildWarStatus.StrongPointBattle)]
     [InlineData(GuildWarKind.DarkAltar, 101, 18, GuildWarStatus.DarkAltarBattle)]
@@ -38,7 +38,7 @@ public sealed class GuildWarWeeklyScheduleTests
         Assert.Equal(status, Status(kind, siteId, Utc(2024, 1, day, 22, 30)));
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_weekly_war_is_quiet_the_day_after_its_battle()
     {
         if (TestServer.Data.Table("GUILD_WAR_PLUNDER").Rows.Count == 0) return;
@@ -46,7 +46,7 @@ public sealed class GuildWarWeeklyScheduleTests
         Assert.Equal(GuildWarStatus.PlunderIdle, Status(GuildWarKind.Plunder, 3010, Utc(2024, 1, 13, 22, 30)));
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_current_segment_contains_its_start_but_not_its_end()
     {
         var site = new GuildWarSite(GuildWarKind.Plunder, 3010);

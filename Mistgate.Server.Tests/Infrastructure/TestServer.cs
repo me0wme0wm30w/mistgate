@@ -1,4 +1,3 @@
-using System.Reflection;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -28,7 +27,7 @@ namespace Mistgate.Server.Tests.Infrastructure;
 public sealed class TestServer : IAsyncDisposable
 {
     private static readonly Lazy<GameTables> SharedData =
-        new(() => new GameTables(NullLogger<GameTables>.Instance, SourceGameDataDir()));
+        new(() => new GameTables(NullLogger<GameTables>.Instance, TestGameData.Directory));
 
     private static readonly Lazy<QuestTable> SharedQuests =
         new(() => new QuestTable(SharedData.Value, NullLogger<QuestTable>.Instance));
@@ -219,15 +218,5 @@ public sealed class TestServer : IAsyncDisposable
         await Services.DisposeAsync();
         SqliteConnection.ClearPool(_connection);
         await _connection.DisposeAsync();
-    }
-
-    /// <summary>Mistgate.Server/GameData in the source tree (stamped into the test assembly by the project file).</summary>
-    private static string SourceGameDataDir()
-    {
-        var metadata = typeof(TestServer).Assembly
-            .GetCustomAttributes<AssemblyMetadataAttribute>()
-            .Single(attribute => attribute.Key == "GameDataDir");
-
-        return metadata.Value ?? throw new InvalidOperationException("GameDataDir assembly metadata missing");
     }
 }

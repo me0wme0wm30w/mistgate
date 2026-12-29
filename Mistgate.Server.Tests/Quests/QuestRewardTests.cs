@@ -57,7 +57,7 @@ public sealed class QuestRewardTests : IAsyncLifetime
             .SingleOrDefaultAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Gold_reward_is_paid_as_copper_and_reported_as_the_new_balance()
     {
         var quest = MainQuest(candidate => candidate.RewardGold > 0 && candidate.RewardCostId != MoneyId.Copper);
@@ -72,7 +72,7 @@ public sealed class QuestRewardTests : IAsyncLifetime
         Assert.Equal(quest.RewardGold, copper.CurrentValue);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Currency_reward_is_added_to_that_currency()
     {
         var quest = MainQuest(candidate => candidate.RewardCostId > 0
@@ -87,7 +87,7 @@ public sealed class QuestRewardTests : IAsyncLifetime
         Assert.Equal(quest.RewardCostCount, await CurrencyAsync(quest.RewardCostId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Item_rewards_go_into_the_inventory()
     {
         if (MainQuest(candidate => candidate.RewardItems.Length > 0) is not { } quest) return;
@@ -104,7 +104,7 @@ public sealed class QuestRewardTests : IAsyncLifetime
         Assert.Equal(quest.RewardItems.Length, result!.RewardItems.Count);
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(1, 302201002)]
     [InlineData(2, 302202002)]
     public async Task Per_class_item_rewards_give_each_class_its_own_item(int classId, int expectedItem)
@@ -124,7 +124,7 @@ public sealed class QuestRewardTests : IAsyncLifetime
         Assert.Contains(expectedItem, owned);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_completed_quest_is_marked_fully_counted()
     {
         if (TestServer.Quests.Get(StoryQuests.MoveThenPhase) is not { } quest) return;
@@ -137,7 +137,7 @@ public sealed class QuestRewardTests : IAsyncLifetime
         Assert.Equal((QuestState.Completed, quest.RequiredCount), (row!.State, row.CurrentCount));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_next_story_step_is_not_added_twice()
     {
         if (TestServer.Quests.Get(StoryQuests.MoveThenPhase) is null) return;
@@ -152,7 +152,7 @@ public sealed class QuestRewardTests : IAsyncLifetime
         Assert.Equal(1, next!.CurrentCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_quest_the_character_does_not_have_cannot_be_completed()
     {
         if (TestServer.Quests.Get(StoryQuests.MoveThenPhase) is null) return;

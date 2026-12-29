@@ -1,5 +1,6 @@
 using Mistgate.Domain.Growth;
 using Mistgate.Game.Stats;
+using Mistgate.Server.Tests.Infrastructure;
 using Mistgate.Server.Tests.Items;
 using Xunit;
 
@@ -52,7 +53,7 @@ public sealed class MagicStoneTranceStatTests : IAsyncLifetime
         });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_trance_step_of_a_slotted_magic_stone_adds_its_trance_value()
     {
         var plain = await _bed.SeedItemAsync(MagicStone);

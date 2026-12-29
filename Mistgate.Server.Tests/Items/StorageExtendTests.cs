@@ -94,7 +94,7 @@ public sealed class StorageExtendTests : IAsyncLifetime
         return _client.Received<GAME_CLIENT_ITEM_STORAGE_EXTEND>(PacketType.GameClientItemStorageExtend).Single();
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_oversized_extension_buys_and_charges_only_the_slots_left()
     {
         if (!TablesLoaded()) return;
@@ -109,7 +109,7 @@ public sealed class StorageExtendTests : IAsyncLifetime
         Assert.Equal(10_000_000 - (MaxSlots - OpenSlots) * SlotPrice, await MoneyAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_huge_extension_count_is_answered_at_once()
     {
         if (!TablesLoaded()) return;
@@ -123,7 +123,7 @@ public sealed class StorageExtendTests : IAsyncLifetime
         Assert.Equal((uint)MaxSlots, reply.StorageCount);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_full_warehouse_is_not_charged()
     {
         if (!TablesLoaded()) return;
@@ -138,7 +138,7 @@ public sealed class StorageExtendTests : IAsyncLifetime
         Assert.Equal(left, await MoneyAsync());
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(NotATicket)]
     [InlineData(XdracoTicket)]
     public async Task An_item_that_is_no_warehouse_ticket_adds_no_slots(int itemIndex)

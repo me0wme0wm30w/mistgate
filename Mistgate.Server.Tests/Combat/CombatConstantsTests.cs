@@ -8,7 +8,7 @@ namespace Mistgate.Server.Tests.Combat;
 /// <summary>SYSTEM_DATA combat constants: the real table, the operator overrides and the context pairs.</summary>
 public sealed class CombatConstantsTests
 {
-    [Fact]
+    [GameDataFact]
     public void Loaded_from_SYSTEM_DATA()
     {
         var constants = new CombatConstantsRegistry(TestServer.Data, new ServerConfig()).Current;
@@ -20,7 +20,7 @@ public sealed class CombatConstantsTests
         Assert.False(constants.MonsterKillFloor);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Operator_overrides_by_column_name()
     {
         var config = new ServerConfig

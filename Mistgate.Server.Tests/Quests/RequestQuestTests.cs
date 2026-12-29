@@ -85,7 +85,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
         return client.RunAsync<QuestService>((quests, ctx) => quests.MarkCompletableAsync(ctx, client.CharacterId, requestId));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Every_request_row_is_a_request_quest_with_one_mission()
     {
         var rows = TestServer.Data.Table("QUEST_REQUEST").Rows.ToList();
@@ -101,7 +101,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
         });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_request_is_accepted_progressed_by_its_mission_and_handed_in_for_its_rewards()
     {
         var client = await PlayerAsync();
@@ -122,7 +122,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
         Assert.True((await _server.CharacterAsync(client.CharacterId)).Level > 1);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_request_cannot_be_handed_in_before_its_objective_is_done()
     {
         var client = await PlayerAsync();
@@ -134,7 +134,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
         Assert.Equal(QuestState.InProgress, (await _server.QuestAsync(client.CharacterId, KillRequest))!.State);
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(1)]
     [InlineData(2)]
     [InlineData(8)]
@@ -152,7 +152,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
         Assert.Contains(end.RewardItem, item => item.ItemIndex == (uint)expected);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_request_is_refused_until_its_open_condition_holds()
     {
         var low = await PlayerAsync(level: 119);
@@ -163,7 +163,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
         Assert.False(await AcceptAsync(high, FollowUpRequest));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Accepting_another_request_abandons_the_one_in_progress()
     {
         var client = await PlayerAsync(level: 120);
@@ -180,7 +180,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
         Assert.True(await AcceptAsync(client, LevelRequest));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Finishing_a_request_announces_the_requests_it_opens()
     {
         var client = await PlayerAsync(level: 120);
@@ -194,7 +194,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
         Assert.True(await AcceptAsync(client, FollowUpRequest));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_quest_list_carries_known_taken_and_finished_requests()
     {
         var client = await PlayerAsync(level: 120);
@@ -214,7 +214,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
         Assert.Contains(list.ImmediatelyCompleteInfos, info => info.QuestType == QuestTable.RequestQuestType);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_request_waiting_for_its_reward_is_not_handed_in_by_the_login_repair()
     {
         var client = await PlayerAsync();
@@ -226,7 +226,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
         Assert.Equal(QuestState.Completable, (await _server.QuestAsync(client.CharacterId, KillRequest))!.State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_mystery_quest_waiting_for_a_request_opens_once_it_is_finished()
     {
         var client = await PlayerAsync(level: 60);
@@ -240,7 +240,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
             Assert.True(await relations.CanAcceptAsync(client.CharacterId, MysteryAfterRequest)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Ending_an_unfinished_request_through_the_quest_end_is_refused()
     {
         var client = await PlayerAsync();
@@ -256,7 +256,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
             end => end.Result == 0);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_request_waiting_for_its_reward_is_kept_when_another_is_accepted()
     {
         var client = await PlayerAsync(level: 120);
@@ -278,7 +278,7 @@ public sealed class RequestQuestTests : IAsyncLifetime
             .SingleOrDefaultAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Request_progress_is_stored_with_the_request_quest_type()
     {
         var client = await PlayerAsync();

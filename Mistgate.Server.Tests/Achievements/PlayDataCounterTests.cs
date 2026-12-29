@@ -42,7 +42,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
             .SingleOrDefaultAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_monster_kill_counts_overall_by_grade_and_by_that_monster_only()
     {
         const int fieldBoss = 1000202;
@@ -56,7 +56,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(43102));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Named_monsters_of_a_stage_count_on_that_stage_only()
     {
         const int phantasiaValleyFirstFloor = 201004040;
@@ -69,7 +69,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(1, await CountAsync(4304));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Changed_counters_are_pushed_to_the_player_in_one_sync()
     {
         await RecordAsync(PlayDataEvents.MonsterKilled(1, grade: 1, stageId: 0));
@@ -80,7 +80,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(1, counted[4302]);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Concurrent_counts_of_one_counter_are_all_kept()
     {
         const int counts = 20;
@@ -95,7 +95,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(counts, await CountAsync(201));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Concurrent_first_counts_sharing_a_counter_keep_every_counter()
     {
         int[] namedMonsters =
@@ -115,7 +115,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
                 && playData.Count == 1)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Counts_of_several_characters_recorded_together_all_apply()
     {
         var other = await _server.CreateCharacterAsync(level: 30);
@@ -137,7 +137,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
             .SingleAsync()));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_stat_refresh_counts_the_power_even_when_it_did_not_rise()
     {
         var power = 0;
@@ -153,7 +153,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(power, await CountAsync(301));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_reach_counter_keeps_the_highest_value_reached()
     {
         await RecordAsync(PlayDataEvents.LevelReached(), 30);
@@ -163,7 +163,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(30, await CountAsync(100190));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_growth_stage_counts_on_its_own_counter_by_key()
     {
         const int vermilionBird = 2;
@@ -176,7 +176,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(3, await CountAsync(7801));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_threshold_counter_holds_one_once_the_total_is_reached()
     {
         await RecordAsync(PlayDataEvents.ClosedTrainingTotalReached(), 100);
@@ -188,7 +188,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(1, await CountAsync(11001));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_enhancement_counts_attempts_outcomes_and_levels()
     {
         const int weapon = 2;
@@ -205,7 +205,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(1702));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_enhancement_jumping_several_levels_counts_every_level_it_passes()
     {
         const int weapon = 2;
@@ -218,7 +218,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(17831));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Gathering_counts_overall_and_by_object_type()
     {
         const int herb = 1;
@@ -231,7 +231,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(100102));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Inner_force_counts_per_panel_and_for_all_panels()
     {
         const int muscleStrengthManual = 1001;
@@ -244,7 +244,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(51313));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Guild_creation_counts_creation_and_creation_or_join()
     {
         await RecordAsync(PlayDataEvents.GuildCreated());
@@ -254,7 +254,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(0, await CountAsync(5601));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_first_presence_of_a_day_counts_once_and_achievements_see_it_at_once()
     {
         const int signInThreeTimes = 15301;
@@ -272,7 +272,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.True(achieved);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Loading_the_same_stage_again_is_no_new_entry()
     {
         var magicSquare = TestServer.Data.Stages.Values.First(stage => stage.StageType == "103").StageID;
@@ -286,7 +286,7 @@ public sealed class PlayDataCounterTests : IAsyncLifetime
         Assert.Equal(2, await CountAsync(4503));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Entering_the_same_stage_after_logging_out_is_a_new_entry()
     {
         var magicSquare = TestServer.Data.Stages.Values.First(stage => stage.StageType == "103").StageID;

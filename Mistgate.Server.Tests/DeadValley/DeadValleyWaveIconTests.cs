@@ -52,7 +52,7 @@ public sealed class DeadValleyWaveIconTests : IAsyncLifetime
             .SelectMany(removed => removed.ObjectIdList)
             .ToList();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_moment_icon_goes_once_all_its_bosses_are_dead()
     {
         if (!_populated) return;
@@ -78,7 +78,7 @@ public sealed class DeadValleyWaveIconTests : IAsyncLifetime
         Assert.DoesNotContain(Row(SmallBossWave), Waves.Icons(_zone.Uid)!);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_lightning_icon_gives_way_to_the_next_phase()
     {
         if (!_populated) return;
@@ -96,7 +96,7 @@ public sealed class DeadValleyWaveIconTests : IAsyncLifetime
         Assert.DoesNotContain(Row(FirstLightning), Waves.Icons(_zone.Uid)!);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fighter_joining_late_is_shown_the_icons_on_the_map()
     {
         if (!_populated) return;
@@ -118,7 +118,7 @@ public sealed class DeadValleyWaveIconTests : IAsyncLifetime
         Assert.Equal([Row(SmallBossWave)], listed.ObjectIdList);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_beaten_boss_or_stone_never_comes_back_on_its_own()
     {
         if (!_populated) return;

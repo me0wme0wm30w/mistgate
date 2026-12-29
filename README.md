@@ -29,31 +29,28 @@ values the client does not carry are operator settings rather than hardcoded gue
 - Optional clustering: several server processes sharing state through Redis.
 - SQLite (default) or PostgreSQL, Docker images and compose files for production, development and clusters.
 
-## Requirements
-
-- .NET 10 SDK
-- The game's PC client, and its data tables and navmesh exported into `Mistgate.Server/GameData/`
-  (see [Mistgate.Server/GameData/README.md](Mistgate.Server/GameData/README.md))
-- Optional: PostgreSQL 16, Redis 7 (cluster mode), Docker
-
 ## Getting started
+
+**Follow [docs/setup.md](docs/setup.md)**: the complete guide from a fresh clone to logging in, with the Docker quick
+start and troubleshooting.
+
+In short (.NET 10 SDK, your own installed client):
 
 ```sh
 dotnet build Mistgate.sln
 cd Mistgate.Server
+dotnet run -- setup --client "<client install folder>" --point-client   # writes appsettings.local.json
+dotnet run -- check                                                      # lists what is still missing
 dotnet run
 ```
 
-By default the server listens on HTTP 8080 (front, client bootstrap, patch CDN), 7000 (Front) and 7100 (Gateway), and
-stores its data in a local SQLite database. Settings live in `Mistgate.Server/appsettings.json` under `Mistgate`.
-Values specific to your installation go in `Mistgate.Server/appsettings.local.json` (git-ignored): the client versions you
-accept (`ClientVersions`) and the content CDN your client patches from (`PatchRootUrl`, `PatchSubPath`, as reported by
-your client's live version check). Clients download patches straight from that CDN; the server never relays game content.
-On first start the server creates `auth.secret` next to the database; keep it private.
+The repository contains no game data and no keys. You supply the data tables and navmesh from your own client (or let
+the built-in updater fetch the tables), plus a few client-specific settings in `Mistgate.Server/appsettings.local.json`
+(template: [appsettings.local.example.json](Mistgate.Server/appsettings.local.example.json)). At every start the server
+logs a checklist of anything still missing. Release builds for Windows, Linux and macOS are attached to the GitHub
+releases.
 
-Point the client's server info URL at `http://<host>:8080/` to connect.
-
-For Docker, PostgreSQL, backups and running several nodes, see [DEPLOY.md](DEPLOY.md).
+For Docker, PostgreSQL, backups, the updater and running several nodes, see [DEPLOY.md](DEPLOY.md).
 
 ## Project layout
 
@@ -75,8 +72,10 @@ Project references are layered and enforced by the build (`DisableTransitiveProj
 ## Tests
 
 ```sh
-dotnet test Mistgate.Server.Tests
+dotnet test Mistgate.sln
 ```
+
+Tests that need the real game data are skipped when `Mistgate.Server/GameData` has none.
 
 ## Contributing
 

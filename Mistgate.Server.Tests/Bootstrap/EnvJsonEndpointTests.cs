@@ -11,7 +11,7 @@ namespace Mistgate.Server.Tests.Bootstrap;
 /// </summary>
 public sealed class EnvJsonEndpointTests
 {
-    [Fact]
+    [GameDataFact]
     public async Task The_service_fields_carry_the_configured_prefix()
     {
         await using var host = await AdminTestHost.StartAsync(

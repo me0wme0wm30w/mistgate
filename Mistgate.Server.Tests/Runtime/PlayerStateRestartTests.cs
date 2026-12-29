@@ -38,7 +38,7 @@ public sealed class PlayerStateRestartTests : IAsyncLifetime
         .Select(row => row.Int("DropItemGenObject"))
         .First(objectId => _server.Get<WorldObjectRegistry>().Def(objectId) is not null);
 
-    [Fact]
+    [GameDataFact]
     public async Task A_death_drop_lies_at_the_same_spot_with_the_same_goods_and_owner()
     {
         var now = DateTime.UtcNow;
@@ -58,7 +58,7 @@ public sealed class PlayerStateRestartTests : IAsyncLifetime
         Assert.Equal(20, restored.Position.Y);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Pickup_counts_keep_their_window()
     {
         var now = DateTime.UtcNow;
@@ -71,7 +71,7 @@ public sealed class PlayerStateRestartTests : IAsyncLifetime
         Assert.Equal(2, _restarted.Get<DeathDropRegistry>().PickupsOf(9, DateTime.UtcNow));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_aggressor_stays_marked_until_its_mark_ends()
     {
         var until = _server.Get<PkAggressorRegistry>().Mark(1, 2, DateTime.UtcNow);
@@ -84,7 +84,7 @@ public sealed class PlayerStateRestartTests : IAsyncLifetime
         Assert.False(aggressors.IsAggressor(1, until.AddSeconds(1)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_area_loot_record_is_kept_for_its_zone()
     {
         var bag = new RewardBag();
@@ -100,7 +100,7 @@ public sealed class PlayerStateRestartTests : IAsyncLifetime
         Assert.Empty(loot.Items(8, FieldStage + 1));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Running_item_cooldowns_keep_their_end()
     {
         var useKey = ItemCooldownRegistry.UseKey(40);
@@ -116,7 +116,7 @@ public sealed class PlayerStateRestartTests : IAsyncLifetime
         Assert.Equal((2, 3), cooldowns.SubCooldowns(4).Select(cooldown => (cooldown.MainType, cooldown.SubType)).Single());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_clan_chat_backlog_is_kept()
     {
         var header = new _chatting_header { Uid = 3, Name = "Speaker" };

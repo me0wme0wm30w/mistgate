@@ -20,7 +20,7 @@ public sealed class LogoutTimeTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task Leaving_the_world_stores_the_logout_time_shown_in_friend_and_guild_lists()
     {
         var me = await _server.CreateCharacterAsync();

@@ -24,7 +24,7 @@ public sealed class QuestRefusalTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task Abandoning_a_quest_that_is_not_in_progress_answers_quest_not_in_progress()
     {
         await _client.SendAsync<CancelSubquestHandler>(new CLIENT_GAME_CANCEL_SUBQUEST { QuestIndex = UnknownQuest });
@@ -34,7 +34,7 @@ public sealed class QuestRefusalTests : IAsyncLifetime
         ErrorClasses.AssertNotice(reply.Result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Handing_in_a_side_quest_that_is_not_done_answers_not_completed_yet()
     {
         await _client.SendAsync<CommitSubquestHandler>(new CLIENT_GAME_COMMIT_SUBQUEST { QuestIndex = UnknownQuest });
@@ -44,7 +44,7 @@ public sealed class QuestRefusalTests : IAsyncLifetime
         ErrorClasses.AssertNotice(reply.Result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_daily_homework_bonus_without_a_row_answers_no_additional_reward()
     {
         await _client.SendAsync<RewardDailyhomeworkPlusrewardHandler>(
@@ -56,7 +56,7 @@ public sealed class QuestRefusalTests : IAsyncLifetime
         ErrorClasses.AssertNotice(reply.Result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_unknown_episode_reward_answers_quest_not_in_progress()
     {
         await _client.SendAsync<EndquestRelationPlusrewardHandler>(

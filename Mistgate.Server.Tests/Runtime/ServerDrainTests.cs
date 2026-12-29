@@ -34,7 +34,7 @@ public sealed class ServerDrainTests : IAsyncLifetime
 
     private ServerDrainRegistry Drain => _server.Get<ServerDrainRegistry>();
 
-    [Fact]
+    [GameDataFact]
     public async Task Logins_are_accepted_until_the_drain_begins()
     {
         var playerKey = await _server.WithDbAsync(db => db.Accounts.Select(account => account.PlayerKey).FirstAsync());
@@ -45,7 +45,7 @@ public sealed class ServerDrainTests : IAsyncLifetime
         Assert.Equal(0, reply.Result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_draining_server_refuses_new_logins()
     {
         Assert.True(await Drain.BeginAsync());
@@ -66,7 +66,7 @@ public sealed class ServerDrainTests : IAsyncLifetime
         Assert.Equal((int)PacketError.AuthErrorServerChecking, auth.Result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_draining_server_refuses_new_dungeon_entries()
     {
         await Drain.BeginAsync();
@@ -80,7 +80,7 @@ public sealed class ServerDrainTests : IAsyncLifetime
         Assert.Empty(_server.Get<InstanceRegistry>().All);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Everyone_online_is_told_once()
     {
         Assert.True(await Drain.BeginAsync());
@@ -90,7 +90,7 @@ public sealed class ServerDrainTests : IAsyncLifetime
         Assert.Equal(_server.Get<ServerConfig>().RuntimeState.DrainNotice, notice.Message);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Players_still_online_after_the_grace_period_are_saved_and_disconnected()
     {
         await Drain.BeginAsync();

@@ -32,7 +32,7 @@ public sealed class ExpBoosterCheckpointTests : IAsyncLifetime
         return seconds;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_checkpoint_writes_the_seconds_spent_so_far()
     {
         var booster = _server.Get<ExpBoosterRegistry>();

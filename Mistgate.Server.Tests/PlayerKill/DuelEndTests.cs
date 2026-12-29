@@ -51,7 +51,7 @@ public sealed class DuelEndTests : IAsyncLifetime
     private static GAME_CLIENT_DUEL_END EndOf(TestClient client) =>
         Assert.Single(client.Received<GAME_CLIENT_DUEL_END>(PacketType.GameClientDuelEnd));
 
-    [Fact]
+    [GameDataFact]
     public async Task A_duel_lasts_the_configured_time_after_its_countdown()
     {
         var before = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -62,7 +62,7 @@ public sealed class DuelEndTests : IAsyncLifetime
         Assert.InRange(endsAtMs - before, (long)length.TotalMilliseconds - 1000, (long)length.TotalMilliseconds + 1000);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_duel_whose_time_is_up_ends_without_a_winner()
     {
         await StartDuelAsync();
@@ -84,7 +84,7 @@ public sealed class DuelEndTests : IAsyncLifetime
         }
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_duelist_who_leaves_its_zone_loses()
     {
         await StartDuelAsync();
@@ -96,7 +96,7 @@ public sealed class DuelEndTests : IAsyncLifetime
         Assert.Equal(_first.CharacterId, EndOf(_second).LoserUid);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_duelist_who_warps_away_loses_and_keeps_the_duel_cooldown()
     {
         await StartDuelAsync();
@@ -114,7 +114,7 @@ public sealed class DuelEndTests : IAsyncLifetime
         Assert.True(cooldown);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_duelist_killed_by_someone_else_ends_the_duel_without_a_winner()
     {
         await StartDuelAsync();
@@ -130,7 +130,7 @@ public sealed class DuelEndTests : IAsyncLifetime
         Assert.Equal(0, EndOf(_second).WinnerUid);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_duel_end_starts_the_cooldown_before_the_next_request()
     {
         await StartDuelAsync();

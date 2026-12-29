@@ -3,6 +3,7 @@ using Mistgate.Game.Costs;
 using Mistgate.Game.Items.Transcendence;
 using Mistgate.Protocol;
 using Mistgate.Server.Handlers.Game.Item;
+using Mistgate.Server.Tests.Infrastructure;
 using Xunit;
 
 namespace Mistgate.Server.Tests.Items;
@@ -69,7 +70,7 @@ public sealed class MagicStoneSpecialEnhancementTests : IAsyncLifetime
         return Assert.Single(replies);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_success_raises_the_step_pays_the_price_counts_and_adds_the_step_stats()
     {
         await PayableAsync();
@@ -90,7 +91,7 @@ public sealed class MagicStoneSpecialEnhancementTests : IAsyncLifetime
         Assert.Equal(1, await _bed.PlayDataAsync(Successes));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_failure_keeps_the_magic_stone_and_still_costs_and_counts()
     {
         await PayableAsync();
@@ -106,7 +107,7 @@ public sealed class MagicStoneSpecialEnhancementTests : IAsyncLifetime
         Assert.Equal(1, await _bed.PlayDataAsync(Failures));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_great_failure_destroys_the_magic_stone_frees_its_slot_and_leaves_pieces()
     {
         await PayableAsync();
@@ -123,7 +124,7 @@ public sealed class MagicStoneSpecialEnhancementTests : IAsyncLifetime
         Assert.Equal(1, await _bed.PlayDataAsync(Failures));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_booster_is_used_up_and_turns_a_roll_above_the_base_rate_into_a_success()
     {
         await PayableAsync(booster: true);
@@ -135,7 +136,7 @@ public sealed class MagicStoneSpecialEnhancementTests : IAsyncLifetime
         Assert.Equal(0, await _bed.CountItemAsync(Booster));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Without_the_stone_nothing_is_paid_and_nothing_counts()
     {
         await _bed.SeedCurrencyAsync(MoneyId.Darksteel, 1000000);
@@ -150,7 +151,7 @@ public sealed class MagicStoneSpecialEnhancementTests : IAsyncLifetime
         Assert.Equal(0, await _bed.PlayDataAsync(Attempts));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_magic_stone_at_the_last_step_cannot_go_further()
     {
         await _bed.SetTranceStepAsync(_magicStone, 7);
@@ -163,7 +164,7 @@ public sealed class MagicStoneSpecialEnhancementTests : IAsyncLifetime
         Assert.Equal(0, await _bed.PlayDataAsync(Attempts));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Another_kind_of_item_is_refused()
     {
         var treasure = await _bed.SeedItemAsync(SpiritTreasure);

@@ -75,7 +75,7 @@ public sealed class CompeteRaidTests : IAsyncLifetime
         return (raid, _server.Get<InstanceRegistry>().Find(raid.Uid)!.Zone, teamA, teamB);
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_two_raids_take_turns_week_by_week()
     {
         var rules = _server.Get<CompeteRaidRulesRegistry>();
@@ -94,7 +94,7 @@ public sealed class CompeteRaidTests : IAsyncLifetime
         Assert.NotNull(_raid);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_raid_needs_its_minimum_of_players_and_an_open_schedule()
     {
         if (_raid is null) return;
@@ -109,7 +109,7 @@ public sealed class CompeteRaidTests : IAsyncLifetime
         Assert.Null(Raids.Of(teamA[0].CharacterId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_last_hit_on_the_boss_wins_the_raid_for_its_team()
     {
         if (_raid is null) return;
@@ -150,7 +150,7 @@ public sealed class CompeteRaidTests : IAsyncLifetime
         Assert.Equal(raid.PhaseEndsAt, _server.Get<InstanceRegistry>().Find(raid.Uid)!.ExitAt);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_boss_still_standing_when_the_time_runs_out_means_defeat_for_both_teams()
     {
         if (_raid is null) return;
@@ -175,7 +175,7 @@ public sealed class CompeteRaidTests : IAsyncLifetime
         Assert.Equal(0, await CounterAsync(_server, teamA[0].CharacterId, Won));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_raider_who_leaves_early_gets_nothing()
     {
         if (_raid is null) return;
@@ -195,7 +195,7 @@ public sealed class CompeteRaidTests : IAsyncLifetime
         Assert.Equal(1, await CounterAsync(_server, teamB[0].CharacterId, Played));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_boss_killed_by_reflected_damage_falls_to_the_reflecting_team()
     {
         if (_raid is null) return;

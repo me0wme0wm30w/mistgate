@@ -66,7 +66,7 @@ public sealed class DeadValleyBattleWindowTests : IAsyncLifetime
         return battle;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_entrant_after_the_battle_time_starts_a_new_battle_with_its_own_moments()
     {
         if (!_populated) return;
@@ -87,7 +87,7 @@ public sealed class DeadValleyBattleWindowTests : IAsyncLifetime
         Assert.NotEmpty(icons);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_late_entrant_fights_until_the_running_battle_ends()
     {
         if (!_populated) return;
@@ -103,7 +103,7 @@ public sealed class DeadValleyBattleWindowTests : IAsyncLifetime
             Assert.Equal(battle.EndsAt, (await dungeons.StayAsync(_second.CharacterId, DungeonService.DeadValley))!.Time));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fighter_away_when_its_battle_ended_is_finished_and_frees_the_battle()
     {
         if (!_populated) return;
@@ -122,7 +122,7 @@ public sealed class DeadValleyBattleWindowTests : IAsyncLifetime
         });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_ended_battle_and_the_next_one_both_survive_a_restart()
     {
         if (!_populated) return;

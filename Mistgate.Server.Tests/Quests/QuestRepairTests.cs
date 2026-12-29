@@ -27,7 +27,7 @@ public sealed class QuestRepairTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_completable_middle_row_moves_on_to_the_next_row_without_pushing_update_quest()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.MoveThenPhase, QuestState.Completable, 1);
@@ -41,7 +41,7 @@ public sealed class QuestRepairTests : IAsyncLifetime
         Assert.Equal(2, await WireStateAsync(StoryQuests.MoveThenPhase));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_completable_last_row_completes_the_quest_and_adds_the_next_step()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.MoveThenPhase, QuestState.Completable, 2);
@@ -54,7 +54,7 @@ public sealed class QuestRepairTests : IAsyncLifetime
         Assert.Equal(QuestState.InProgress, next!.State);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task In_progress_and_completed_quests_are_left_alone()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.MoveThenPhase, QuestState.InProgress, 1);

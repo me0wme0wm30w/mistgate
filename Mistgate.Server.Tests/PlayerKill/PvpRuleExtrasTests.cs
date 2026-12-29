@@ -47,7 +47,7 @@ public sealed class PvpRuleExtrasTests : IAsyncLifetime
     private static PlayerStrike Strike(PlayerEntity attacker) => new(
         attacker, 0, 1, null, 500, SkillDamage.None, [], 1, new BuffCaster(1, (ulong)attacker.CharacterId), false);
 
-    [Fact]
+    [GameDataFact]
     public void The_most_chaotic_grade_deals_its_penalty_less_damage()
     {
         var registry = _server.Get<PlayerDamageRegistry>();
@@ -65,7 +65,7 @@ public sealed class PvpRuleExtrasTests : IAsyncLifetime
         Assert.Equal((long)expected, cut.Damage);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Wanted_targets_take_the_attackers_wanted_damage_boost()
     {
         var attacker = Stats((StatusId.PhysicalAttack, 10_000), (StatusId.AtkWantedDamage, 2000));
@@ -83,7 +83,7 @@ public sealed class PvpRuleExtrasTests : IAsyncLifetime
         Assert.True(Roll(new PvpTargetTraits(false, true)) > Roll(PvpTargetTraits.None));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Pvp_stun_and_knock_down_resistances_lower_the_crowd_control_chance()
     {
         var stun = new SkillAttackEffect(1, 1, [], 2, 1, 0);
@@ -96,7 +96,7 @@ public sealed class PvpRuleExtrasTests : IAsyncLifetime
         Assert.False(PvpResist.CrowdControlLands(knockDown, null, Stats((StatusId.PvpKnockDownResist, 2000)), Random.Shared));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Duels_matches_and_stages_without_pvp_force_their_pk_mode()
     {
         var field = new Zone(93_002, 300330);
@@ -124,7 +124,7 @@ public sealed class PvpRuleExtrasTests : IAsyncLifetime
         Assert.Equal(PkModes.Match, _server.Get<PvpArenaRegistry>().ForcedMode(valleyZone, fighter.CharacterId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_aggressor_mark_is_shown_again_after_a_warp()
     {
         var zone = new Zone(93_005, 300330);
@@ -138,7 +138,7 @@ public sealed class PvpRuleExtrasTests : IAsyncLifetime
         Assert.Equal(0, before.ToAppear().PkAssault);
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_dragon_rage_gauge_fills_to_its_maximum_and_pays_the_ultimate()
     {
         var vitals = _server.Get<VitalsRegenRegistry>();

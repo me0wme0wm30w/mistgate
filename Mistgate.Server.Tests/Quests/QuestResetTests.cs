@@ -30,7 +30,7 @@ public sealed class QuestResetTests : IAsyncLifetime
         return _client.RunAsync<QuestLogService>((questLog, _) => questLog.ResetAsync(_characterId, questIndex));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_running_row_goes_back_to_its_own_start()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.KillThree, QuestState.InProgress, 2);
@@ -41,7 +41,7 @@ public sealed class QuestResetTests : IAsyncLifetime
         Assert.Equal((QuestState.InProgress, 0), (quest!.State, quest.CurrentCount));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_running_second_row_keeps_the_first_rows_progress()
     {
         await _server.AddQuestAsync(_characterId, StoryQuests.MoveThenPhase, QuestState.InProgress, 1);
@@ -52,7 +52,7 @@ public sealed class QuestResetTests : IAsyncLifetime
         Assert.Equal(1, quest!.CurrentCount);
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(QuestState.Completable, 3)]
     [InlineData(QuestState.Completed, 3)]
     public async Task A_finished_row_or_quest_is_never_undone(QuestState state, int count)

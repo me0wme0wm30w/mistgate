@@ -32,7 +32,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Theory]
+    [GameDataTheory]
     [InlineData("")]
     [InlineData("00000000000000000000000000000000")]
     public async Task An_account_id_without_a_valid_key_is_refused(string key)
@@ -43,7 +43,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.Null(client.Session.AccountId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_world_select_key_logs_the_account_in_on_its_world()
     {
         var key = await _server.Get<AuthTickets>().IssueAsync(_accountId, worldId: World);
@@ -55,7 +55,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.Equal(World, client.Session.WorldId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Keys_issued_before_a_restart_still_log_in()
     {
         var tickets = _server.Get<AuthTickets>();
@@ -72,7 +72,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.Equal(_characterId, byCharacterKey.Session.CharacterId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Back_to_character_select_logs_in_again_with_the_same_world_select_key()
     {
         var key = await _server.Get<AuthTickets>().IssueAsync(_accountId, worldId: World);
@@ -86,7 +86,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.Equal(World, backToSelect.Session.WorldId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_world_select_key_of_another_account_is_refused()
     {
         var otherAccount = (await _server.CharacterAsync(await _server.CreateCharacterAsync())).AccountId;
@@ -99,7 +99,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.Null(client.Session.AccountId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_character_select_key_logs_in_once()
     {
         var key = await _server.Get<AuthTickets>().IssueAsync(_accountId, _characterId, World);
@@ -112,7 +112,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.Null(replay.Session.AccountId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_key_handed_out_before_a_kick_is_refused()
     {
         var key = await _server.Get<AuthTickets>().IssueAsync(_accountId, worldId: World);
@@ -129,7 +129,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.Null(client.Session.AccountId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task After_a_restart_a_key_of_another_account_is_refused()
     {
         var otherAccount = (await _server.CharacterAsync(await _server.CreateCharacterAsync())).AccountId;
@@ -142,7 +142,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.Null(client.Session.AccountId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_pending_transit_logs_in_only_with_the_key_its_client_holds()
     {
         var heldKey = await HeldKeyAsync(_characterId);
@@ -161,7 +161,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.Equal(2, withHeldKey.Session.WorldId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_pending_transit_logs_in_with_the_world_select_key_used_at_login()
     {
         var worldKey = await LoggedInWorldKeyAsync();
@@ -173,7 +173,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.Equal(2, client.Session.WorldId);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_server_transfer_reconnect_with_the_world_select_key_lands_on_the_target_world()
     {
         var worldKey = await LoggedInWorldKeyAsync();
@@ -186,7 +186,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.Null(await _server.Get<WorldRegistry>().TransitOfAsync(_accountId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_server_transfer_transit_is_used_up_by_its_login()
     {
         var heldKey = await HeldKeyAsync(_characterId);
@@ -199,7 +199,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.Null(await _server.Get<WorldRegistry>().TransitOfAsync(_accountId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_key_handed_out_before_the_pending_transit_keeps_the_transit_world()
     {
         var character = await _server.CharacterAsync(_characterId);
@@ -213,7 +213,7 @@ public sealed class GatewayAuthTests : IAsyncLifetime
         Assert.NotNull(await _server.Get<WorldRegistry>().TransitOfAsync(_accountId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fresh_login_after_a_stale_transit_drops_the_transit()
     {
         var stale = new WorldTransit(_accountId, _characterId, TransServerType.Expedition, 2, UnixTime.Now - 10);

@@ -60,7 +60,7 @@ public sealed class GachaPullTests : IAsyncLifetime
         return _client.Received<GAME_CLIENT_GACHA_PULL>(PacketType.GameClientGachaPull).Single().Result;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_pull_cannot_be_paid_in_a_currency_the_gacha_does_not_take()
     {
         if (!TablesLoaded()) return;
@@ -74,7 +74,7 @@ public sealed class GachaPullTests : IAsyncLifetime
         Assert.Equal(0, await ItemCountAsync());
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(0u)]
     [InlineData((uint)MoneyId.Gold)]
     public async Task A_pull_is_paid_in_the_gachas_own_currency(uint moneyType)
@@ -88,7 +88,7 @@ public sealed class GachaPullTests : IAsyncLifetime
         Assert.True(await ItemCountAsync() > 0);
     }
 
-    [Theory]
+    [GameDataTheory]
     [InlineData(0u)]
     [InlineData((uint)MoneyId.Copper)]
     public async Task A_gacha_without_ticket_or_price_gives_nothing(uint moneyType)

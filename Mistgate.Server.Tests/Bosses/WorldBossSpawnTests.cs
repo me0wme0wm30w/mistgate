@@ -46,7 +46,7 @@ public sealed class WorldBossSpawnTests : IAsyncLifetime
     private List<MonsterEntity> LivingBosses() =>
         BossZone.Monsters.Values.Where(monster => monster.MonsterId == BossId && !monster.Dead).ToList();
 
-    [Fact]
+    [GameDataFact]
     public async Task The_boss_appears_at_its_map_marker_once_and_its_world_is_told()
     {
         await Clock.AppearDueAsync(Schedule, Start.AddSeconds(30));
@@ -65,7 +65,7 @@ public sealed class WorldBossSpawnTests : IAsyncLifetime
         Assert.Contains((uint)BossId, list.BossTidList);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_boss_whose_time_is_up_leaves_and_the_state_counts_down_to_the_next_appearance()
     {
         var timed = Schedule with { LifetimeSeconds = 60 };
@@ -100,7 +100,7 @@ public sealed class WorldBossSpawnTests : IAsyncLifetime
         });
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_killed_boss_is_announced_gone_and_its_body_removed_once_cleared()
     {
         await Clock.AppearDueAsync(Schedule, Start.AddSeconds(10));
@@ -124,7 +124,7 @@ public sealed class WorldBossSpawnTests : IAsyncLifetime
         Assert.Empty(LivingBosses());
     }
 
-    [Fact]
+    [GameDataFact]
     public void Regular_spawns_leave_scheduled_bosses_out()
     {
         var schedules = _server.Get<BossScheduleRegistry>();
@@ -136,7 +136,7 @@ public sealed class WorldBossSpawnTests : IAsyncLifetime
         Assert.DoesNotContain(zone.Monsters.Values, monster => monster.MonsterId == BossId);
     }
 
-    [Fact]
+    [GameDataFact]
     public void Rows_that_do_not_name_a_boss_grade_monster_are_not_placed()
     {
         var schedules = _server.Get<BossScheduleRegistry>();

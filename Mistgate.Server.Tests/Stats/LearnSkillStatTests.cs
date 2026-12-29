@@ -24,7 +24,7 @@ public sealed class LearnSkillStatTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task Learning_a_skill_sends_the_new_stats()
     {
         await _client.SendAsync<LearnSkillHandler>(new _packet_c_learnSkill { Skillindex = FreeSkill });

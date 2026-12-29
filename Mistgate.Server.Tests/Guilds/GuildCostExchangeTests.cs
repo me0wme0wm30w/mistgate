@@ -34,7 +34,7 @@ public sealed class GuildCostExchangeTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _server.DisposeAsync();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_donation_sends_the_balances_it_changed()
     {
         await _client.SendAsync<GuildCostExchangeHandler>(new CLIENT_GAME_GUILD_COST_EXCHANGE

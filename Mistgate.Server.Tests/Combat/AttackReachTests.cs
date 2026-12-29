@@ -121,7 +121,7 @@ public sealed class AttackReachTests : IAsyncLifetime
             .Select(struck => struck.Uid)
             .ToHashSet();
 
-    [Fact]
+    [GameDataFact]
     public async Task Every_hit_sends_the_monster_hp_that_moves_its_hp_bar()
     {
         var monster = AddMonster(300);
@@ -135,7 +135,7 @@ public sealed class AttackReachTests : IAsyncLifetime
         Assert.Equal((uint)monster.MaxHp, hp.MaxHp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Reflected_damage_sends_the_attacker_the_hp_it_leaves()
     {
         // a monster that cannot dodge: the one attack the cooldown allows lands
@@ -151,7 +151,7 @@ public sealed class AttackReachTests : IAsyncLifetime
         Assert.Equal((uint)Player.Hp, hp.Hp);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_rage_an_attack_gains_is_sent_with_the_attack()
     {
         CharacterStats? stats = null;
@@ -169,7 +169,7 @@ public sealed class AttackReachTests : IAsyncLifetime
         Assert.Equal((uint)rage, info.Rage);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_single_target_attack_hits_one_target_whatever_the_packet_lists()
     {
         var monsters = new[] { AddMonster(300), AddMonster(300, 100), AddMonster(300, -100) };
@@ -179,7 +179,7 @@ public sealed class AttackReachTests : IAsyncLifetime
         Assert.Equal([monsters[0].Uid], Struck());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task An_area_attack_hits_at_most_its_target_value()
     {
         var monsters = Enumerable.Range(0, NormalAttackTargets + 2).Select(index => AddMonster(300, index * 10)).ToList();
@@ -189,7 +189,7 @@ public sealed class AttackReachTests : IAsyncLifetime
         Assert.Equal(monsters.Take(NormalAttackTargets).Select(monster => monster.Uid).ToHashSet(), Struck());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_target_beyond_the_reach_of_the_attack_is_not_hit()
     {
         var near = AddMonster(1400);
@@ -200,7 +200,7 @@ public sealed class AttackReachTests : IAsyncLifetime
         Assert.Equal([near.Uid], Struck());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_start_point_far_from_the_server_position_is_not_taken()
     {
         var faraway = AddMonster(5000);
@@ -211,7 +211,7 @@ public sealed class AttackReachTests : IAsyncLifetime
         Assert.Empty(Struck());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_start_point_near_the_server_position_is_taken()
     {
         await AttackAsync(NormalAttack, NormalAttackRow, [], new _vector3 { X = 100 });

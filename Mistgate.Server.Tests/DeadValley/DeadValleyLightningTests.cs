@@ -75,7 +75,7 @@ public sealed class DeadValleyLightningTests : IAsyncLifetime
         return player;
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_phases_come_with_their_helpers_and_areas_from_the_tables()
     {
         if (!_populated) return;
@@ -103,7 +103,7 @@ public sealed class DeadValleyLightningTests : IAsyncLifetime
         Assert.Equal((6850f, 2450f), (strip.Reach, strip.Width));
     }
 
-    [Fact]
+    [GameDataFact]
     public void The_areas_cover_the_side_platforms_first_then_the_outer_rooms_never_the_centre()
     {
         if (!_populated) return;
@@ -125,7 +125,7 @@ public sealed class DeadValleyLightningTests : IAsyncLifetime
         Assert.False(Struck(first.Concat(second), 5_545, 1_900));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_phase_is_announced_by_its_helper_then_its_circles_strike_every_second()
     {
         if (!_populated) return;
@@ -164,7 +164,7 @@ public sealed class DeadValleyLightningTests : IAsyncLifetime
         Assert.Contains(casts, cast => cast.AttackId == 100147911 && cast.IsLinkAttack);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fighter_killed_by_the_lightning_dies_to_a_monster_and_nobody_scores()
     {
         if (!_populated) return;
@@ -187,7 +187,7 @@ public sealed class DeadValleyLightningTests : IAsyncLifetime
         Assert.Equal(0, fighter.Score);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Phases_already_past_when_a_battle_is_first_seen_strike_at_once()
     {
         if (!_populated) return;
@@ -209,7 +209,7 @@ public sealed class DeadValleyLightningTests : IAsyncLifetime
         Assert.Equal(25, _server.Get<DeadValleyLightningRegistry>().Strikers(_zone.Uid).Count);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_circles_take_no_damage_and_nothing_of_the_lightning_ever_respawns()
     {
         if (!_populated) return;
@@ -234,7 +234,7 @@ public sealed class DeadValleyLightningTests : IAsyncLifetime
         Assert.Empty(Living(FirstHelper));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_lightning_leaves_the_valley_when_the_battle_time_is_over()
     {
         if (!_populated) return;
@@ -249,7 +249,7 @@ public sealed class DeadValleyLightningTests : IAsyncLifetime
         Assert.Empty(_server.Get<DeadValleyLightningRegistry>().Strikers(_zone.Uid));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_lightning_leaves_the_valley_when_the_battle_is_dropped()
     {
         if (!_populated) return;
@@ -265,7 +265,7 @@ public sealed class DeadValleyLightningTests : IAsyncLifetime
         Assert.Empty(_zone.Monsters.Values.Where(monster => monster.MonsterId is FirstHelper));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_battle_first_seen_after_its_time_is_over_gets_no_lightning()
     {
         if (!_populated) return;
@@ -276,7 +276,7 @@ public sealed class DeadValleyLightningTests : IAsyncLifetime
         Assert.Empty(Living(LargeCircle, SmallCircle, Strip, FirstHelper, SecondHelper));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_new_battle_right_after_the_last_one_starts_its_own_schedule()
     {
         if (!_populated) return;
@@ -298,7 +298,7 @@ public sealed class DeadValleyLightningTests : IAsyncLifetime
         Assert.Equal([FirstHelper], Living(FirstHelper));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_lightning_only_strikes_fighters_of_the_battle()
     {
         if (!_populated) return;

@@ -56,7 +56,7 @@ public sealed class BattleRestartTests : IAsyncLifetime
         Phase = GuildWarPhase.Battle,
     };
 
-    [Fact]
+    [GameDataFact]
     public async Task A_dead_valley_fighter_carries_on_with_its_team_and_points()
     {
         var zone = new Zone(900, FieldStage);
@@ -80,7 +80,7 @@ public sealed class BattleRestartTests : IAsyncLifetime
         Assert.Equal("P2", restored.Finish(2)!.Teams.SelectMany(team => team.PlayerResultList).First().NickName);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_reopened_war_battle_takes_over_its_saved_standing()
     {
         var battle = Battle(_server);
@@ -100,7 +100,7 @@ public sealed class BattleRestartTests : IAsyncLifetime
         Assert.Empty(_restarted.Get<GuildWarRegistry>().Capture().Battles.Where(saved => saved.Matches(reopened)).Skip(1));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_called_off_war_cycle_stays_called_off()
     {
         var registry = _server.Get<GuildWarRegistry>();
@@ -113,7 +113,7 @@ public sealed class BattleRestartTests : IAsyncLifetime
         Assert.Contains((GuildWarKind.Siege, site.SiteId, 777L), cancelled);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_dungeon_instance_waits_for_its_members_with_its_time_limit()
     {
         var dungeonId = TestServer.Data.Table("INSTANCE_DUNGEON_INFO").Rows

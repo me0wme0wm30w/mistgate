@@ -2,6 +2,7 @@ using Mistgate.Domain.Growth;
 using Mistgate.Game.Costs;
 using Mistgate.Protocol;
 using Mistgate.Server.Handlers.Game.Item;
+using Mistgate.Server.Tests.Infrastructure;
 using Xunit;
 
 namespace Mistgate.Server.Tests.Items;
@@ -29,7 +30,7 @@ public sealed class ItemResultPushTests : IAsyncLifetime
             .SelectMany(update => update.UpdateItems)
             .ToList();
 
-    [Fact]
+    [GameDataFact]
     public async Task A_legacy_upgrade_pushes_the_upgraded_item_and_the_material()
     {
         var weapon = await _bed.SeedItemAsync(Weapon);
@@ -48,7 +49,7 @@ public sealed class ItemResultPushTests : IAsyncLifetime
         Assert.Equal(((ulong)stone, 2), (stack.ItemInfo.Itemuid, stack.ItemInfo.Itemcount));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Taking_a_jewel_out_pushes_it_into_the_bag()
     {
         var weapon = await _bed.SeedItemAsync(Weapon);

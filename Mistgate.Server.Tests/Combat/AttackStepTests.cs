@@ -116,7 +116,7 @@ public sealed class AttackStepTests : IAsyncLifetime
         Assert.Single(Attacks);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Steps_without_a_step_number_are_told_by_their_attack_id()
     {
         await AcceptedAsync(() => AttackByIdAsync(FourStepSkill, 110201));
@@ -130,14 +130,14 @@ public sealed class AttackStepTests : IAsyncLifetime
         Assert.Equal((int)PacketError.SkillCooltime, await RefusalOfAsync(() => AttackByIdAsync(FourStepSkill, 110201)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_later_step_without_an_open_cast_is_refused()
     {
         Assert.Equal((int)PacketError.SkillNextAttackLink, await RefusalOfAsync(() => AttackAsync(FourStepSkill, 2)));
         Assert.Equal((int)PacketError.SkillNextAttackLink, await RefusalOfAsync(() => ChainAsync(FourStepSkill, 2)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Every_step_of_a_cast_is_accepted_once_and_in_order_up_to_the_link_count()
     {
         for (uint step = 1; step <= 4; step++)
@@ -149,7 +149,7 @@ public sealed class AttackStepTests : IAsyncLifetime
         Assert.Equal((int)PacketError.SkillNextAttackLink, await RefusalOfAsync(() => AttackAsync(FourStepSkill, 5)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Steps_may_come_skipped_or_reordered_but_each_only_once()
     {
         await AcceptedAsync(() => AttackAsync(FourStepSkill, 1));
@@ -161,7 +161,7 @@ public sealed class AttackStepTests : IAsyncLifetime
         await AcceptedAsync(() => AttackAsync(FourStepSkill, 4));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Leaving_the_game_ends_the_open_cast_but_keeps_the_cooldown()
     {
         await AcceptedAsync(() => AttackAsync(FourStepSkill, 1));
@@ -174,7 +174,7 @@ public sealed class AttackStepTests : IAsyncLifetime
         Assert.True(_server.Get<CombatStateRegistry>().IsCooling(_warrior.CharacterId, FourStepSkill));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_step_of_another_skill_than_the_open_cast_is_refused()
     {
         await AcceptedAsync(() => AttackAsync(FourStepSkill, 1));
@@ -182,7 +182,7 @@ public sealed class AttackStepTests : IAsyncLifetime
         Assert.Equal((int)PacketError.SkillNextAttackLink, await RefusalOfAsync(() => AttackAsync(SelfBuffSkill, 2)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_cast_closes_once_its_animation_is_over()
     {
         await AcceptedAsync(() => AttackAsync(FourStepSkill, 1));
@@ -191,7 +191,7 @@ public sealed class AttackStepTests : IAsyncLifetime
         Assert.Equal((int)PacketError.SkillNextAttackLink, await RefusalOfAsync(() => AttackAsync(FourStepSkill, 2)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_chain_continues_the_open_cast()
     {
         await AcceptedAsync(() => AttackAsync(FourStepSkill, 1));
@@ -203,7 +203,7 @@ public sealed class AttackStepTests : IAsyncLifetime
         Assert.Single(_warrior.Received<GAME_CLIENT_ATTACK_CHAIN>(PacketType.GameClientAttackChain));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Crowd_control_silence_and_death_stop_the_next_step()
     {
         var self = BuffRegistry.Player(_warrior.CharacterId);
@@ -218,7 +218,7 @@ public sealed class AttackStepTests : IAsyncLifetime
         Assert.Equal((int)PacketError.SkillCannotUse, await RefusalOfAsync(() => AttackAsync(FourStepSkill, 2)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_refused_step_puts_no_self_buff_on_the_caster_and_gives_no_rage()
     {
         var vitals = _server.Get<VitalsRegenRegistry>();
@@ -231,7 +231,7 @@ public sealed class AttackStepTests : IAsyncLifetime
         Assert.Equal(0, vitals.Find(_warrior.CharacterId)!.Rage);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Normal_attack_steps_are_paced_by_their_animation()
     {
         await AcceptedAsync(() => AttackAsync(NormalAttack, 1));
@@ -244,7 +244,7 @@ public sealed class AttackStepTests : IAsyncLifetime
         Assert.Equal((int)PacketError.SkillCooltime, await RefusalOfAsync(() => AttackAsync(NormalAttack, 1)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_next_skill_of_the_basic_attack_combo_follows_at_once()
     {
         const int NextComboAttack = 10020;

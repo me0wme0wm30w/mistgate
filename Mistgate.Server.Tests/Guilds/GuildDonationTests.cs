@@ -72,7 +72,7 @@ public sealed class GuildDonationTests : IAsyncLifetime
         return _client.Received<GAME_CLIENT_GUILD_DONATION>(PacketType.GameClientGuildDonation).Single().Result;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_locked_stack_does_not_pay_a_donation()
     {
         if (!TablesLoaded()) return;
@@ -84,7 +84,7 @@ public sealed class GuildDonationTests : IAsyncLifetime
         Assert.Equal(0, await RewardAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Locked_stacks_do_not_make_up_a_short_unlocked_stack()
     {
         if (!TablesLoaded()) return;
@@ -97,7 +97,7 @@ public sealed class GuildDonationTests : IAsyncLifetime
         Assert.Equal(0, await RewardAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Unlocked_stacks_pay_the_donation()
     {
         if (!TablesLoaded()) return;
@@ -111,7 +111,7 @@ public sealed class GuildDonationTests : IAsyncLifetime
         Assert.True(await RewardAsync() > 0);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_stacks_a_donation_used_are_sent()
     {
         if (!TablesLoaded()) return;
@@ -127,7 +127,7 @@ public sealed class GuildDonationTests : IAsyncLifetime
         Assert.Equal(2, _client.Received<_packet_s_change_item_stack>(PacketType.GameClientChangeItemStack).Count);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_building_step_is_not_paid_with_locked_items()
     {
         if (!TablesLoaded()) return;

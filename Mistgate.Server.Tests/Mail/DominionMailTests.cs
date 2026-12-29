@@ -97,7 +97,7 @@ public sealed class DominionMailTests : IAsyncLifetime
         return _server.WithDbAsync(db => db.Set<MailMessage>().CountAsync(mail => mail.ReceiverId == _member));
     }
 
-    [Fact]
+    [GameDataFact]
     public void Rules_come_from_system_data()
     {
         var kingRule = DominionMailRule.For(TestServer.Data, 2001);
@@ -107,7 +107,7 @@ public sealed class DominionMailTests : IAsyncLifetime
         Assert.Equal(new DominionMailRule(15, 4, 1500, 259200), emperorRule);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_proclamation_costs_its_gold_lives_three_days_and_a_second_one_hits_the_cool_time()
     {
         await GiveGoldAsync(1000);
@@ -128,7 +128,7 @@ public sealed class DominionMailTests : IAsyncLifetime
         Assert.Equal(1, await MailsToMemberAsync());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Not_enough_gold_sends_nothing()
     {
         await GiveGoldAsync(399);

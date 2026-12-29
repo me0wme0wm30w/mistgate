@@ -49,13 +49,13 @@ public sealed class PrivacyEndpointTests : IAsyncLifetime
         Assert.Equal(birth, reply.GetProperty("Birth").GetString());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_check_of_an_account_without_details_answers_empty_details()
     {
         AssertShape(await CheckAsync(), "", "");
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Details_stored_by_the_change_are_answered_by_the_check()
     {
         var response = await _http.PostAsync("/auth/privacy",

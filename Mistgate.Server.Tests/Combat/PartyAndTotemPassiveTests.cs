@@ -118,7 +118,7 @@ public sealed class PartyAndTotemPassiveTests : IAsyncLifetime
             NullLogger<PassiveTotemRegistry>.Instance);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_party_buff_link_reaches_the_owner_and_its_nearby_party()
     {
         await FormPartyAsync();
@@ -130,7 +130,7 @@ public sealed class PartyAndTotemPassiveTests : IAsyncLifetime
         Assert.True(Has(_member, PartyCritBuff));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Without_a_party_the_party_buff_stays_with_the_owner()
     {
         var monster = AddMonster(870_002, 0, 200);
@@ -141,7 +141,7 @@ public sealed class PartyAndTotemPassiveTests : IAsyncLifetime
         Assert.False(Has(_member, PartyCritBuff));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Buff_target_type_three_skips_the_owner_and_four_includes_it()
     {
         await FormPartyAsync();
@@ -153,7 +153,7 @@ public sealed class PartyAndTotemPassiveTests : IAsyncLifetime
         Assert.True(Has(_member, PartyCritBuff));
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_raise_attack_reads_its_totem_lifetime_target_and_chain()
     {
         var plan = ManualTotems().Plan(271000103)!;
@@ -165,7 +165,7 @@ public sealed class PartyAndTotemPassiveTests : IAsyncLifetime
         Assert.Equal(0.2f, plan.Steps[0].Offset);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_blast_totem_strikes_the_monsters_around_it_and_spares_protected_players()
     {
         GiveOwnerStats();
@@ -187,7 +187,7 @@ public sealed class PartyAndTotemPassiveTests : IAsyncLifetime
         Assert.NotEmpty(_owner.Received<_packet_s_attack_totem>(PacketType.GameClientAttackTotem));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_ground_effect_heals_its_owner_and_leaves_when_its_time_is_up()
     {
         GiveOwnerStats();
@@ -207,7 +207,7 @@ public sealed class PartyAndTotemPassiveTests : IAsyncLifetime
         Assert.DoesNotContain(AoiKey.Of(ground), Zone.Objects.Keys);
     }
 
-    [Fact]
+    [GameDataFact]
     public void A_totem_without_an_attack_delay_runs_its_chain_once()
     {
         var plan = ManualTotems().Plan(271000103)!;
@@ -216,7 +216,7 @@ public sealed class PartyAndTotemPassiveTests : IAsyncLifetime
         Assert.Single(plan.Schedule());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_dead_owner_s_totem_strikes_nothing()
     {
         GiveOwnerStats();
@@ -230,7 +230,7 @@ public sealed class PartyAndTotemPassiveTests : IAsyncLifetime
         Assert.False(near.DamageBy.ContainsKey(_owner.CharacterId));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Draining_the_server_ends_every_totem_without_a_strike()
     {
         GiveOwnerStats();

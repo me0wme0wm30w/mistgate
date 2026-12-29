@@ -1,6 +1,7 @@
-# Mistgate server + PostgreSQL (production). Setup, secrets, game data, backups: DEPLOY.md.
+# Mistgate server + PostgreSQL (production). Quick start: docs/setup.md; secrets, game data, backups: DEPLOY.md.
 #   docker compose up -d --build
-# Settings come from .env (copy .env.example); passwords / auth.secret from ./secrets (never in the image or in .env).
+# Settings come from .env (copy .env.example) and appsettings.local.json (mounted read-only); passwords / auth.secret from
+# ./secrets (never in the image or in .env).
 name: mistgate
 
 services:
@@ -44,7 +45,6 @@ services:
       Mistgate__DatabasePasswordFile: /run/secrets/db_password
       Mistgate__AuthSecretPath: /run/secrets/auth_secret
       Mistgate__PublicHost: ${MISTGATE_PUBLIC_HOST:?set MISTGATE_PUBLIC_HOST in .env (the address players connect to)}
-      Mistgate__PatchRootUrl: ${MISTGATE_PATCH_ROOT_URL:-}
       Mistgate__Developer__GamemasterCommands: "false"
     secrets:
       - db_password
@@ -53,6 +53,14 @@ services:
       # client-derived data, not in git (Mistgate.Server/GameData/README.md)
       - ${MISTGATE_GAMEDATA_DIR:-./Mistgate.Server/GameData}/tables:/app/GameData/tables:ro
       - ${MISTGATE_GAMEDATA_DIR:-./Mistgate.Server/GameData}/navmesh:/app/GameData/navmesh:ro
+      # operator settings (client versions, bootstrap field prefix, patch CDN...): docs/setup.md "Docker quick start".
+      # The file must exist (copy Mistgate.Server/appsettings.local.example.json); compose refuses to start otherwise.
+      - type: bind
+        source: ${MISTGATE_LOCAL_SETTINGS:-./appsettings.local.json}
+        target: /app/appsettings.local.json
+        read_only: true
+        bind:
+          create_host_path: false
 
 secrets:
   db_password:

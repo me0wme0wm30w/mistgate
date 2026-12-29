@@ -43,7 +43,7 @@ public sealed class RuntimeStateRegistryTests : IAsyncLifetime
         return _restarted.Get<ZoneLootRegistry>().Exp(3, ZoneUid);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Every_state_is_saved_under_its_key()
     {
         var saved = await _server.Get<RuntimeStateRegistry>().SaveAllAsync(DateTime.UtcNow);
@@ -56,7 +56,7 @@ public sealed class RuntimeStateRegistryTests : IAsyncLifetime
         Assert.Equal(keys.Count, keys.Distinct().Count());
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_fresh_snapshot_is_restored()
     {
         var now = DateTime.UtcNow;
@@ -65,7 +65,7 @@ public sealed class RuntimeStateRegistryTests : IAsyncLifetime
         Assert.Equal(500, await RestoredExpAsync(now.AddMinutes(5)));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_stale_snapshot_is_discarded()
     {
         var now = DateTime.UtcNow;
@@ -76,7 +76,7 @@ public sealed class RuntimeStateRegistryTests : IAsyncLifetime
         Assert.Equal(0, await RestoredExpAsync(now + tooOld));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_snapshot_of_another_layout_version_is_ignored()
     {
         var now = DateTime.UtcNow;
@@ -91,7 +91,7 @@ public sealed class RuntimeStateRegistryTests : IAsyncLifetime
         Assert.Equal(0, await RestoredExpAsync(now));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_later_save_replaces_the_earlier_one()
     {
         var registry = _server.Get<RuntimeStateRegistry>();

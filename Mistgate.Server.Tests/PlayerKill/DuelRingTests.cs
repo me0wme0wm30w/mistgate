@@ -47,7 +47,7 @@ public sealed class DuelRingTests : IAsyncLifetime
         return _server.Get<DuelRegistry>().Find(_first.CharacterId)!;
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task A_duel_cannot_be_requested_from_too_far()
     {
         Player(_second).Position = new _vector3 { X = Rules.RequestDistance + 500 };
@@ -58,7 +58,7 @@ public sealed class DuelRingTests : IAsyncLifetime
         Assert.Equal((int)PacketError.DuelTargetIsFar, reply.Result);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task The_flag_stands_between_the_duelists_until_the_duel_ends()
     {
         var duel = await StartDuelAsync();
@@ -75,7 +75,7 @@ public sealed class DuelRingTests : IAsyncLifetime
         Assert.False(flag.IsVisible);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Nobody_can_use_the_duel_flag()
     {
         var duel = await StartDuelAsync();
@@ -88,7 +88,7 @@ public sealed class DuelRingTests : IAsyncLifetime
         Assert.True(duel.Flag!.IsVisible);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Blows_count_only_after_the_start_countdown()
     {
         var duel = await StartDuelAsync();
@@ -101,7 +101,7 @@ public sealed class DuelRingTests : IAsyncLifetime
         Assert.True(duel.Fighting(duel.StartsAt));
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Staying_out_of_the_ring_loses_the_duel()
     {
         var duel = await StartDuelAsync();
@@ -123,7 +123,7 @@ public sealed class DuelRingTests : IAsyncLifetime
         Assert.Equal(_first.CharacterId, end.LoserUid);
     }
 
-    [Fact]
+    [GameDataFact]
     public async Task Coming_back_into_the_ring_stops_the_ring_out_countdown()
     {
         var duel = await StartDuelAsync();
