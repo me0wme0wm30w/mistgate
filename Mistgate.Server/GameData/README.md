@@ -1,13 +1,14 @@
 # GameData
 
 The server reads the game's static data live from the client, so it always matches the client version it serves.
-These folders are not in the repository; populate them from the client before running the server
+These folders are not in the repository. `Mistgate.Server setup --client <client install folder> --pak-key-file <file>`
+fills them from the official content CDN, and `Mistgate.Server harvest` does it again later
 ([docs/setup.md](../../docs/setup.md), section 3).
 
 | Folder | Contents | Source |
 |---|---|---|
-| `tables/` | `*.csv` data tables (items, quests, monsters, stages, strings...) | exported from the client's DataTables |
-| `navmesh/` | `NAVIMESH_*.bin` per stage (monster pathing, ground height) | extracted from the client's navigation data |
+| `tables/` | `*.csv` data tables (items, quests, monsters, stages, strings...) | the live game's table pak (or exported from the client) |
+| `navmesh/` | `NAVIMESH_*.bin` per stage (monster pathing, ground height) | built from the live game's map paks (or extracted from the client) |
 
 `login_sequence.json` is server-owned and versioned.
 

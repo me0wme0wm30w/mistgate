@@ -78,6 +78,18 @@ public sealed class LocalSettingsFile
         Section()[key] = value;
     }
 
+    /// <summary>Sets one value under Mistgate:Updater.</summary>
+    public void SetUpdaterValue(string key, JsonNode value)
+    {
+        if (Section()["Updater"] is not JsonObject updater)
+        {
+            updater = new JsonObject();
+            Section()["Updater"] = updater;
+        }
+
+        updater[key] = value;
+    }
+
     public void Save()
     {
         var directory = System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(Path));

@@ -34,20 +34,19 @@ values the client does not carry are operator settings rather than hardcoded gue
 **Follow [docs/setup.md](docs/setup.md)**: the complete guide from a fresh clone to logging in, with the Docker quick
 start and troubleshooting.
 
-In short (.NET 10 SDK, your own installed client):
+In short (.NET 10 SDK, your own installed client, its pak key in a file):
 
 ```sh
 dotnet build Mistgate.sln
 cd Mistgate.Server
-dotnet run -- setup --client "<client install folder>" --point-client   # writes appsettings.local.json
-dotnet run -- check                                                      # lists what is still missing
+dotnet run -- setup --client "<client install folder>" --pak-key-file <key file> --point-client
 dotnet run
 ```
 
-The repository contains no game data and no keys. You supply the data tables and navmesh from your own client (or let
-the built-in updater fetch the tables), plus a few client-specific settings in `Mistgate.Server/appsettings.local.json`
-(template: [appsettings.local.example.json](Mistgate.Server/appsettings.local.example.json)). At every start the server
-logs a checklist of anything still missing. Release builds for Windows, Linux and macOS are attached to the GitHub
+`setup` reads the client, writes `appsettings.local.json`, downloads the game data of the live game (tables and navmesh),
+points the client at the server and lists anything still missing. The repository contains no game data and no keys:
+the data comes from the official content CDN, and the pak key from you. At every start the server follows the live game
+and logs a checklist of anything still missing. Release builds for Windows, Linux and macOS are attached to the GitHub
 releases.
 
 For Docker, PostgreSQL, backups, the updater and running several nodes, see [DEPLOY.md](DEPLOY.md).

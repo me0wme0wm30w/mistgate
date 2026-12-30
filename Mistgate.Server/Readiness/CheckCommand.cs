@@ -1,3 +1,4 @@
+using Mistgate.Config;
 using Mistgate.Server.Setup;
 
 namespace Mistgate.Server.Readiness;
@@ -16,7 +17,13 @@ public static class CheckCommand
     public static async Task<int> RunAsync(string[] args)
     {
         var config = OperatorConfiguration.Read(Directory.GetCurrentDirectory(), args);
-        var gameDataDir = OperatorConfiguration.GameDataDir;
+
+        return await PrintAsync(config, OperatorConfiguration.GameDataDir, Console.Out) ? Ready : NotReady;
+    }
+
+    /// <summary>Prints the checklist for <paramref name="config"/> as the server would see it at boot. Returns whether it is ready.</summary>
+    public static async Task<bool> PrintAsync(ServerConfig config, string gameDataDir, TextWriter output)
+    {
         OperatorConfiguration.ApplyInstalledData(config, gameDataDir);
 
         var hasAdmin = await AdminAccountProbe.ExistsOfflineAsync(config);
@@ -24,9 +31,9 @@ public static class CheckCommand
 
         foreach (var line in ReadinessReport.Lines(problems))
         {
-            Console.WriteLine(line);
+            output.WriteLine(line);
         }
 
-        return ReadinessReport.IsReady(problems) ? Ready : NotReady;
+        return ReadinessReport.IsReady(problems);
     }
 }

@@ -14,6 +14,8 @@ public static class ReadinessCheck
 
     private const string SetupHint = "docs/setup.md";
     private const string SetupCommandHint = "run \"Mistgate.Server setup --client <client install folder>\"";
+    private const string HarvestHint =
+        "run \"Mistgate.Server setup --client <client install folder> --pak-key-file <file>\" (or \"harvest\" once set up)";
     private const string LoopbackHost = "127.0.0.1";
 
     public static IReadOnlyList<ReadinessProblem> Run(ReadinessContext context)
@@ -44,7 +46,7 @@ public static class ReadinessCheck
             problems.Add(new ReadinessProblem(
                 ReadinessLevel.Fatal,
                 $"game data tables missing: {tables} holds no .csv tables",
-                $"export the tables from your client into that folder, or enable the updater ({SetupHint}, \"Game data\")"));
+                $"{HarvestHint}; {SetupHint}, \"Game data\""));
         }
         else
         {
@@ -64,7 +66,7 @@ public static class ReadinessCheck
             problems.Add(new ReadinessProblem(
                 ReadinessLevel.Notice,
                 $"navmesh missing: {navmesh} holds no .bin files (monsters walk in straight lines, ground height is guessed)",
-                $"extract the navmesh from your client into that folder, or enable the updater with NavMesh on ({SetupHint})"));
+                $"{HarvestHint}; {SetupHint}, \"Game data\""));
         }
     }
 
@@ -83,7 +85,7 @@ public static class ReadinessCheck
             problems.Add(new ReadinessProblem(
                 ReadinessLevel.Error,
                 "Mistgate:BootstrapFieldPrefix is not set: clients will not find the version check",
-                "set it to the field prefix your client's bootstrap document uses (appsettings.local.json)"));
+                $"{SetupCommandHint} (it reads the prefix from the official bootstrap document), or set it in appsettings.local.json"));
         }
 
         if (IsUnset(config.PatchRootUrl) || IsUnset(config.PatchSubPath))
@@ -91,7 +93,7 @@ public static class ReadinessCheck
             problems.Add(new ReadinessProblem(
                 ReadinessLevel.Error,
                 "Mistgate:PatchRootUrl / PatchSubPath not set: clients cannot check their content patches",
-                "set them to what your client's live version check reports, or enable the updater to fill them in"));
+                $"{HarvestHint}: the updater fills them in"));
         }
 
         if (IsUnset(config.PublicHost))

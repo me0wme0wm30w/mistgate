@@ -18,6 +18,7 @@ using Mistgate.Persistence;
 using Mistgate.Server;
 using Mistgate.Server.Cluster;
 using Mistgate.Server.Database;
+using Mistgate.Server.Harvest;
 using Mistgate.Server.Http;
 using Mistgate.Server.Lifecycle;
 using Mistgate.Server.Readiness;
@@ -30,7 +31,8 @@ if (args.FirstOrDefault() == SqliteImportCommand.Name)
     return await SqliteImportCommand.RunAsync(args[1..]);
 }
 
-// One-shot tools: print the startup checklist (exit 1 when not ready), or set up against an installed client (docs/setup.md).
+// One-shot tools: print the startup checklist (exit 1 when not ready), set up against an installed client, or download the
+// game data of the live game (docs/setup.md).
 if (args.FirstOrDefault() == CheckCommand.Name)
 {
     return await CheckCommand.RunAsync(args[1..]);
@@ -39,6 +41,11 @@ if (args.FirstOrDefault() == CheckCommand.Name)
 if (args.FirstOrDefault() == SetupCommand.Name)
 {
     return await SetupCommand.RunAsync(args[1..]);
+}
+
+if (args.FirstOrDefault() == HarvestCommand.Name)
+{
+    return await HarvestCommand.RunAsync(args[1..]);
 }
 
 var builder = WebApplication.CreateBuilder(args);

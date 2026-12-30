@@ -5,6 +5,7 @@ using Mistgate.Updater.Live;
 using Mistgate.Updater.Live.Models;
 using Mistgate.Updater.NavMesh;
 using Mistgate.Updater.NavMesh.Models;
+using Mistgate.Updater.Patches.Models;
 using Mistgate.Updater.Policy;
 using Mistgate.Updater.Policy.Enums;
 using Mistgate.Updater.Policy.Models;
@@ -29,7 +30,11 @@ public sealed class ReleaseInstaller(
     InstallationSwapper swapper,
     ILogger<ReleaseInstaller> log)
 {
-    public async Task RunAsync(ServerConfig cfg, CancellationToken ct)
+    /// <param name="completeNavMesh">
+    /// Also when the installed data is current, build the navmesh files missing on disk (the harvest command); the boot-time run
+    /// leaves current data alone.
+    /// </param>
+    public async Task RunAsync(ServerConfig cfg, CancellationToken ct, bool completeNavMesh = false)
     {
         swapper.RecoverInterrupted();
 
@@ -49,7 +54,7 @@ public sealed class ReleaseInstaller(
                 report);
         }
 
-        if (plan.Decision == UpdateDecision.Apply)
+        if (plan.Decision == UpdateDecision.Apply || (plan.Decision == UpdateDecision.UpToDate && completeNavMesh))
         {
             await ApplyAsync(installed, live, plan, ct);
         }
@@ -64,7 +69,11 @@ public sealed class ReleaseInstaller(
         }
 
         var bootstrap = store.Bootstrap(cfg);
-        var paks = await liveSource.GetManifestAsync(bootstrap.Location, ct);
+
+        // a first install knows no patch location yet: no installed content, so every map counts as changed
+        IReadOnlyList<PatchFile> paks = bootstrap.PatchRootUrl.Length == 0 || bootstrap.PatchSubPath.Length == 0
+            ? []
+            : await liveSource.GetManifestAsync(bootstrap.Location, ct);
         var installed = bootstrap with { NavMeshPaks = paks };
 
         InstalledDataStore.Save(installed, layout.StateFile);
