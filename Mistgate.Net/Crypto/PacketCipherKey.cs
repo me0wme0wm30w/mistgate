@@ -25,4 +25,7 @@ public sealed class PacketCipherKey
 
     /// <summary>Key from a text (see <see cref="PacketCipher.KeyFromText"/>).</summary>
     public static PacketCipherKey FromText(string text) => new(PacketCipher.KeyFromText(text));
+
+    /// <summary>Key from a 32-character hex string (16 bytes).</summary>
+    public static PacketCipherKey FromHex(string hex) => new(Convert.FromHexString(hex.Trim()));
 }
