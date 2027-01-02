@@ -25,6 +25,12 @@ using Mistgate.Server.Readiness;
 using Mistgate.Server.Setup;
 using Mistgate.Updater;
 
+if (args.FirstOrDefault() is "--help" or "-h" or "help")
+{
+    PrintUsage();
+    return 0;
+}
+
 // One-shot tool: move an existing SQLite save into PostgreSQL (see DEPLOY.md), then exit.
 if (args.FirstOrDefault() == SqliteImportCommand.Name)
 {
@@ -251,4 +257,20 @@ static void LogStartupSummary(IServiceProvider services, ServerConfig serverConf
         services.GetRequiredService<ClusterTopologyRegistry>().NodeId,
         hostedWorlds,
         serverConfig.Cluster.HostsCrossServer);
+}
+
+static void PrintUsage()
+{
+    Console.WriteLine("Usage: Mistgate.Server [command] [options]");
+    Console.WriteLine();
+    Console.WriteLine("Commands:");
+    Console.WriteLine("  (none)         Start the Mistgate server");
+    Console.WriteLine("  setup          Configure appsettings.local.json, fetch game data, and point client");
+    Console.WriteLine("  check          Verify readiness checklist without starting the server");
+    Console.WriteLine("  harvest        Download/rebuild game tables and navmesh from configured client");
+    Console.WriteLine("  import-sqlite  Migrate an existing SQLite database into PostgreSQL");
+    Console.WriteLine();
+    Console.WriteLine("Quick start:");
+    Console.WriteLine("  Mistgate.Server setup --client <client folder> --pak-key-file <key file> --point-client");
+    Console.WriteLine("  Mistgate.Server");
 }
