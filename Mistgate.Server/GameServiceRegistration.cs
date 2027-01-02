@@ -26,7 +26,9 @@ public static class GameServiceRegistration
         services.AddSingleton(config);
         services.TryAddSingleton<GameTables>();
         services.TryAddSingleton<QuestTable>();
-        services.TryAddSingleton(provider => !string.IsNullOrWhiteSpace(config.PacketKeyHex) ? PacketCipherKey.FromHex(config.PacketKeyHex) : PacketCipherKey.FromText(
+        services.TryAddSingleton(provider => !string.IsNullOrWhiteSpace(config.PacketKeyHex) 
+            ? PacketCipherKey.FromHex(config.PacketKeyHex)
+            : PacketCipherKey.FromText(
             BuiltinStrings.English(provider.GetRequiredService<GameTables>(), BuiltinStrings.PacketKeyId)
             ?? throw new InvalidOperationException(
                 $"packet cipher key: STRING_BUILTIN entry {BuiltinStrings.PacketKeyId} not found; populate GameData/tables")));
