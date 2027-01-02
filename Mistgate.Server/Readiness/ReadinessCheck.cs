@@ -1,4 +1,4 @@
-using Mistgate.Config;
+﻿using Mistgate.Config;
 
 namespace Mistgate.Server.Readiness;
 
@@ -17,12 +17,14 @@ public static class ReadinessCheck
     private const string HarvestHint =
         "run \"Mistgate.Server setup --client <client install folder> --pak-key-file <file>\" (or \"harvest\" once set up)";
     private const string LoopbackHost = "127.0.0.1";
+    private const int PacketKeyHexLength = 32;
 
     public static IReadOnlyList<ReadinessProblem> Run(ReadinessContext context)
     {
         var problems = new List<ReadinessProblem>();
 
         CheckGameData(context.GameDataDir, problems);
+        CheckNetworkAndCipher(context.Config, problems);
         CheckClientSettings(context.Config, problems);
         CheckUpdater(context.Config.Updater, problems);
         CheckAdmin(context, problems);
@@ -36,6 +38,53 @@ public static class ReadinessCheck
     public static bool IsUnset(string? value)
     {
         return string.IsNullOrWhiteSpace(value) || value.Contains('<');
+    }
+
+    private static void CheckNetworkAndCipher(ServerConfig config, List<ReadinessProblem> problems)
+    {
+        var ports = new (string Name, int Value)[]
+        {
+            ("HttpPort", config.HttpPort),
+            ("FrontPort", config.FrontPort),
+            ("GatewayPort", config.GatewayPort),
+        };
+
+        var invalid = ports.Where(port => port.Value is < 1 or > 65535).Select(port => $"{port.Name}={port.Value}").ToList();
+        if (invalid.Count > 0)
+        {
+            problems.Add(new ReadinessProblem(
+                ReadinessLevel.Fatal,
+                $"invalid listener port ({string.Join(", ", invalid)}): ports must be between 1 and 65535",
+                "set Mistgate:HttpPort, Mistgate:FrontPort, and Mistgate:GatewayPort to valid TCP ports (1-65535)"));
+        }
+
+        var duplicates = ports
+            .Where(port => port.Value is >= 1 and <= 65535)
+            .GroupBy(port => port.Value)
+            .Where(group => group.Count() > 1)
+            .Select(group => $"{string.Join(" and ", group.Select(item => item.Name))} both use {group.Key}")
+            .ToList();
+        if (duplicates.Count > 0)
+        {
+            problems.Add(new ReadinessProblem(
+                ReadinessLevel.Fatal,
+                $"duplicate listener port ({string.Join("; ", duplicates)}): each service needs its own port",
+                "assign distinct TCP ports to Mistgate:HttpPort, Mistgate:FrontPort, and Mistgate:GatewayPort"));
+        }
+
+        if (string.IsNullOrWhiteSpace(config.PacketKeyHex))
+        {
+            return;
+        }
+
+        var trimmed = config.PacketKeyHex.Trim();
+        if (trimmed.Length != PacketKeyHexLength || !trimmed.All(Uri.IsHexDigit))
+        {
+            problems.Add(new ReadinessProblem(
+                ReadinessLevel.Fatal,
+                "Mistgate:PacketKeyHex is not 32 hex characters: packet encryption cannot initialize",
+                "set Mistgate:PacketKeyHex to a 32-character hex AES-128 key, or leave it empty to derive it from STRING_BUILTIN"));
+        }
     }
 
     private static void CheckGameData(string gameDataDir, List<ReadinessProblem> problems)
