@@ -14,14 +14,29 @@ public sealed class SetupCommandTests : IDisposable
 {
     private readonly TempFolder _install = new();
     private readonly TempFolder _server = new();
+    private readonly Dictionary<string, string?> _savedEnv = [];
 
     public SetupCommandTests()
     {
+        foreach (System.Collections.DictionaryEntry entry in Environment.GetEnvironmentVariables())
+        {
+            if (entry.Key is string key && key.StartsWith("Mistgate", StringComparison.OrdinalIgnoreCase))
+            {
+                _savedEnv[key] = entry.Value as string;
+                Environment.SetEnvironmentVariable(key, null);
+            }
+        }
+
         _server.Write("appsettings.json", """{ "Mistgate": { "HttpPort": 9090 } }""");
     }
 
     public void Dispose()
     {
+        foreach (var (key, value) in _savedEnv)
+        {
+            Environment.SetEnvironmentVariable(key, value);
+        }
+
         _install.Dispose();
         _server.Dispose();
     }
