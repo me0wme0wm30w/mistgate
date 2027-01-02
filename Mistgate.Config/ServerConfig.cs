@@ -321,5 +321,8 @@ public sealed class ServerConfig
     /// <summary>
     /// The operator panel and its HTTP API under /admin (config section Mistgate:Admin). See <see cref="AdminSettings"/>.
     /// </summary>
+    /// <summary>Optional 32-character hex AES-128 packet cipher key override.</summary>
+    public string? PacketKeyHex { get; set; }
+
     public AdminSettings Admin { get; set; } = new();
 }

@@ -1,4 +1,4 @@
-using Mistgate.Config;
+﻿using Mistgate.Config;
 using Mistgate.Server.Readiness;
 using Mistgate.Server.Tests.Infrastructure;
 using Xunit;
@@ -189,6 +189,48 @@ public sealed class ReadinessCheckTests : IDisposable
         Assert.StartsWith("  [error]", lines[3]);
         Assert.StartsWith("  [notice]", lines[^2]);
     }
+
+  [Fact]
+  public void Invalid_or_duplicate_listener_ports_are_fatal()
+  {
+      WriteGameData();
+      var config = CompleteConfig();
+      config.HttpPort = 0;
+      config.FrontPort = 7000;
+      config.GatewayPort = 7000;
+
+      var problems = ReadinessCheck.Run(new ReadinessContext(config, _gameData.Path));
+
+      Assert.Equal(2, problems.Count);
+      Assert.All(problems, problem => Assert.Equal(ReadinessLevel.Fatal, problem.Level));
+      Assert.Contains(problems, problem => problem.Problem.Contains("HttpPort=0"));
+      Assert.Contains(problems, problem => problem.Problem.Contains("FrontPort and GatewayPort both use 7000"));
+      Assert.False(ReadinessReport.CanStart(problems));
+  }
+
+  [Fact]
+  public void Malformed_packet_key_hex_is_fatal()
+  {
+      WriteGameData();
+      var config = CompleteConfig();
+      config.PacketKeyHex = "not-a-32-char-hex-key";
+
+      var problem = Assert.Single(ReadinessCheck.Run(new ReadinessContext(config, _gameData.Path)));
+
+      Assert.Equal(ReadinessLevel.Fatal, problem.Level);
+      Assert.Contains("PacketKeyHex", problem.Problem);
+      Assert.False(ReadinessReport.CanStart([problem]));
+  }
+
+  [Fact]
+  public void Valid_32_char_packet_key_hex_passes()
+  {
+      WriteGameData();
+      var config = CompleteConfig();
+      config.PacketKeyHex = "  0123456789abcdef0123456789ABCDEF  ";
+
+      Assert.Empty(ReadinessCheck.Run(new ReadinessContext(config, _gameData.Path)));
+  }
 
     private static ServerConfig CompleteConfig()
     {
