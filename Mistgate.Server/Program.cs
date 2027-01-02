@@ -31,6 +31,11 @@ if (args.FirstOrDefault() is "--help" or "-h" or "help")
     return 0;
 }
 
+if (args.FirstOrDefault() is "--guide" or "--docs")
+{
+    return PrintGuide();
+}
+
 // One-shot tool: move an existing SQLite save into PostgreSQL (see DEPLOY.md), then exit.
 if (args.FirstOrDefault() == SqliteImportCommand.Name)
 {
@@ -269,8 +274,18 @@ static void PrintUsage()
     Console.WriteLine("  check          Verify readiness checklist without starting the server");
     Console.WriteLine("  harvest        Download/rebuild game tables and navmesh from configured client");
     Console.WriteLine("  import-sqlite  Migrate an existing SQLite database into PostgreSQL");
+    Console.WriteLine("  --guide        Print the full setup guide in the terminal");
     Console.WriteLine();
     Console.WriteLine("Quick start:");
     Console.WriteLine("  Mistgate.Server setup --client <client folder> --pak-key-file <key file> --point-client");
     Console.WriteLine("  Mistgate.Server");
+}
+
+static int PrintGuide()
+{
+    using var stream = typeof(Program).Assembly.GetManifestResourceStream("Mistgate.Server.setup.md");
+    if (stream is null) { Console.WriteLine("Setup guide resource not found."); return 1; }
+    using var reader = new StreamReader(stream);
+    Console.WriteLine(reader.ReadToEnd());
+    return 0;
 }
